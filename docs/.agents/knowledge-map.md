@@ -1,0 +1,7 @@
+# Knowledge Map
+
+本仓文档索引。规约正文在 `SKILL.md` 与 `references/`，评测在 `evals/`，这里只列维护者文档。
+
+| 文档 | 内容 | 何时读取 |
+| :--- | :--- | :--- |
+| [guided-learn 理论与工程实践调研](../research/skill-theory-and-practice-survey.md) | 核心目标重审、学习科学、可懂性、验收机制效度、Agent Skill 工程、评测方法论、竞品与锚点审计、研究发现到改进项的映射、IEEE 参考文献 | 改规约、建评测或核对理论锚点之前 |
