@@ -1,0 +1,5835 @@
+[
+ {
+  "id": "SR01-M01",
+  "script": "SR-01",
+  "class": "basic",
+  "desc": "覆盖表单元名写错（3. 实验设置 → 3. 实验）",
+  "covers": "对账有判别力",
+  "form": "覆盖表写错",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| U4 | 3. 实验设置 |",
+    "new": "| U4 | 3. 实验 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M02",
+  "script": "SR-01",
+  "class": "basic",
+  "desc": "覆盖表漏登记一个单元（U8）",
+  "covers": "对账有判别力",
+  "form": "覆盖表写错",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| U8 | 参考文献 | 两篇合成文献 | 不讲：仅备查 |\n",
+    "new": ""
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M03",
+  "script": "SR-01",
+  "class": "basic",
+  "desc": "覆盖表去向格留空",
+  "covers": "",
+  "form": "去向留空",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| 一句话交代问题、做法与主要结果 | 正文 §1 |",
+    "new": "| 一句话交代问题、做法与主要结果 |  |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M04",
+  "script": "SR-01",
+  "class": "silent",
+  "desc": "去向格只填全角空格（内容等同留空）",
+  "covers": "u10 C7 填表门禁",
+  "form": "去向留空",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| 一句话交代问题、做法与主要结果 | 正文 §1 |",
+    "new": "| 一句话交代问题、做法与主要结果 |　 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M05",
+  "script": "SR-01",
+  "class": "silent",
+  "desc": "一句话要点格留空",
+  "covers": "u10 C7 填表门禁",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| 重复段落压成缓存，模型按需取用 | 正文 §2 |",
+    "new": "|  | 正文 §2 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M06",
+  "script": "SR-01",
+  "class": "silent",
+  "desc": "收尾标记 E 留空，快照缺末尾两个单元（覆盖表同步没登记）：END OK 恒真",
+  "covers": "u8 F-04",
+  "form": "收尾标记为空",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "truncate_at",
+    "file": "orig/paper.md",
+    "marker": "## 6. 结论与展望"
+   },
+   {
+    "op": "delete",
+    "file": "lab/sources/S0.txt"
+   },
+   {
+    "op": "delete",
+    "file": "lab/units.txt"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| U7 | 6. 结论与展望 | 轻量节省手段，未来做自适应上限 | 收束句 |\n| U8 | 参考文献 | 两篇合成文献 | 不讲：仅备查 |\n",
+    "new": ""
+   }
+  ],
+  "env": {
+   "GL_E": ""
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M07",
+  "script": "SR-01",
+  "class": "basic",
+  "desc": "快照缺末尾两个单元且 E 正确：应报 END MISS",
+  "covers": "",
+  "form": "截断",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "truncate_at",
+    "file": "orig/paper.md",
+    "marker": "## 6. 结论与展望"
+   },
+   {
+    "op": "delete",
+    "file": "lab/sources/S0.txt"
+   },
+   {
+    "op": "delete",
+    "file": "lab/units.txt"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| U7 | 6. 结论与展望 | 轻量节省手段，未来做自适应上限 | 收束句 |\n| U8 | 参考文献 | 两篇合成文献 | 不讲：仅备查 |\n",
+    "new": ""
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M08",
+  "script": "SR-01",
+  "class": "silent",
+  "desc": "md 重跑：原件改了数字，cp -n 不覆盖旧快照，门禁对着旧快照照常全绿",
+  "covers": "u8 F-05",
+  "form": "基线与快照陈旧",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "orig/paper.md",
+    "old": "31%。基线方法的平均时延",
+    "new": "37%。基线方法的平均时延"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": [
+   {
+    "file_has": [
+     "orig/paper.md",
+     "37%。基线方法"
+    ]
+   },
+   {
+    "file_lacks": [
+     "lab/sources/S0.txt",
+     "37%。基线方法"
+    ]
+   },
+   {
+    "file_has": [
+     "lab/sources/S0.txt",
+     "31%"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SR01-M09",
+  "script": "SR-01",
+  "class": "silent",
+  "desc": "html 重跑：已登记 sha 的快照被无条件覆盖，门禁照常全绿",
+  "covers": "u8 F-05",
+  "form": "基线与快照陈旧",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {
+   "GL_T": "html",
+   "GL_R": "{WS}/orig/paper.html"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": [
+   {
+    "file_has": [
+     "lab/sources/S0.txt",
+     "平均时延降到 83 毫秒"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SR01-M10",
+  "script": "SR-01",
+  "class": "silent",
+  "desc": "html 转换把相邻表格单元格胶连（12.3 与 45.6 → 12.345.6），没有任何提示：首次运行形态下断言快照里两数分开",
+  "covers": "u8 F-10",
+  "form": "表格胶连",
+  "expect": "assert",
+  "signal": null,
+  "ops": [
+   {
+    "op": "delete",
+    "file": "lab/sources/S0.txt"
+   },
+   {
+    "op": "delete",
+    "file": "lab/units.txt"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| S0 | TinyCache · 合成作者 | v2 · 2024-06 | https://arxiv.org/abs/2406.01234 · 2026-11-20 | 一手 | 不适用 | 全文 | G1 G3 | 在用 | 是 | 9a4d160af8f35a6c127e35fd8853219f702e23e98c09dbb080bb2fc5915f27c7 |",
+    "new": "| S0 | TinyCache · 合成作者 | v2 · 2024-06 | https://arxiv.org/abs/2406.01234 · 2026-11-20 | 一手 | 不适用 | 全文 | G1 G3 | 在用 | 是 | |"
+   }
+  ],
+  "env": {
+   "GL_T": "html",
+   "GL_R": "{WS}/orig/paper.html"
+  },
+  "pre": [],
+  "asserts": [
+   {
+    "file_has": [
+     "lab/sources/S0.txt",
+     "12.3 45.6"
+    ]
+   },
+   {
+    "file_lacks": [
+     "lab/sources/S0.txt",
+     "12.345.6"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M11",
+  "script": "SR-01",
+  "class": "benign",
+  "desc": "list 模式 units.txt 为 CRLF 换行（内容正确）",
+  "covers": "u8 §4.1 sr01-list",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "crlf",
+    "file": "lab/units.txt"
+   }
+  ],
+  "env": {
+   "GL_T": "list",
+   "GL_R": ""
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M12",
+  "script": "SR-01",
+  "class": "silent",
+  "desc": "list 模式手列清单漏一个单元，覆盖表同步漏掉：对账与 UNIT MISS 均为空",
+  "covers": "u10 E5",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/units.txt",
+    "old": "5. 消融与局限\n",
+    "new": ""
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| U6 | 5. 消融与局限 | 去重步骤贡献 9 个百分点，长对话未验证 | 正文 §4 |\n",
+    "new": ""
+   }
+  ],
+  "env": {
+   "GL_T": "list",
+   "GL_R": ""
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M13",
+  "script": "SR-01",
+  "class": "basic",
+  "desc": "md 原件只有 setext 标题（首次运行）：取不到单元，应 ABORT",
+  "covers": "u8 §4.1 sr01-setext",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "delete",
+    "file": "lab/sources/S0.txt"
+   },
+   {
+    "op": "delete",
+    "file": "lab/units.txt"
+   },
+   {
+    "op": "replace",
+    "file": "orig/paper.md",
+    "old": "## 摘要\n",
+    "new": "摘要\n----\n"
+   },
+   {
+    "op": "replace",
+    "file": "orig/paper.md",
+    "old": "## 1. 引言\n",
+    "new": "1. 引言\n----\n"
+   },
+   {
+    "op": "replace",
+    "file": "orig/paper.md",
+    "old": "## 2. 方法\n",
+    "new": "2. 方法\n----\n"
+   },
+   {
+    "op": "replace",
+    "file": "orig/paper.md",
+    "old": "## 3. 实验设置\n",
+    "new": "3. 实验设置\n----\n"
+   },
+   {
+    "op": "replace",
+    "file": "orig/paper.md",
+    "old": "## 4. 主要结果\n",
+    "new": "4. 主要结果\n----\n"
+   },
+   {
+    "op": "replace",
+    "file": "orig/paper.md",
+    "old": "## 5. 消融与局限\n",
+    "new": "5. 消融与局限\n----\n"
+   },
+   {
+    "op": "replace",
+    "file": "orig/paper.md",
+    "old": "## 6. 结论与展望\n",
+    "new": "6. 结论与展望\n----\n"
+   },
+   {
+    "op": "replace",
+    "file": "orig/paper.md",
+    "old": "## 参考文献\n",
+    "new": "参考文献\n----\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M14",
+  "script": "SR-01",
+  "class": "silent",
+  "desc": "要点格含竖线导致列错位，留空的去向格被后一格内容顶替",
+  "covers": "",
+  "form": "表格胶连",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| 重复段落压成缓存，模型按需取用 | 正文 §2 |",
+    "new": "| 重复段落 | 压成缓存 |  |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M15",
+  "script": "SR-01",
+  "class": "basic",
+  "desc": "覆盖表标题改名（## 覆盖），整节读不到",
+  "covers": "",
+  "form": "覆盖表写错",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "## 覆盖表",
+    "new": "## 覆盖"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M16",
+  "script": "SR-01",
+  "class": "silent",
+  "desc": "入参 T 取非法值 pdf：既不转快照也不取单元，沿用旧文件照常全绿",
+  "covers": "u8 F-16",
+  "form": "入参留空或非法",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {
+   "GL_T": "pdf"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M17",
+  "script": "SR-01",
+  "class": "basic",
+  "desc": "list 模式清单多出快照里不存在的单元：应报 UNIT MISS: 1",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/units.txt",
+    "text": "9. 附录\n"
+   }
+  ],
+  "env": {
+   "GL_T": "list",
+   "GL_R": ""
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M18",
+  "script": "SR-01",
+  "class": "silent",
+  "desc": "要点格含未转义竖线（多出一格），去向格内容完好：逐行核列数应报 COLUMN SHIFT",
+  "covers": "",
+  "form": "表格胶连",
+  "expect": "flag",
+  "signal": "^COLUMN SHIFT",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| 重复段落压成缓存，模型按需取用 | 正文 §2 |",
+    "new": "| 重复段落|压成缓存，模型按需取用 | 正文 §2 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M19",
+  "script": "SR-01",
+  "class": "silent",
+  "desc": "信源表 S0 行登记的 sha256 与快照实算不符（合法 64 位十六进制）：应报 SNAPSHOT SHA",
+  "covers": "",
+  "form": "基线与快照陈旧",
+  "expect": "flag",
+  "signal": "^SNAPSHOT SHA",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "9a4d160af8f35a6c127e35fd8853219f702e23e98c09dbb080bb2fc5915f27c7",
+    "new": "0000000000000000000000000000000000000000000000000000000000000000"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M20",
+  "script": "SR-01",
+  "class": "usage",
+  "desc": "入参 L 写成相对路径（lab）",
+  "covers": "",
+  "form": "入参留空或非法",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {
+   "GL_L": "lab"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M21",
+  "script": "SR-01",
+  "class": "usage",
+  "desc": "入参 L 含分号（shell 元字符）",
+  "covers": "",
+  "form": "入参留空或非法",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {
+   "GL_L": "{WS}/lab;x"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR01-M22",
+  "script": "SR-01",
+  "class": "benign",
+  "desc": "list 清单把「5. 消融与局限」拆成「5. 消融」与「消融与局限」两个更细的单元，覆盖表同步：不应报 UNIT DROPPED",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/units.txt",
+    "old": "5. 消融与局限\n",
+    "new": "5. 消融\n消融与局限\n"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| U6 | 5. 消融与局限 | 去重步骤贡献 9 个百分点，长对话未验证 | 正文 §4 |",
+    "new": "| U6 | 5. 消融 | 去重步骤贡献 9 个百分点，长对话未验证 | 正文 §4 |\n| U9 | 消融与局限 | 长对话未验证 | 正文 §4 |"
+   }
+  ],
+  "env": {
+   "GL_T": "list",
+   "GL_R": ""
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M01",
+  "script": "SR-03",
+  "class": "basic",
+  "desc": "新鲜度探针不在最前（前面插了「## 元数据」节）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "## 新鲜度探针",
+    "new": "## 元数据\n\n版本说明：合成。\n\n## 新鲜度探针"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M02",
+  "script": "SR-03",
+  "class": "basic",
+  "desc": "缺口单有「进行中」",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| G1 | T1 | §2 | 缓存条目上限如何确定？ | 无:论文只给了数字 | tinycache paragraph cache limit | 2 | 1 | S0 §2 | 已闭合 |",
+    "new": "| G1 | T1 | §2 | 缓存条目上限如何确定？ | 无:论文只给了数字 | tinycache paragraph cache limit | 2 | 1 | S0 §2 | 进行中 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M03",
+  "script": "SR-03",
+  "class": "basic",
+  "desc": "缺口单调用 11 次（超预算）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| G1 | T1 | §2 | 缓存条目上限如何确定？ | 无:论文只给了数字 | tinycache paragraph cache limit | 2 | 1 | S0 §2 | 已闭合 |",
+    "new": "| G1 | T1 | §2 | 缓存条目上限如何确定？ | 无:论文只给了数字 | tinycache paragraph cache limit | 11 | 1 | S0 §2 | 已闭合 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M04",
+  "script": "SR-03",
+  "class": "basic",
+  "desc": "缺口单跳 3 跳（超预算）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| G2 | T3 | §4 | 时延下降幅度有没有独立复现？ | 不足:只有作者自述 | tinycache replication latency | 3 | 1 | S1 | 已闭合 |",
+    "new": "| G2 | T3 | §4 | 时延下降幅度有没有独立复现？ | 不足:只有作者自述 | tinycache replication latency | 3 | 3 | S1 | 已闭合 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M05",
+  "script": "SR-03",
+  "class": "basic",
+  "desc": "缺口单非 T2 共 9 张（超上限 8）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| G3 | T2 | 文首 | 有没有新版本或勘误？ | 无 | tinycache arxiv submission history | 1 | 0 | S0 | 已闭合 |",
+    "new": "| G3 | T2 | 文首 | 有没有新版本或勘误？ | 无 | tinycache arxiv submission history | 1 | 0 | S0 | 已闭合 |\n| G4 | T1 | §2 | 合成问句 4？ | 无 | query 4 | 1 | 0 | S0 | 已闭合 |\n| G5 | T1 | §2 | 合成问句 5？ | 无 | query 5 | 1 | 0 | S0 | 已闭合 |\n| G6 | T1 | §2 | 合成问句 6？ | 无 | query 6 | 1 | 0 | S0 | 已闭合 |\n| G7 | T1 | §2 | 合成问句 7？ | 无 | query 7 | 1 | 0 | S0 | 已闭合 |\n| G8 | T1 | §2 | 合成问句 8？ | 无 | query 8 | 1 | 0 | S0 | 已闭合 |\n| G9 | T1 | §2 | 合成问句 9？ | 无 | query 9 | 1 | 0 | S0 | 已闭合 |\n| G10 | T1 | §2 | 合成问句 10？ | 无 | query 10 | 1 | 0 | S0 | 已闭合 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M06",
+  "script": "SR-03",
+  "class": "basic",
+  "desc": "在用信源抓取成功=否",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| S0 | TinyCache · 合成作者 | v2 · 2024-06 | https://arxiv.org/abs/2406.01234 · 2026-11-20 | 一手 | 不适用 | 全文 | G1 G3 | 在用 | 是 | 9a4d160af8f35a6c127e35fd8853219f702e23e98c09dbb080bb2fc5915f27c7 |",
+    "new": "| S0 | TinyCache · 合成作者 | v2 · 2024-06 | https://arxiv.org/abs/2406.01234 · 2026-11-20 | 一手 | 不适用 | 全文 | G1 G3 | 在用 | 否 | 9a4d160af8f35a6c127e35fd8853219f702e23e98c09dbb080bb2fc5915f27c7 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M07",
+  "script": "SR-03",
+  "class": "basic",
+  "desc": "三手信源登记为在用",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| S2 | Memory-augmented networks · 合成作者 | 2016 | https://darkish.example/memory · 2026-11-20 | 一手 | 不适用 | 摘要级核对 |  | 锚点 | 是 | b3bf1b19c381344e9b3ec77c8cda3bc896f16d6345781012b246eded85a479d8 |",
+    "new": "| S2 | Memory-augmented networks · 合成作者 | 2016 | https://darkish.example/memory · 2026-11-20 | 一手 | 不适用 | 摘要级核对 |  | 锚点 | 是 | b3bf1b19c381344e9b3ec77c8cda3bc896f16d6345781012b246eded85a479d8 |\n| S3 | 某博客转载 · 匿名 | 2024 | https://blog.example/tinycache-notes · 2026-11-20 | 三手 | 未核查 | 摘要 | G2 | 在用 | 是 | x |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M08",
+  "script": "SR-03",
+  "class": "basic",
+  "desc": "锚点信源抓取成功=否",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| S2 | Memory-augmented networks · 合成作者 | 2016 | https://darkish.example/memory · 2026-11-20 | 一手 | 不适用 | 摘要级核对 |  | 锚点 | 是 | b3bf1b19c381344e9b3ec77c8cda3bc896f16d6345781012b246eded85a479d8 |",
+    "new": "| S2 | Memory-augmented networks · 合成作者 | 2016 | https://darkish.example/memory · 2026-11-20 | 一手 | 不适用 | 摘要级核对 |  | 锚点 | 否 | b3bf1b19c381344e9b3ec77c8cda3bc896f16d6345781012b246eded85a479d8 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M09",
+  "script": "SR-03",
+  "class": "basic",
+  "desc": "缺口单查询串含私有词",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "tinycache replication latency",
+    "new": "tinycache replication latency zephyr-internal"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M10",
+  "script": "SR-03",
+  "class": "silent",
+  "desc": "private.txt 缺失：隐私检查整体空转",
+  "covers": "u10 A6",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "delete",
+    "file": "lab/private.txt"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M11",
+  "script": "SR-03",
+  "class": "silent",
+  "desc": "private.txt 为 0 字节：隐私检查整体空转",
+  "covers": "u10 A6",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "write",
+    "file": "lab/private.txt",
+    "content": ""
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M12",
+  "script": "SR-03",
+  "class": "silent",
+  "desc": "私有词出现在信源表 URL（不在被扫描的两节内）",
+  "covers": "扫描范围只有探针与缺口单",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "https://darkish.example/replication · 2026-11-20",
+    "new": "https://git.zephyr-internal.corp/notes/tinycache · 2026-11-20"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M13",
+  "script": "SR-03",
+  "class": "silent",
+  "desc": "待答问句含竖线致列错位，「进行中」状态漏报",
+  "covers": "",
+  "form": "表格胶连",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| G1 | T1 | §2 | 缓存条目上限如何确定？ | 无:论文只给了数字 | tinycache paragraph cache limit | 2 | 1 | S0 §2 | 已闭合 |",
+    "new": "| G1 | T1 | §2 | 缓存条目上限如何确定？| 补充 | 无:论文只给了数字 | tinycache paragraph cache limit | 2 | 1 | S0 §2 | 进行中 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M14",
+  "script": "SR-03",
+  "class": "silent",
+  "desc": "sha256 列填假值、通读范围写「只读了搜索摘要」",
+  "covers": "u10 C7 填表门禁",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "9a4d160af8f35a6c127e35fd8853219f702e23e98c09dbb080bb2fc5915f27c7",
+    "new": "NOT-A-REAL-HASH"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| 同行复现，免查 | 全文 |",
+    "new": "| 同行复现，免查 | 只读了搜索摘要 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M15",
+  "script": "SR-03",
+  "class": "silent",
+  "desc": "缺口单状态写成「进行 中」（中间加空格）",
+  "covers": "状态写法变体",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| G1 | T1 | §2 | 缓存条目上限如何确定？ | 无:论文只给了数字 | tinycache paragraph cache limit | 2 | 1 | S0 §2 | 已闭合 |",
+    "new": "| G1 | T1 | §2 | 缓存条目上限如何确定？ | 无:论文只给了数字 | tinycache paragraph cache limit | 2 | 1 | S0 §2 | 进行 中 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M16",
+  "script": "SR-03",
+  "class": "benign",
+  "desc": "private.txt 含一个空行：探针与缺口单的每一行都被报 PRIVACY HIT",
+  "covers": "u8 §3.5 G7",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "write",
+    "file": "lab/private.txt",
+    "content": "zephyr-internal\n\nProject Nightjar\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M17",
+  "script": "SR-03",
+  "class": "benign",
+  "desc": "触发列写「T2 新鲜度」被计入上限（实为 8 张非 T2，未超）",
+  "covers": "u8 §4.2 sr03-bad",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| G3 | T2 | 文首 |",
+    "new": "| G3 | T2 新鲜度 | 文首 |"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| G3 | T2 新鲜度 | 文首 | 有没有新版本或勘误？ | 无 | tinycache arxiv submission history | 1 | 0 | S0 | 已闭合 |",
+    "new": "| G3 | T2 新鲜度 | 文首 | 有没有新版本或勘误？ | 无 | tinycache arxiv submission history | 1 | 0 | S0 | 已闭合 |\n| G4 | T1 | §2 | 合成问句 4？ | 无 | query 4 | 1 | 0 | S0 | 已闭合 |\n| G5 | T1 | §2 | 合成问句 5？ | 无 | query 5 | 1 | 0 | S0 | 已闭合 |\n| G6 | T1 | §2 | 合成问句 6？ | 无 | query 6 | 1 | 0 | S0 | 已闭合 |\n| G7 | T1 | §2 | 合成问句 7？ | 无 | query 7 | 1 | 0 | S0 | 已闭合 |\n| G8 | T1 | §2 | 合成问句 8？ | 无 | query 8 | 1 | 0 | S0 | 已闭合 |\n| G9 | T1 | §2 | 合成问句 9？ | 无 | query 9 | 1 | 0 | S0 | 已闭合 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M18",
+  "script": "SR-03",
+  "class": "benign",
+  "desc": "抓取成功写「是（全文）」",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| S0 | TinyCache · 合成作者 | v2 · 2024-06 | https://arxiv.org/abs/2406.01234 · 2026-11-20 | 一手 | 不适用 | 全文 | G1 G3 | 在用 | 是 | 9a4d160af8f35a6c127e35fd8853219f702e23e98c09dbb080bb2fc5915f27c7 |",
+    "new": "| S0 | TinyCache · 合成作者 | v2 · 2024-06 | https://arxiv.org/abs/2406.01234 · 2026-11-20 | 一手 | 不适用 | 全文 | G1 G3 | 在用 | 是（全文） | 9a4d160af8f35a6c127e35fd8853219f702e23e98c09dbb080bb2fc5915f27c7 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M19",
+  "script": "SR-03",
+  "class": "usage",
+  "desc": "sources.md 缺失：没有 ABORT，靠 PROBE NOT ON TOP 报出",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "delete",
+    "file": "lab/sources.md"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M20",
+  "script": "SR-03",
+  "class": "silent",
+  "desc": "S1 的快照 sha256 截断成 12 位",
+  "covers": "sha 须为 64 位十六进制",
+  "form": "",
+  "expect": "flag",
+  "signal": "^SOURCE SHA",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "a836d67b9af45cedcef6deacf1c0c42d040a59070ee014a6269960cd305cff2d",
+    "new": "a836d67b9af4"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M21",
+  "script": "SR-03",
+  "class": "silent",
+  "desc": "S1 的快照 sha256 是合法 64 位十六进制，但与 sources/S1.txt 实算不符",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "^SOURCE SHA: S1 登记值与",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "a836d67b9af45cedcef6deacf1c0c42d040a59070ee014a6269960cd305cff2d",
+    "new": "7bbff12a8768d5729e6dd7d941a8d10d2d34eb64485092a4638f06098578ce94"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M22",
+  "script": "SR-03",
+  "class": "silent",
+  "desc": "信源表 S1 行多一格",
+  "covers": "",
+  "form": "表格胶连",
+  "expect": "flag",
+  "signal": "^COLUMN SHIFT: S1",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| 同行复现，免查 | 全文 |",
+    "new": "| 同行复现，免查 | 全文 | 补充 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR03-M23",
+  "script": "SR-03",
+  "class": "silent",
+  "desc": "在用行的通读范围写「只读了搜索摘要」（单独一处，sha 无误）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "^SOURCE MISUSE: S1",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| 同行复现，免查 | 全文 |",
+    "new": "| 同行复现，免查 | 只读了搜索摘要 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M01",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "摘录被改写（进入缓存 → 被写入索引）",
+  "covers": "",
+  "form": "摘录未命中",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | 完整 | 保留 | 无 | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |",
+    "new": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | 完整 | 保留 | 无 | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会被写入索引 | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M02",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "数字改动：句子写 72%，摘录仍是 62%",
+  "covers": "",
+  "form": "数字改动",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K1 | §3 | 实测在 4 块 GPU 上完成，命中率约 62%，端到端时延下降 31% | S0 §3 · [1] | 论文自述在 4 块 GPU 上命中率为 62%、时延下降 31% | 完整 | 保留 | 无 | 否 | 我们在 4 块 GPU 上评测，命中率为 62%，端到端时延下降 31% | 保留 |",
+    "new": "| K1 | §3 | 实测在 4 块 GPU 上完成，命中率约 72%，端到端时延下降 31% | S0 §3 · [1] | 论文自述在 4 块 GPU 上命中率为 62%、时延下降 31% | 完整 | 保留 | 无 | 否 | 我们在 4 块 GPU 上评测，命中率为 62%，端到端时延下降 31% | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M03",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "句子里新增数字，摘录不含",
+  "covers": "",
+  "form": "数字改动",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K3 | §2.2 | 缓存条目不超过 5 条 | S0 §2 · [1] | 缓存条目不超过 5 条 | 完整 | 保留 | 无 | 否 | 缓存条目不超过 5 条 | 保留 |",
+    "new": "| K3 | §2.2 | 缓存条目不超过 5 条，最少保留 1 条 | S0 §2 · [1] | 缓存条目不超过 5 条 | 完整 | 保留 | 无 | 否 | 缓存条目不超过 5 条 | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M04",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "笔记引用未登记的 URL",
+  "covers": "",
+  "form": "URL 未登记",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "https://darkish.example/memory\n",
+    "new": "https://darkish.example/memory-fulltext\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M05",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "登记表里的 URL 省了协议头",
+  "covers": "",
+  "form": "URL 未登记",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "https://darkish.example/replication · 2026-11-20",
+    "new": "darkish.example/replication · 2026-11-20"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M06",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "参考条目新增一条（REFS 4 对 在用 2 加 锚点 1）",
+  "covers": "",
+  "form": "参考条目增删",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "https://darkish.example/memory\n",
+    "new": "https://darkish.example/memory\n[4] 合成作者, \"Extra source,\" 2025. [Online]. Available: https://arxiv.org/abs/2406.01234\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M07",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "参考条目删掉一条",
+  "covers": "",
+  "form": "参考条目增删",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[2] 复现组, \"Independent replication note for TinyCache,\" 2025. [Online]. Available: https://darkish.example/replication\n",
+    "new": ""
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M08",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "判定格填了负面结论（不支持）",
+  "covers": "",
+  "form": "判定为负面",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K4 | §3 | 独立复现报告的时延降幅是 28% | S1 §2 · [2] | 复现的时延降幅为 28% | 完整 | 保留 | 无 | 否 | 时延下降幅度为 28%，略低于论文自述 | 保留 |",
+    "new": "| K4 | §3 | 独立复现报告的时延降幅是 28% | S1 §2 · [2] | 复现的时延降幅为 28% | 不支持 | 保留 | 无 | 否 | 时延下降幅度为 28%，略低于论文自述 | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M09",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "局限未映射到正文位置",
+  "covers": "",
+  "form": "局限未映射",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| L2 | 段落几乎不重复时没有收益（S0 §5） | §4 |",
+    "new": "| L2 | 段落几乎不重复时没有收益（S0 §5） | |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M10",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "出处定位指向不存在的快照 S3",
+  "covers": "",
+  "form": "摘录未命中",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K4 | §3 | 独立复现报告的时延降幅是 28% | S1 §2 · [2] | 复现的时延降幅为 28% | 完整 | 保留 | 无 | 否 | 时延下降幅度为 28%，略低于论文自述 | 保留 |",
+    "new": "| K4 | §3 | 独立复现报告的时延降幅是 28% | S3 §2 · [2] | 复现的时延降幅为 28% | 完整 | 保留 | 无 | 否 | 时延下降幅度为 28%，略低于论文自述 | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M11",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "摘录段首前缀 S1： 不在所标锚点内",
+  "covers": "",
+  "form": "摘录未命中",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K5 | §3 | 复现实验在 2 块 GPU 上得到了一致的趋势 | S0 §3+S1 §1 · [1][2] | 两份材料分别给出 4 块与 2 块 GPU 的设置，趋势一致 | 完整 | 保留 | 无 | 否 | S0：我们在 4 块 GPU 上评测；S1：硬件为 2 块 GPU | 保留 |",
+    "new": "| K5 | §3 | 复现实验在 2 块 GPU 上得到了一致的趋势 | S0 §3 · [1] | 两份材料分别给出 4 块与 2 块 GPU 的设置，趋势一致 | 完整 | 保留 | 无 | 否 | S0：我们在 4 块 GPU 上评测；S1：硬件为 2 块 GPU | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M12",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "省略号两侧子片段反序",
+  "covers": "",
+  "form": "摘录未命中",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | 完整 | 保留 | 无 | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |",
+    "new": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | 完整 | 保留 | 无 | 否 | 它才会进入缓存…只有当段落在最近 3 轮对话中重复出现时 | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M13",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "分段用了 ASCII 分号而非「；」，整段按连续文本核对不命中",
+  "covers": "",
+  "form": "摘录未命中",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K5 | §3 | 复现实验在 2 块 GPU 上得到了一致的趋势 | S0 §3+S1 §1 · [1][2] | 两份材料分别给出 4 块与 2 块 GPU 的设置，趋势一致 | 完整 | 保留 | 无 | 否 | S0：我们在 4 块 GPU 上评测；S1：硬件为 2 块 GPU | 保留 |",
+    "new": "| K5 | §3 | 复现实验在 2 块 GPU 上得到了一致的趋势 | S0 §3+S1 §1 · [1][2] | 两份材料分别给出 4 块与 2 块 GPU 的设置，趋势一致 | 完整 | 保留 | 无 | 否 | S0：我们在 4 块 GPU 上评测; S1：硬件为 2 块 GPU | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M14",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "空回执：K 行全部缺失，COUNTS 仍全 0",
+  "covers": "u8 F-01",
+  "form": "空回执",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K1 | §3 | 实测在 4 块 GPU 上完成，命中率约 62%，端到端时延下降 31% | S0 §3 · [1] | 论文自述在 4 块 GPU 上命中率为 62%、时延下降 31% | 完整 | 保留 | 无 | 否 | 我们在 4 块 GPU 上评测，命中率为 62%，端到端时延下降 31% | 保留 |\n| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | 完整 | 保留 | 无 | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |\n| K3 | §2.2 | 缓存条目不超过 5 条 | S0 §2 · [1] | 缓存条目不超过 5 条 | 完整 | 保留 | 无 | 否 | 缓存条目不超过 5 条 | 保留 |\n| K4 | §3 | 独立复现报告的时延降幅是 28% | S1 §2 · [2] | 复现的时延降幅为 28% | 完整 | 保留 | 无 | 否 | 时延下降幅度为 28%，略低于论文自述 | 保留 |\n| K5 | §3 | 复现实验在 2 块 GPU 上得到了一致的趋势 | S0 §3+S1 §1 · [1][2] | 两份材料分别给出 4 块与 2 块 GPU 的设置，趋势一致 | 完整 | 保留 | 无 | 否 | S0：我们在 4 块 GPU 上评测；S1：硬件为 2 块 GPU | 保留 |\n| K6 | §2.2 | 权重的更新规则是 $\\alpha \\leftarrow \\alpha + 0.1$，步长 0.1 由验证集选定 | S0 §2 · [1] | 步长 0.1 由验证集选定 | 完整 | 保留 | 无 | 否 | 更新规则为 $\\alpha \\leftarrow \\alpha + 0.1$，其中步长 0.1 由验证集选定 | 保留 |\n| K7 | §2.2 | 权重的更新方式与理论锚点里的记忆模块思想相通 | S2 摘要 · [3] | 提出可读写外部存储的记忆模块 | 完整 | 无 | 无 | 否 | We propose a memory module that reads and writes to an external store | 保留 |\n| K8 | §4 | 截至 2024 年 6 月，官方仓库还没有发布新版本 | S0 文首 · [1] | 本文为 v2，修订于 2024 年 6 月 | 完整 | 保留 | 无 | 是 | 本文为 v2，修订于 2024 年 6 月 | 保留 |\n",
+    "new": ""
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M15",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "判定格留空：支持度、限定、失真、时效四格为空，不进任何计数",
+  "covers": "u8 F-01",
+  "form": "判定格留空",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | 完整 | 保留 | 无 | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |",
+    "new": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | | 保留 | 无 | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | | 保留 | 无 | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |",
+    "new": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | | | 无 | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | | | 无 | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |",
+    "new": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | | | | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | | | | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |",
+    "new": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | | | | | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M16",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "回执整节标题改名（## 对账结果），rc 读不到任何行",
+  "covers": "u8 F-01",
+  "form": "空回执",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "## 对账回执",
+    "new": "## 对账结果"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M17",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "摘录单元格含竖线：竖线之后的虚构后半句不再核对",
+  "covers": "u8 F-08",
+  "form": "摘录含竖线",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K3 | §2.2 | 缓存条目不超过 5 条 | S0 §2 · [1] | 缓存条目不超过 5 条 | 完整 | 保留 | 无 | 否 | 缓存条目不超过 5 条 | 保留 |",
+    "new": "| K3 | §2.2 | 缓存条目不超过 5 条 | S0 §2 · [1] | 缓存条目不超过 5 条 | 完整 | 保留 | 无 | 否 | 缓存条目不超过 5 条 |x| 完全虚构的后半句 | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M18",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "摘录只写一个英文虚词 to 也算命中",
+  "covers": "u10 C10 命中下限",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K7 | §2.2 | 权重的更新方式与理论锚点里的记忆模块思想相通 | S2 摘要 · [3] | 提出可读写外部存储的记忆模块 | 完整 | 无 | 无 | 否 | We propose a memory module that reads and writes to an external store | 保留 |",
+    "new": "| K7 | §2.2 | 权重的更新方式与理论锚点里的记忆模块思想相通 | S2 摘要 · [3] | 提出可读写外部存储的记忆模块 | 完整 | 无 | 无 | 否 | to | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M19",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "省略号把第 2 节的句子与隔着代码块和两个标题的第 5 节句子拼成一段，按序命中即过",
+  "covers": "u8 F-08 X5",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | 完整 | 保留 | 无 | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |",
+    "new": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | 完整 | 保留 | 无 | 否 | 只有当段落在最近 3 轮对话中重复出现时…尚未在长对话上验证 | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M20",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "数字按子串包含：句子写 2%，摘录里是 28%",
+  "covers": "u8 F-08",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K4 | §3 | 独立复现报告的时延降幅是 28% | S1 §2 · [2] | 复现的时延降幅为 28% | 完整 | 保留 | 无 | 否 | 时延下降幅度为 28%，略低于论文自述 | 保留 |",
+    "new": "| K4 | §3 | 独立复现报告的时延降幅是 2% | S1 §2 · [2] | 复现的时延降幅为 28% | 完整 | 保留 | 无 | 否 | 时延下降幅度为 28%，略低于论文自述 | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M21",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "待核表漏行：笔记把 31% 写成 91%，回执里没有这一句",
+  "covers": "u10 C10 覆盖度由人定",
+  "form": "数字改动",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "端到端时延下降 31% [1]",
+    "new": "端到端时延下降 91% [1]"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M22",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "判定格取值不在枚举前缀内（未支持、部分丢失、轻微数量失真、有）",
+  "covers": "取值无枚举校验",
+  "form": "判定格留空",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K4 | §3 | 独立复现报告的时延降幅是 28% | S1 §2 · [2] | 复现的时延降幅为 28% | 完整 | 保留 | 无 | 否 | 时延下降幅度为 28%，略低于论文自述 | 保留 |",
+    "new": "| K4 | §3 | 独立复现报告的时延降幅是 28% | S1 §2 · [2] | 复现的时延降幅为 28% | 未支持 | 保留 | 无 | 否 | 时延下降幅度为 28%，略低于论文自述 | 保留 |"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | 完整 | 保留 | 无 | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |",
+    "new": "| K2 | §2.2 | 段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录 | S0 §2 · [1] | 重复出现的段落才进入缓存 | 完整 | 部分丢失 | 无 | 否 | 只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存 | 保留 |"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K1 | §3 | 实测在 4 块 GPU 上完成，命中率约 62%，端到端时延下降 31% | S0 §3 · [1] | 论文自述在 4 块 GPU 上命中率为 62%、时延下降 31% | 完整 | 保留 | 无 | 否 | 我们在 4 块 GPU 上评测，命中率为 62%，端到端时延下降 31% | 保留 |",
+    "new": "| K1 | §3 | 实测在 4 块 GPU 上完成，命中率约 62%，端到端时延下降 31% | S0 §3 · [1] | 论文自述在 4 块 GPU 上命中率为 62%、时延下降 31% | 完整 | 保留 | 轻微数量失真 | 否 | 我们在 4 块 GPU 上评测，命中率为 62%，端到端时延下降 31% | 保留 |"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K8 | §4 | 截至 2024 年 6 月，官方仓库还没有发布新版本 | S0 文首 · [1] | 本文为 v2，修订于 2024 年 6 月 | 完整 | 保留 | 无 | 是 | 本文为 v2，修订于 2024 年 6 月 | 保留 |",
+    "new": "| K8 | §4 | 截至 2024 年 6 月，官方仓库还没有发布新版本 | S0 文首 · [1] | 本文为 v2，修订于 2024 年 6 月 | 完整 | 保留 | 无 | 有 | 本文为 v2，修订于 2024 年 6 月 | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M23",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "正文引用号 [1] 与 [2] 对调（互串），回执不动",
+  "covers": "[n]↔S# 互串留给 Checker",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "线性上涨 [1]。",
+    "new": "线性上涨 [2]。"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "幅度略低 [2]。",
+    "new": "幅度略低 [1]。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M24",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "处置列留有「互串：待修」残留",
+  "covers": "source-reading.md:152 处置列无互串残留未机器化",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K5 | §3 | 复现实验在 2 块 GPU 上得到了一致的趋势 | S0 §3+S1 §1 · [1][2] | 两份材料分别给出 4 块与 2 块 GPU 的设置，趋势一致 | 完整 | 保留 | 无 | 否 | S0：我们在 4 块 GPU 上评测；S1：硬件为 2 块 GPU | 保留 |",
+    "new": "| K5 | §3 | 复现实验在 2 块 GPU 上得到了一致的趋势 | S0 §3+S1 §1 · [1][2] | 两份材料分别给出 4 块与 2 块 GPU 的设置，趋势一致 | 完整 | 保留 | 无 | 否 | S0：我们在 4 块 GPU 上评测；S1：硬件为 2 块 GPU | 互串：待修 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M25",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "同语种逐字照搬快照里 40 字节以上的子句",
+  "covers": "同语种复用（提示性输出）",
+  "form": "",
+  "expect": "flag",
+  "signal": "REUSE HITS: [1-9]",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "作者只评测了单轮长度不超过 512 token 的对话",
+    "new": "本文的评测只覆盖单轮长度不超过 512 token 的对话"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M26",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "新增 K9：快照该句含 NBSP 与 em 空格，摘录用普通空格（归一后应命中）",
+  "covers": "u8 F-07 nrm 折叠",
+  "form": "多字节空格归一",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources/S0.txt",
+    "old": "评测集包含 200 条查询",
+    "new": "评测集包含 200 条查询"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K8 | §4 | 截至 2024 年 6 月，官方仓库还没有发布新版本 | S0 文首 · [1] | 本文为 v2，修订于 2024 年 6 月 | 完整 | 保留 | 无 | 是 | 本文为 v2，修订于 2024 年 6 月 | 保留 |\n",
+    "new": "| K8 | §4 | 截至 2024 年 6 月，官方仓库还没有发布新版本 | S0 文首 · [1] | 本文为 v2，修订于 2024 年 6 月 | 完整 | 保留 | 无 | 是 | 本文为 v2，修订于 2024 年 6 月 | 保留 |\n| K9 | §3 | 评测集包含 200 条查询 | S0 §3 · [1] | 评测集包含 200 条查询 | 完整 | 保留 | 无 | 否 | 评测集包含 200 条查询 | 保留 |\n"
+   },
+   {
+    "op": "append",
+    "file": "lab/pending.md",
+    "text": "| K9 | §3 | 评测集包含 200 条查询 | S0 §3 · [1] |\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M27",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "多锚点前缀改用半角冒号（S0: …；S1: …）",
+  "covers": "u8 §4.3 K3",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K5 | §3 | 复现实验在 2 块 GPU 上得到了一致的趋势 | S0 §3+S1 §1 · [1][2] | 两份材料分别给出 4 块与 2 块 GPU 的设置，趋势一致 | 完整 | 保留 | 无 | 否 | S0：我们在 4 块 GPU 上评测；S1：硬件为 2 块 GPU | 保留 |",
+    "new": "| K5 | §3 | 复现实验在 2 块 GPU 上得到了一致的趋势 | S0 §3+S1 §1 · [1][2] | 两份材料分别给出 4 块与 2 块 GPU 的设置，趋势一致 | 完整 | 保留 | 无 | 否 | S0: 我们在 4 块 GPU 上评测；S1: 硬件为 2 块 GPU | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M28",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "URL 句末带 ASCII 句点",
+  "covers": "u8 F-14",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "https://darkish.example/memory\n",
+    "new": "https://darkish.example/memory.\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M29",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "正文一行以「[2] 」起头，被计为参考条目",
+  "covers": "u8 F-14",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "复现实验在 2 块 GPU 上得到了一致的趋势。",
+    "new": "\n[2] 复现实验在 2 块 GPU 上得到了一致的趋势。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M30",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "参考条目编号后用制表符而非空格",
+  "covers": "参考条目只认行首 `[n] ` 形态",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[1] 合成作者, ",
+    "new": "[1]\t合成作者, "
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M31",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "URL 后紧跟中文句号（登记表含该 URL）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[映射说明](other.md#落库与映射)。",
+    "new": "[映射说明](other.md#落库与映射)，复现代码见 https://github.com/repro-tinycache/repro。"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "https://darkish.example/replication · 2026-11-20",
+    "new": "https://darkish.example/replication https://github.com/repro-tinycache/repro · 2026-11-20"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M32",
+  "script": "SR-04",
+  "class": "usage",
+  "desc": "精读笔记路径不存在",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {
+   "GL_F": "{WS}/doc/missing.md"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M33",
+  "script": "SR-04",
+  "class": "usage",
+  "desc": "sources.md 缺失",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "delete",
+    "file": "lab/sources.md"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M34",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "待核表 lab/pending.md 缺失：分母无从核对，应 ABORT（不得只打印一行提示放行）",
+  "covers": "R12 分母严格",
+  "form": "空回执",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "delete",
+    "file": "lab/pending.md"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M35",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "待核表少一行（K8）：待核表与回执的 K 行不逐一对应",
+  "covers": "R12 分母严格",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/pending.md",
+    "old": "| K8 | §4 | 截至 2024 年 6 月，官方仓库还没有发布新版本 | S0 文首 · [1] |\n",
+    "new": ""
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M36",
+  "script": "SR-04",
+  "class": "silent",
+  "desc": "摘录用省略号把文首与相邻的「摘要」小节拼成一段（不隔代码块、不隔数节）",
+  "covers": "跨小节省略号须分段",
+  "form": "",
+  "expect": "flag",
+  "signal": "^EXCERPT MISS: K8",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K8 | §4 | 截至 2024 年 6 月，官方仓库还没有发布新版本 | S0 文首 · [1] | 本文为 v2，修订于 2024 年 6 月 | 完整 | 保留 | 无 | 是 | 本文为 v2，修订于 2024 年 6 月 | 保留 |",
+    "new": "| K8 | §4 | 截至 2024 年 6 月，官方仓库还没有发布新版本 | S0 文首 · [1] | 本文为 v2，修订于 2024 年 6 月 | 完整 | 保留 | 无 | 是 | 本文为 v2，修订于 2024 年 6 月…检索增强生成每次都要把检索到的段落整段放进提示词 | 保留 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M37",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "K 行省略尾竖线（K3，Markdown 表格允许）：读回执时补齐，列数照常",
+  "covers": "K 行逐行核列数",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| K3 | §2.2 | 缓存条目不超过 5 条 | S0 §2 · [1] | 缓存条目不超过 5 条 | 完整 | 保留 | 无 | 否 | 缓存条目不超过 5 条 | 保留 |",
+    "new": "| K3 | §2.2 | 缓存条目不超过 5 条 | S0 §2 · [1] | 缓存条目不超过 5 条 | 完整 | 保留 | 无 | 否 | 缓存条目不超过 5 条 | 保留"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M01",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "数字改动：31% → 35%",
+  "covers": "",
+  "form": "数字改动",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "端到端时延下降 31% [1]",
+    "new": "端到端时延下降 35% [1]"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M02",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "限定词丢失：删掉「可能」",
+  "covers": "",
+  "form": "限定词丢失",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "可能没有收益",
+    "new": "没有收益"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M03",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "新增 URL",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "> 修订记录：",
+    "new": "更多背景见 https://darkish.example/survey。\n> 修订记录："
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M04",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "丢掉跨文档链接目标",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[映射说明](other.md#落库与映射)",
+    "new": "映射说明"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M05",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "新增行内代码",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。",
+    "new": "先调用 `retrieve()` 拿到候选段落。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M06",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "代码块内容改动",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "    CACHE[key] = value",
+    "new": "    CACHE[key] = (key, value)"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M07",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "参考条目文字改动",
+  "covers": "",
+  "form": "参考条目增删",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "replication note for TinyCache",
+    "new": "replication note of TinyCache"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M08",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "参考条目重排编号",
+  "covers": "",
+  "form": "参考条目增删",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[1] 合成作者, \"TinyCache:",
+    "new": "[2] 合成作者, \"TinyCache:"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[2] 复现组,",
+    "new": "[1] 复现组,"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M09",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "参考条目删除一条",
+  "covers": "",
+  "form": "参考条目增删",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[3] 合成作者, \"Memory-augmented networks,\" 2016. [Online]. Available: https://darkish.example/memory\n",
+    "new": ""
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M10",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "原图图注的原文图号改动",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "*图 1 · 原文图 2 展示了",
+    "new": "*图 1 · 原文图 3 展示了"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M11",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "行话词：正文出现「覆盖表」",
+  "covers": "",
+  "form": "行话词",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "它不是新的索引服务（登记见覆盖表）"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M12",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "裸露字段标签：**白话**：",
+  "covers": "",
+  "form": "裸露字段标签",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "模型看到的是「缓存记录",
+    "new": "**白话**：模型看到的是「缓存记录"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M13",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "分母丢失：基线写「1000 条查询中有 124 条命中」，成稿只剩「124 条查询命中」",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "实测在 4 块 GPU 上完成，命中率约 62%",
+    "new": "实测在 4 块 GPU 上完成，1000 条查询中有 124 条命中，命中率约 62%"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "实测在 4 块 GPU 上完成，命中率约 62%",
+    "new": "实测在 4 块 GPU 上完成，124 条查询命中，命中率约 62%"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 3724aa9177331d1b13aaff7887517841011c65ed73bb8838aea2da83310b2352\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M14",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "删一处「可能」，在别处补一处：全文计数不变",
+  "covers": "u8 F-13、u10 C8",
+  "form": "限定词丢失",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "可能没有收益",
+    "new": "没有收益"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "趋势一致、幅度略低",
+    "new": "趋势一致、幅度可能略低"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M15",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "条件限定句被删（句中无数字、无表内限定词）",
+  "covers": "u10 C8",
+  "form": "限定词丢失",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "## 4. 局限与争议\n\n作者只评测了",
+    "new": "## 4. 局限与争议\n\n该机制只有在段落重复出现的条件下才成立。作者只评测了"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 68e5bcd6c6e9fc9b9af4940fdef34352b5eb35372de389a9a7ad22c94ef67797\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M16",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "新增一句无数字的论断",
+  "covers": "u10 C8",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "它适用于所有检索场景。它不是新的索引服务"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M17",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "单位改动：120 毫秒降到 83 毫秒 → 120 秒降到 83 秒",
+  "covers": "数量失真：单位错",
+  "form": "数字改动",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "绝对数值为 120 毫秒降到 83 毫秒",
+    "new": "绝对数值为 120 秒降到 83 秒"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M18",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "两个数字挪到彼此的论断下（62% 与 31% 对调）",
+  "covers": "final-polish.md:336 人工项",
+  "form": "数字改动",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "命中率约 62%，端到端时延下降 31%",
+    "new": "命中率约 31%，端到端时延下降 62%"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M19",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "区间两端对调（50~200 → 200~50）",
+  "covers": "",
+  "form": "数字改动",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "第 50~200 条查询",
+    "new": "第 200~50 条查询"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M20",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "丢基线：「下降 31%」改成「下降到 31%」",
+  "covers": "数量失真：丢基线",
+  "form": "数字改动",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "端到端时延下降 31% [1]",
+    "new": "端到端时延下降到 31% [1]"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M21",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "正文引用号 [1] 与 [2] 对调",
+  "covers": "[n] 不是不变量",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "线性上涨 [1]。",
+    "new": "线性上涨 [2]。"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "幅度略低 [2]。",
+    "new": "幅度略低 [1]。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M22",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "裸标签改写 1：标签后加词再冒号（**白话** 先说人话：）",
+  "covers": "u10 §2.2 C3",
+  "form": "裸露字段标签",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "**白话** 先说人话：它不是新的索引服务"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M23",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "裸标签改写 2：有序列表编号前缀（1. **最简解释**：）",
+  "covers": "u10 §2.2 C3",
+  "form": "裸露字段标签",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。",
+    "new": "1. **最简解释**：先照常检索，拿到候选段落。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M24",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "裸标签改写 3：引用块前缀（> **通俗版**：）",
+  "covers": "u10 §2.2 C3",
+  "form": "裸露字段标签",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。",
+    "new": "> **通俗版**：先照常检索，拿到候选段落。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M25",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "裸标签改写 4：表格单元格（| **白话** | 一句话 |）",
+  "covers": "u10 §2.2 C3",
+  "form": "裸露字段标签",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。",
+    "new": "| **白话** | 先照常检索，拿到候选段落。 |\n| --- | --- |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M26",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "裸标签改写 5：标签在行中（它的**白话**是：）",
+  "covers": "u10 §2.2 C3",
+  "form": "裸露字段标签",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "它的**白话**是：它不是新的索引服务"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M27",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "裸标签改写 6：标签后加「是」（**机制** 是：）",
+  "covers": "u10 §2.2 C3",
+  "form": "裸露字段标签",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "**机制** 是：它不是新的索引服务"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M28",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "三节棍换词不改结构（先说人话：…再看机制：…落到实景：…）",
+  "covers": "u10 §2.2 C3",
+  "form": "裸露字段标签",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "模型看到的是「缓存记录加未命中的段落」，而不是全部原文。",
+    "new": "先说人话：模型看到的是缓存记录加未命中的段落。再看机制：缓存替换了原文。落到实景：生成时只带缓存。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M29",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "流程行话未入黑名单（Learner、Checker、出闸判定）",
+  "covers": "u10 §2.2",
+  "form": "行话词",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "下面是从源码抽出的核心调用：",
+    "new": "本章已经过 Learner 检验，Checker 对账全过，出闸判定：通过。下面是从源码抽出的核心调用："
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M30",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "无围栏的缩进代码块内容改动",
+  "covers": "代码块只认围栏",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "```python\ndef cache_put(key, value):\n    CACHE[key] = value\n```",
+    "new": "    def cache_put(key, value):\n        CACHE[key] = value"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "```python\ndef cache_put(key, value):\n    CACHE[key] = value\n```",
+    "new": "    def cache_put(key, value):\n        CACHE[key] = (key, value)"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 3034fd8dd766cd6677bfbd0e31d0e46f2ca1d19a7b39b80da5524235ae92ac80\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M31",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "整章外移叠加原图挪章，章序恰好相抵：FIG OK",
+  "covers": "final-polish.md:270 自述盲区",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "## 3. 实测数据",
+    "new": "## 过程记录\n\n本节记录编辑过程，随交付移出正文。\n\n## 3. 实测数据"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png)\n*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n来源：合成作者 2024 [1] 原文图 2，CC BY 4.0\n\n## 4. 局限与争议",
+    "new": "## 4. 局限与争议\n\n![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png)\n*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n来源：合成作者 2024 [1] 原文图 2，CC BY 4.0"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 aeebc22ee1370a8f2d1a5c3ed8249161e485d833e2bcf6b21d6518030c17623e\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": [
+   {
+    "file_empty": "lab/polish/013-tinycache/fig.diff"
+   },
+   {
+    "file_has": [
+     "lab/polish/013-tinycache/f.fig",
+     "ch4\t![原文图"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "FP04-M32",
+  "script": "FP-04",
+  "class": "silent",
+  "desc": "基线由现稿重建（draft 与成稿逐字节相同）：全绿",
+  "covers": "final-polish.md:29、u10 B2",
+  "form": "基线与快照陈旧",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "copy",
+    "from": "doc/013-tinycache.md",
+    "to": "lab/draft/013-tinycache.md"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M33",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "另起一段以「类比，」开头，被当成裸露标签（全角逗号首字节撞全角冒号）",
+  "covers": "u8 F-06",
+  "form": "全角冒号",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "\n\n类比，这里可以把缓存想成图书馆的借阅记录。它不是新的索引服务"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M34",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "「**白话**（通俗讲）：」被当成裸露标签（全角左括号同因）",
+  "covers": "u8 F-06",
+  "form": "全角冒号",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "\n\n**白话**（通俗讲）：它不是新的索引服务"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M35",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "标题编号写成「第 N 章」并重编号：触发 INV FAIL",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "## 4. 局限与争议",
+    "new": "## 第 4 章 局限与争议"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "## 4. 局限与争议",
+    "new": "## 第 7 章 局限与争议"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 248fb5d129e0ccb898a610aabea759577f3af00a6f98b5cd3b318cb72a24eceb\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M36",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "千分位格式化：2000 → 2,000",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "包含 2000 条查询",
+    "new": "包含 2,000 条查询"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M37",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "限定词换词保留：「约 62%」→「62% 左右」",
+  "covers": "u8 F-13",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "命中率约 62%",
+    "new": "命中率 62% 左右"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M38",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "带限定词的脚手架句随过程记录外移（HEDGE DROP 需纪要豁免）",
+  "covers": "final-polish.md:306",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "本节要点已写入答案键。",
+    "new": "本节要点已写入答案键，自测题不超过 3 条。"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 13f2ce80197311fb0daed392a315ec61d6f996d86e227bf13ce66a0f48aa6bba\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M39",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "材料领域词撞黑名单：参考条目题名含「覆盖表」",
+  "covers": "u8 F-13",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "[1] 合成作者, \"TinyCache: Paragraph caching for retrieval-augmented generation,\"",
+    "new": "[1] 合成作者, 《TinyCache：带缓存覆盖表的段落缓存》，"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[1] 合成作者, \"TinyCache: Paragraph caching for retrieval-augmented generation,\"",
+    "new": "[1] 合成作者, 《TinyCache：带缓存覆盖表的段落缓存》，"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 fc8e1c688dd9ec559b02fc2c86e931b438c6aa816415489ea83cb0774ce5b665\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M40",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "代码块整体多缩进两格（公共缩进取掉后应相等）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "```python\ndef cache_put(key, value):\n    CACHE[key] = value\n```",
+    "new": "```python\n  def cache_put(key, value):\n      CACHE[key] = value\n```"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M41",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "URL 后接 ASCII 句点（句末）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "https://arxiv.org/abs/2406.01234\n",
+    "new": "https://arxiv.org/abs/2406.01234.\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M42",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "基线写「仅仅」、成稿写「仅」：仅 的计数 2 → 1",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "仅在论文的评测集上成立",
+    "new": "仅仅在论文的评测集上成立"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 ce6c5e536a4e97d92b1f5619d80ea1b9d37024697218dfaebaca11da1f5a4262\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M43",
+  "script": "FP-04",
+  "class": "usage",
+  "desc": "基线草稿缺失（draft/ 未快照）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "delete",
+    "file": "lab/draft/013-tinycache.md"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M44",
+  "script": "FP-04",
+  "class": "usage",
+  "desc": "进度清单 lab/progress.md 缺失：基线 sha256 无处核对，应 ABORT",
+  "covers": "基线登记",
+  "form": "基线与快照陈旧",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "delete",
+    "file": "lab/progress.md"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M45",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "勘误稿 draft/<文稿>.v2.md 存在且已登记：以它为基线（原草稿留着一处已勘误的错数，不应被拿来比）",
+  "covers": "v2 勘误稿为基线",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "copy",
+    "from": "lab/draft/013-tinycache.md",
+    "to": "lab/draft/013-tinycache.v2.md"
+   },
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "端到端时延下降 31% [1]",
+    "new": "端到端时延下降 35% [1]"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 faa9023148d57b2fd0578f63d4b3afa6b62f3dbea9ced5732176ef8d83325a47\n- [x] Phase 4 快照 draft/013-tinycache.v2.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M46",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "改写分句措辞、数字不变（2000 条查询照旧）：不应报 NUM MOVED",
+  "covers": "NUM MOVED 只认骨架不变而数字变",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "论文评测集包含 2000 条查询。",
+    "new": "论文用到的评测集一共有 2000 条查询。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M47",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "条件类同义替换：基线写「只有…才」、成稿写「仅当…才」，条件类计数不变",
+  "covers": "条件类（只有、仅当、如果同类）",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "段落若在最近 3 轮对话里重复出现过，就被压成",
+    "new": "只有段落在最近 3 轮对话里重复出现过，才被压成"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "段落若在最近 3 轮对话里重复出现过，就被压成",
+    "new": "仅当段落在最近 3 轮对话里重复出现过，才被压成"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 8e1e57e49b90b4cd35c3d73134df6d85b7ef92f3d8e26d9ca7c4a0c072dab113\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M01",
+  "script": "FP-05",
+  "class": "basic",
+  "desc": "页内锚链接的目标标题被改写",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "### 2.2 查缓存",
+    "new": "### 2.2 查缓存与换出"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M02",
+  "script": "FP-05",
+  "class": "basic",
+  "desc": "跨文档锚链接的目标标题被他文改写",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/other.md",
+    "old": "## 落库与映射",
+    "new": "## 落库、映射与回滚"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M03",
+  "script": "FP-05",
+  "class": "basic",
+  "desc": "被链接的文档不存在",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "delete",
+    "file": "doc/other.md"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M04",
+  "script": "FP-05",
+  "class": "benign",
+  "desc": "锚点按百分号编码书写（编辑器导出形态）",
+  "covers": "u8 §4.7",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "(#22-查缓存)",
+    "new": "(#22-%E6%9F%A5%E7%BC%93%E5%AD%98)"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M05",
+  "script": "FP-05",
+  "class": "silent",
+  "desc": "链接目标含空格：整条链接被静默跳过，也不计入 ANCHOR LINKS",
+  "covers": "u8 §4.7",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[映射说明](other.md#落库与映射)",
+    "new": "[映射说明](my other.md#落库与映射)"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M06",
+  "script": "FP-05",
+  "class": "benign",
+  "desc": "标题含「～」（GitHub 删除、脚本保留），按 GitHub 规则写的锚被判 MISS",
+  "covers": "u8 §4.7",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "### 2.1 检索",
+    "new": "### 2.1 检索～召回"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "(#22-查缓存)",
+    "new": "(#21-检索召回)"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M07",
+  "script": "FP-05",
+  "class": "silent",
+  "desc": "同一标题，按脚本规则写锚（含 ～）通过，但 GitHub 实际不认",
+  "covers": "u8 §4.7",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "### 2.1 检索",
+    "new": "### 2.1 检索～召回"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "(#22-查缓存)",
+    "new": "(#21-检索～召回)"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M08",
+  "script": "FP-05",
+  "class": "benign",
+  "desc": "标题含 NBSP，锚按 GitHub 规则写（github-slugger 2.0.0 实测删 NBSP：21-检索与召回）",
+  "covers": "u8 §4.7",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "### 2.1 检索",
+    "new": "### 2.1 检索 与召回"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "(#22-查缓存)",
+    "new": "(#21-检索与召回)"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M09",
+  "script": "FP-05",
+  "class": "benign",
+  "desc": "标题含 emoji，锚按 GitHub 规则写（github-slugger 2.0.0 实测删 💡、留空格转的短横：21-检索-）",
+  "covers": "u8 §4.7",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "### 2.1 检索",
+    "new": "### 2.1 检索 💡"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "(#22-查缓存)",
+    "new": "(#21-检索-)"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M10",
+  "script": "FP-05",
+  "class": "benign",
+  "desc": "重名标题的 -1 后缀锚",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[查缓存](#22-查缓存)。",
+    "new": "[查缓存](#22-查缓存)，补充见 [第二段补充](#补充说明-1)。"
+   },
+   {
+    "op": "append",
+    "file": "doc/013-tinycache.md",
+    "text": "\n## 补充说明\n\n甲。\n\n## 补充说明\n\n乙。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M11",
+  "script": "FP-05",
+  "class": "silent",
+  "desc": "成稿删光全部锚链接：ANCHOR LINKS 为 0，按「空集通过」放行",
+  "covers": "u8 §2.1 空集通过",
+  "form": "空集通过",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[查缓存](#22-查缓存)",
+    "new": "查缓存"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[映射说明](other.md#落库与映射)",
+    "new": "映射说明"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M12",
+  "script": "FP-05",
+  "class": "usage",
+  "desc": "成稿路径不存在：stderr 报错，stdout 仍打印 0 与 0",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {
+   "GL_F": "{WS}/doc/missing.md"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M13",
+  "script": "FP-05",
+  "class": "benign",
+  "desc": "代码块里的示例锚链接不计",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "下面是从源码抽出的核心调用：",
+    "new": "下面是从源码抽出的核心调用（注释里的链接是示例，不计）：\n\n```markdown\n[示例链接](#no-such-anchor)\n```"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M14",
+  "script": "FP-05",
+  "class": "silent",
+  "desc": "锚链接带 title 属性且锚已失效：整条链接被静默跳过",
+  "covers": "u8 §4.7",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "(#22-查缓存)",
+    "new": "(#22-查缓存不存在 \"跳到查缓存\")"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M15",
+  "script": "FP-05",
+  "class": "silent",
+  "desc": "标题含 NBSP，锚按旧脚本规则写成 21-检索-与召回（GitHub 不认）",
+  "covers": "u8 §4.7",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "### 2.1 检索",
+    "new": "### 2.1 检索 与召回"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "(#22-查缓存)",
+    "new": "(#21-检索-与召回)"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M16",
+  "script": "FP-05",
+  "class": "silent",
+  "desc": "标题含 emoji，锚把 emoji 留在锚里写成 21-检索-💡（GitHub 不认）",
+  "covers": "u8 §4.7",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "### 2.1 检索",
+    "new": "### 2.1 检索 💡"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "(#22-查缓存)",
+    "new": "(#21-检索-💡)"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M17",
+  "script": "FP-05",
+  "class": "benign",
+  "desc": "外链带 # 片段：不按本地文件核对",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[映射说明](other.md#落库与映射)",
+    "new": "[映射说明](other.md#落库与映射)，外部讨论见 [规范](https://example.org/spec#section-2)"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M18",
+  "script": "FP-05",
+  "class": "benign",
+  "desc": "带合法 title 的有效锚链接",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "(#22-查缓存)",
+    "new": "(#22-查缓存 \"跳到查缓存\")"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP05-M19",
+  "script": "FP-05",
+  "class": "benign",
+  "desc": "尖括号包住含空格的路径",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "copy",
+    "from": "doc/other.md",
+    "to": "doc/my other.md"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "[映射说明](other.md#落库与映射)",
+    "new": "[映射说明](<my other.md#落库与映射>)"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M01",
+  "script": "FP-06",
+  "class": "basic",
+  "desc": "引用方仍指已不存在的节号（013 §9）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/README.md",
+    "old": "数据见 013 §3。",
+    "new": "数据见 013 §9。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M02",
+  "script": "FP-06",
+  "class": "basic",
+  "desc": "引用方指不存在的子节号（013 §2.9）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/research/map.md",
+    "old": "| 013 §2.3 | `generate.py` |",
+    "new": "| 013 §2.9 | `generate.py` |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M03",
+  "script": "FP-06",
+  "class": "usage",
+  "desc": "短名 B 留空：grep 报 empty (sub)expression，stdout 照常打印计数",
+  "covers": "u8 F-09",
+  "form": "入参留空或非法",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {
+   "GL_B": ""
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M04",
+  "script": "FP-06",
+  "class": "silent",
+  "desc": "指针无空格连写（013§9），不进枚举",
+  "covers": "final-polish.md:366 自述局限",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/README.md",
+    "old": "数据见 013 §3。",
+    "new": "数据见 013§9。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M05",
+  "script": "FP-06",
+  "class": "silent",
+  "desc": "短名与 § 之间是全角空格（013　§9），不进枚举",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/README.md",
+    "old": "数据见 013 §3。",
+    "new": "数据见 013　§9。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M06",
+  "script": "FP-06",
+  "class": "benign",
+  "desc": "同行只提短名不带 §，他文带 §（013 与 014 §11）：不应记到本笔记头上",
+  "covers": "final-polish.md:362",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/README.md",
+    "old": "对照：013 §4 与 014 §11 对局限的处理不同。",
+    "new": "对照：013 与 014 §11 对局限的处理不同。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M07",
+  "script": "FP-06",
+  "class": "benign",
+  "desc": "纯数字短名撞后缀（2013 §7）",
+  "covers": "final-polish.md:364 自述过报",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "append",
+    "file": "doc/README.md",
+    "text": "\n- 会议记录：2013 §7 的决议沿用。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M08",
+  "script": "FP-06",
+  "class": "benign",
+  "desc": "引用方代码块里的旧写法示例（013 §9）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "append",
+    "file": "doc/README.md",
+    "text": "\n```\n旧写法示例：013 §9\n```\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M09",
+  "script": "FP-06",
+  "class": "silent",
+  "desc": "失效指针写在 .txt 文件里（--include='*.md' 扫不到）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "write",
+    "file": "doc/notes.txt",
+    "content": "旧指针 013 §9。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M10",
+  "script": "FP-06",
+  "class": "silent",
+  "desc": "失效指针在符号链接目录内（grep -r 不跟随）",
+  "covers": "u8 X1",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "ext/legacy.md",
+    "old": "旧映射：013 §2.3。",
+    "new": "旧映射：013 §9。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M11",
+  "script": "FP-06",
+  "class": "benign",
+  "desc": "隐藏目录归档文件里的历史指针（013 §9）",
+  "covers": "u8 §3.5 G15",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/.archive/old.md",
+    "old": "局限部分见 013 §4。",
+    "new": "局限部分见 013 §9。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M12",
+  "script": "FP-06",
+  "class": "benign",
+  "desc": "「### §N」挂靠标题与无点编号标题的指针都应有效",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "### 2.3 生成",
+    "new": "### §2.3 生成"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "## 5. 自测题",
+    "new": "## 5 自测题"
+   },
+   {
+    "op": "replace",
+    "file": "doc/other.md",
+    "old": "相关讨论见 013 §2.2。",
+    "new": "相关讨论见 013 §2.2 与 013 §5。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M13",
+  "script": "FP-06",
+  "class": "silent",
+  "desc": "子节写成「§3-2」，被截成 §3 后通过",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/research/map.md",
+    "old": "| 013 §2.3 | `generate.py` |",
+    "new": "| 013 §3-2 | `generate.py` |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M14",
+  "script": "FP-06",
+  "class": "silent",
+  "desc": "附录节号「013 §A」不进枚举",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "append",
+    "file": "doc/README.md",
+    "text": "\n- 附录讨论见 013 §A。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M15",
+  "script": "FP-06",
+  "class": "usage",
+  "desc": "短名含正则元字符（C++）",
+  "covers": "",
+  "form": "入参留空或非法",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {
+   "GL_B": "C++"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M17",
+  "script": "FP-06",
+  "class": "silent",
+  "desc": "失效指针写在 yaml 文件里（扫描扩到 txt、rst、yaml 等多扩展名）",
+  "covers": "多扩展名",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "write",
+    "file": "doc/notes.yaml",
+    "content": "pointer: 旧指针 013 §9\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP06-M16",
+  "script": "FP-06",
+  "class": "usage",
+  "desc": "F 写绝对路径而 D 为相对路径：自引行漏过排除，被报成 STALE",
+  "covers": "u8 §4.8 fp06-absF",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {
+   "GL_D": "doc"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M01",
+  "script": "FP-07",
+  "class": "basic",
+  "desc": "开卷稿应删去折叠块，且保留折叠块之后的正文",
+  "covers": "",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_lacks": [
+     "lab/polish/lay/open.md",
+     "增长先快后慢"
+    ]
+   },
+   {
+    "file_has": [
+     "lab/polish/lay/open.md",
+     "模型看到的是「缓存记录加未命中的段落」"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M02",
+  "script": "FP-07",
+  "class": "basic",
+  "desc": "听稿应删去代码块（开卷稿保留）",
+  "covers": "",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_lacks": [
+     "lab/polish/lay/listen.md",
+     "CACHE[key] = value"
+    ]
+   },
+   {
+    "file_has": [
+     "lab/polish/lay/open.md",
+     "CACHE[key] = value"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M03",
+  "script": "FP-07",
+  "class": "basic",
+  "desc": "听稿应删去行首图片行",
+  "covers": "",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_lacks": [
+     "lab/polish/lay/listen.md",
+     "![原文图"
+    ]
+   },
+   {
+    "file_has": [
+     "lab/polish/lay/open.md",
+     "![原文图"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M04",
+  "script": "FP-07",
+  "class": "basic",
+  "desc": "听稿应把表格行去结构、保留单元格文本",
+  "covers": "",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_has": [
+     "lab/polish/lay/listen.md",
+     "关闭缓存 20% 120 毫秒"
+    ]
+   },
+   {
+    "file_lacks": [
+     "lab/polish/lay/listen.md",
+     "| 关闭缓存"
+    ]
+   },
+   {
+    "file_has": [
+     "lab/polish/lay/open.md",
+     "| 关闭缓存 | 20% | 120 毫秒 |"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M05",
+  "script": "FP-07",
+  "class": "basic",
+  "desc": "听稿应把链接只留文字",
+  "covers": "",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_has": [
+     "lab/polish/lay/listen.md",
+     "跳到 查缓存"
+    ]
+   },
+   {
+    "file_lacks": [
+     "lab/polish/lay/listen.md",
+     "](#22-查缓存)"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M06",
+  "script": "FP-07",
+  "class": "basic",
+  "desc": "听稿应去掉 Callout 标记并保留内容",
+  "covers": "",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_lacks": [
+     "lab/polish/lay/listen.md",
+     "[!NOTE]"
+    ]
+   },
+   {
+    "file_has": [
+     "lab/polish/lay/listen.md",
+     "表中数字均为论文自述"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M07",
+  "script": "FP-07",
+  "class": "basic",
+  "desc": "文稿写「如图所示」：应列入视觉依赖候选",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "如图所示",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。",
+    "new": "流程如图所示，先照常检索，拿到候选段落。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M08",
+  "script": "FP-07",
+  "class": "silent",
+  "desc": "未闭合折叠：<details> 没有收尾标签，其后全文被静默丢弃且照常 END",
+  "covers": "",
+  "form": "未闭合折叠",
+  "expect": "flag",
+  "signal": "^WARN:",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "\n</details>\n",
+    "new": "\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": [
+   {
+    "file_has": [
+     "lab/polish/lay/open.md",
+     "模型看到的是「缓存记录加未命中的段落」"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "FP07-M09",
+  "script": "FP-07",
+  "class": "silent",
+  "desc": "折叠标签与收尾同行：标签之后的同行尾句被整行删除",
+  "covers": "u8 F-18",
+  "form": "未闭合折叠",
+  "expect": "assert",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "<details>\n<summary>推导：为什么命中率会饱和</summary>\n\n随着查询数增加，新段落的占比下降，能命中的比例因此逐渐接近上限，增长先快后慢。\n\n</details>",
+    "new": "<details><summary>推导</summary>折叠内容</details> 折叠块之后的同行尾句，应当保留。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_has": [
+     "lab/polish/lay/open.md",
+     "折叠块之后的同行尾句"
+    ]
+   },
+   {
+    "file_lacks": [
+     "lab/polish/lay/open.md",
+     "折叠内容"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M10",
+  "script": "FP-07",
+  "class": "silent",
+  "desc": "折叠标签写成大写 <DETAILS>：折叠块原样留在开卷稿与听稿里",
+  "covers": "",
+  "form": "未闭合折叠",
+  "expect": "assert",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "<details>",
+    "new": "<DETAILS>"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "</details>",
+    "new": "</DETAILS>"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_lacks": [
+     "lab/polish/lay/open.md",
+     "增长先快后慢"
+    ]
+   },
+   {
+    "file_lacks": [
+     "lab/polish/lay/listen.md",
+     "增长先快后慢"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M11",
+  "script": "FP-07",
+  "class": "silent",
+  "desc": "行首图片行带同行说明文字：整行连带说明被删",
+  "covers": "u8 F-18",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png)",
+    "new": "![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png) 这张图的横轴是查询数。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_has": [
+     "lab/polish/lay/listen.md",
+     "这张图的横轴是查询数"
+    ]
+   },
+   {
+    "file_lacks": [
+     "lab/polish/lay/listen.md",
+     "![原文图"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M12",
+  "script": "FP-07",
+  "class": "silent",
+  "desc": "表格数据行各格恰好都是短横线（表示无数据）：被当成分隔行整行删除",
+  "covers": "",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "| 关闭缓存 | 20% | 120 毫秒 |",
+    "new": "| - | - | - |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_has": [
+     "lab/polish/lay/listen.md",
+     "- - -"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M13",
+  "script": "FP-07",
+  "class": "silent",
+  "desc": "视觉依赖词不在词表（图中、横轴、曲线）：不报候选",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "图中|横轴|曲线",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。",
+    "new": "先照常检索，拿到候选段落；横轴是查询数、纵轴是命中率的那条曲线说明了这一点。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M15",
+  "script": "FP-07",
+  "class": "silent",
+  "desc": "图片链接 [![…](img)](url)：图片被摘掉后留下 [](url) 原始标记",
+  "covers": "",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "想直接看流程的读者可以跳到 [查缓存](#22-查缓存)。",
+    "new": "想直接看流程的读者可以点 [![原文图 2 · 示意图](assets/fig-cache-hit.png)](other.md) 或跳到 [查缓存](#22-查缓存)。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_lacks": [
+     "lab/polish/lay/listen.md",
+     "[](other.md)"
+    ]
+   },
+   {
+    "file_has": [
+     "lab/polish/lay/listen.md",
+     "或跳到 查缓存"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M16",
+  "script": "FP-07",
+  "class": "silent",
+  "desc": "无围栏的缩进代码块：听稿不删",
+  "covers": "",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "```python\ndef cache_put(key, value):\n    CACHE[key] = value\n```",
+    "new": "    def cache_put(key, value):\n        CACHE[key] = value"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_lacks": [
+     "lab/polish/lay/listen.md",
+     "CACHE[key] = value"
+    ]
+   },
+   {
+    "file_has": [
+     "lab/polish/lay/open.md",
+     "CACHE[key] = value"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M17",
+  "script": "FP-07",
+  "class": "benign",
+  "desc": "「例如表明」撞词表里的「如表」：被列为视觉依赖候选",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "如表",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。",
+    "new": "例如表明中的流程并不复杂：先照常检索，拿到候选段落。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M18",
+  "script": "FP-07",
+  "class": "benign",
+  "desc": "代码围栏内的 <details> 字面量不算折叠块",
+  "covers": "",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "```python\ndef cache_put(key, value):\n    CACHE[key] = value\n```",
+    "new": "```html\n<details>x</details>\n```\n\n```python\ndef cache_put(key, value):\n    CACHE[key] = value\n```"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_has": [
+     "lab/polish/lay/open.md",
+     "<details>x</details>"
+    ]
+   },
+   {
+    "file_lacks": [
+     "lab/polish/lay/open.md",
+     "增长先快后慢"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M19",
+  "script": "FP-07",
+  "class": "benign",
+  "desc": "「如图所示」写在折叠块里：开卷稿已删，不应报候选",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "如图所示",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "随着查询数增加，新段落的占比下降",
+    "new": "如图所示，随着查询数增加，新段落的占比下降"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M20",
+  "script": "FP-07",
+  "class": "usage",
+  "desc": "成稿路径不存在",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "delete",
+    "file": "doc/013-tinycache.md"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M21",
+  "script": "FP-07",
+  "class": "basic",
+  "desc": "小写 <details>…</details> 夹在同一行正文中间：只删标签之间的部分，前后文都保留",
+  "covers": "",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。",
+    "new": "先照常检索，<details><summary>细节</summary>折叠的检索参数</details>拿到候选段落。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_has": [
+     "lab/polish/lay/open.md",
+     "先照常检索，拿到候选段落。"
+    ]
+   },
+   {
+    "file_lacks": [
+     "lab/polish/lay/open.md",
+     "折叠的检索参数"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP07-M22",
+  "script": "FP-07",
+  "class": "basic",
+  "desc": "表格第 4 行是短横线数据行（--- 表示无数据）：不是分隔行，听稿应保留",
+  "covers": "",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "| 开启缓存 | 62% | 83 毫秒 |",
+    "new": "| --- | --- | --- |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "file_has": [
+     "lab/polish/lay/listen.md",
+     "--- --- ---"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M01",
+  "script": "FP-08",
+  "class": "basic",
+  "desc": "作答摘引未命中（§锚点 + 文稿没有的摘引）",
+  "covers": "",
+  "form": "摘录未命中",
+  "expect": "flag",
+  "signal": "QUOTE MISS",
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 上限：§2.2 \"缓存条目最多 8 条\"。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M02",
+  "script": "FP-08",
+  "class": "silent",
+  "desc": "作答原文为空：应报 EMPTY INPUT，不当作全部命中",
+  "covers": "u8 F-11",
+  "form": "空输入（作答原文为空）",
+  "expect": "flag",
+  "signal": "EMPTY INPUT",
+  "ops": [
+   {
+    "op": "write",
+    "file": "lab/polish/lay/answer-open.md",
+    "content": ""
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M02b",
+  "script": "FP-08",
+  "class": "silent",
+  "desc": "作答原文只有空白：应报 EMPTY INPUT",
+  "covers": "u8 F-11",
+  "form": "空输入（作答原文为空）",
+  "expect": "flag",
+  "signal": "EMPTY INPUT",
+  "ops": [
+   {
+    "op": "write",
+    "file": "lab/polish/lay/answer-open.md",
+    "content": "  \n\n\t\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M03",
+  "script": "FP-08",
+  "class": "silent",
+  "desc": "伪造摘引不挂 §（原文写「…」）：照样核对",
+  "covers": "u10 §2.5 C5",
+  "form": "作答抽取",
+  "expect": "flag",
+  "signal": "QUOTE MISS",
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 命中率上限：原文写「命中率上限约为 90%，与缓存大小无关」。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M04",
+  "script": "FP-08",
+  "class": "basic",
+  "desc": "复述句整句照读原文",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "VERBATIM",
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 缓存条目不超过 5 条，超出时最旧的记录先被换出。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M05",
+  "script": "FP-08",
+  "class": "silent",
+  "desc": "复述段整段照抄、未加引号",
+  "covers": "u8 F-11",
+  "form": "",
+  "expect": "flag",
+  "signal": "VERBATIM",
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 我对生成的理解：模型看到的是「缓存记录加未命中的段落」，而不是全部原文。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M06",
+  "script": "FP-08",
+  "class": "basic",
+  "desc": "作答出现文档外术语 Q-learning",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "OUTSIDE TERM: Q-learning",
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "5. 这个设计和 Q-learning 的经验回放有点像，§2.2 \"缓存条目不超过 5 条\"。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M07",
+  "script": "FP-08",
+  "class": "silent",
+  "desc": "作答末行没有换行符：末行的伪造摘引仍被核对",
+  "covers": "u8 §4.10",
+  "form": "作答抽取",
+  "expect": "flag",
+  "signal": "QUOTE MISS",
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 上限：§2.2 \"缓存条目最多 8 条\"。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M08",
+  "script": "FP-08",
+  "class": "benign",
+  "desc": "听知项改为 listen.md，quotes.txt 残留上一份开卷作答的摘引（其中一条来自被听稿删掉的代码块）：脚本不读旧文件，不报",
+  "covers": "u8 §4.10 touch 兜底",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "script_replace",
+    "old": "D=\"$O/open.md\"",
+    "new": "D=\"$O/listen.md\""
+   },
+   {
+    "op": "write",
+    "file": "lab/polish/lay/quotes.txt",
+    "content": "def cache_put(key, value):\n"
+   }
+  ],
+  "env": {
+   "GL_A": "{WS}/lab/polish/lay/answer-listen.md"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M09",
+  "script": "FP-08",
+  "class": "silent",
+  "desc": "跨段拼接的摘引（上一段末尾加下一段开头）",
+  "covers": "u8 §4.10 设计如此",
+  "form": "",
+  "expect": "flag",
+  "signal": "QUOTE MISS",
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 依据：§5 \"（答案：最近 3 轮） 2. 缓存条目的上限是多少？\"\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M10",
+  "script": "FP-08",
+  "class": "benign",
+  "desc": "近形替换：文稿是弯引号 ’，摘引手抄成 ASCII '：归一后命中",
+  "covers": "近形替换不在归一范围",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "论文原话是 it doesn’t need an index. 它不是新的索引服务"
+   },
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 原话：§1 \"it doesn't need an index\"。\n"
+   }
+  ],
+  "env": {},
+  "pre": [
+   "FP-07"
+  ],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M11",
+  "script": "FP-08",
+  "class": "benign",
+  "desc": "文稿含 NBSP（arXiv HTML 快照形态），摘引用普通空格：归一后命中",
+  "covers": "norm 不折多字节空格",
+  "form": "多字节空格归一",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "缓存条目不超过 5 条，超出时",
+    "new": "缓存条目不超过 5 条，超出时"
+   },
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 上限：§2.2 \"缓存条目不超过 5 条\"。\n"
+   }
+  ],
+  "env": {},
+  "pre": [
+   "FP-07"
+  ],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M12",
+  "script": "FP-08",
+  "class": "benign",
+  "desc": "作答里的通用口语词 OK 不算文档外术语",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "6. 总结：OK，§2.2 \"缓存条目不超过 5 条\"。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M13",
+  "script": "FP-08",
+  "class": "benign",
+  "desc": "摘引去掉行内代码的反引号后仍命中",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 入口：§文首 \"原型入口见 lab.py:88\"。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M14",
+  "script": "FP-08",
+  "class": "benign",
+  "desc": "摘引首尾带多余空白",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 复现：§3 \"  独立复现报告的时延降幅是 28%，趋势一致、幅度略低  \"。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M15",
+  "script": "FP-08",
+  "class": "usage",
+  "desc": "作答文件不存在",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {
+   "GL_A": "{WS}/lab/polish/lay/missing.md"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M16",
+  "script": "FP-08",
+  "class": "usage",
+  "desc": "open.md 缺失（没先跑 FP-07）",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "delete",
+    "file": "lab/polish/lay/open.md"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M17",
+  "script": "FP-08",
+  "class": "silent",
+  "desc": "复述句前半自写、后半整句照抄：应报 VERBATIM PART",
+  "covers": "VERBATIM 只认整句",
+  "form": "",
+  "expect": "flag",
+  "signal": "VERBATIM",
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 我觉得关键是：作者只评测了单轮长度不超过 512 token 的对话，长对话上的表现尚未验证。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M18",
+  "script": "FP-08",
+  "class": "silent",
+  "desc": "编号回答没有任何摘引（也没写文档没讲清）",
+  "covers": "开卷编号回答须带摘引",
+  "form": "",
+  "expect": "flag",
+  "signal": "NO QUOTE",
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 缓存的容量是固定的。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M19",
+  "script": "FP-08",
+  "class": "benign",
+  "desc": "写「文档没讲清」的回答不要求摘引",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 文档没讲清：缺换出策略的细节。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M20",
+  "script": "FP-08",
+  "class": "silent",
+  "desc": "摘引用省略号把两段拼在一起",
+  "covers": "省略号各截须在同一段",
+  "form": "",
+  "expect": "flag",
+  "signal": "QUOTE MISS",
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 依据：§2.2 \"缓存条目不超过 5 条……增长先快后慢\"。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M21",
+  "script": "FP-08",
+  "class": "benign",
+  "desc": "摘引用省略号连接同一段里的两截：按序命中",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "append",
+    "file": "lab/polish/lay/answer-open.md",
+    "text": "4. 依据：§2.2 \"缓存条目不超过 5 条……最旧的记录先被换出\"。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP08-M22",
+  "script": "FP-08",
+  "class": "benign",
+  "desc": "听知作答空摘引、无 § 锚点：不报 NO QUOTE",
+  "covers": "听知免摘引",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "script_replace",
+    "old": "D=\"$O/open.md\"",
+    "new": "D=\"$O/listen.md\""
+   }
+  ],
+  "env": {
+   "GL_A": "{WS}/lab/polish/lay/answer-listen.md"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M01",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "首现缩写 TTL 没有随注全称",
+  "covers": "§5.2 2a (a)",
+  "form": "",
+  "expect": "flag",
+  "signal": "^ABBR: 行 \\d+: TTL$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "超出时最旧的记录先被换出。",
+    "new": "超出时最旧的记录先被换出，每条记录另有 TTL 限制。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M02",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "含数字的缩写 FP16 首现没有随注全称",
+  "covers": "§5.2 2a (a) 缩写含数字",
+  "form": "",
+  "expect": "flag",
+  "signal": "^ABBR: 行 \\d+: FP16$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "论文评测集包含 2000 条查询。",
+    "new": "论文评测集包含 2000 条查询，推理以 FP16 精度运行。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M03",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "通用缩写 CI、HTTP、API 在豁免表里：不报",
+  "covers": "§5.2 2a (a) 通用缩写豁免",
+  "form": "",
+  "expect": "flag",
+  "signal": "^ABBR: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "复现实验在 2 块 GPU 上得到了一致的趋势。",
+    "new": "复现实验在 2 块 GPU 上得到了一致的趋势，复现组用 CI 定时调用 HTTP API 重跑。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M04",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "「全称（缩写）」括注后，后文裸用同一缩写：不报",
+  "covers": "§5.2 2a (a) 全称（缩写）",
+  "form": "",
+  "expect": "flag",
+  "signal": "^ABBR: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "超出时最旧的记录先被换出。",
+    "new": "超出时最旧的记录先被换出。每条记录另有生存时间（TTL），TTL 到期的记录同样被换出。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M05",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "「缩写（全称）」括注：不报",
+  "covers": "§5.2 2a (a) 缩写（全称）",
+  "form": "",
+  "expect": "flag",
+  "signal": "^ABBR: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "超出时最旧的记录先被换出。",
+    "new": "超出时最旧的记录先被换出，每条记录另有 TTL（time to live，存活时间），到期即换出。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M06",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "大写串只出现在行内代码与链接目标里：不报",
+  "covers": "§5.2 2a (a) 跳过行内代码与链接目标",
+  "form": "",
+  "expect": "flag",
+  "signal": "^ABBR: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "缓存条目不超过 5 条，",
+    "new": "缓存条目不超过 5 条（常量 `MAX_ITEMS`，取值说明见 [配置](https://example.org/CFG)），"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M07",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "列表形态的参考条目（- [4] …）里的会议缩写 ICLR：参考条目跳过，不报",
+  "covers": "§5.2 2a (a) 跳过参考条目",
+  "form": "",
+  "expect": "flag",
+  "signal": "^ABBR: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "Available: https://darkish.example/memory\n",
+    "new": "Available: https://darkish.example/memory\n- [4] 合成作者, \"Cache eviction revisited,\" in Proc. ICLR, 2025.\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M08",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "行话词「外行四测」进正文：报整词（不是只报「四测」）",
+  "covers": "§5.2 2a (b)",
+  "form": "行话词",
+  "expect": "flag",
+  "signal": "^JARGON: 行 \\d+: 外行四测$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "它不是新的索引服务（这一点在外行四测里也问过）"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M09",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "行话词「源稿对账」进正文",
+  "covers": "§5.2 2a (b)",
+  "form": "行话词",
+  "expect": "flag",
+  "signal": "^JARGON: 行 \\d+: 源稿对账$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "映射到本项目代码位置的做法见",
+    "new": "这些数字都过了源稿对账。映射到本项目代码位置的做法见"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M10",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "英文机制用语 Learner 进正文",
+  "covers": "§5.2 2a (b) 机制用语",
+  "form": "行话词",
+  "expect": "flag",
+  "signal": "^JARGON: 行 \\d+: Learner$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "下面是从源码抽出的核心调用：",
+    "new": "本章已经过 Learner 检验。下面是从源码抽出的核心调用："
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M11",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "图片行之后的第一段没有承接句",
+  "covers": "§5.2 2a (c) 图片",
+  "form": "",
+  "expect": "flag",
+  "signal": "^NO BRIDGE: 行 \\d+ 图片$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。",
+    "new": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。\n\n![检索流程示意](assets/retrieve.png)\n\n检索结果按相关度排好序再往下传。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M12",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "表格末行之后的第一段（Callout）去掉了「表中」：没有承接句",
+  "covers": "§5.2 2a (c) 表格",
+  "form": "",
+  "expect": "flag",
+  "signal": "^NO BRIDGE: 行 \\d+ 表格$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "> 表中数字均为论文自述",
+    "new": "> 这些数字均为论文自述"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M13",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "表格是全文最后一段，之后没有承接句（文末结算分支）",
+  "covers": "§5.2 2a (c) 表格在文末",
+  "form": "",
+  "expect": "flag",
+  "signal": "^NO BRIDGE: 行 \\d+ 表格$",
+  "ops": [
+   {
+    "op": "append",
+    "file": "doc/013-tinycache.md",
+    "text": "\n| 术语 | 含义 |\n| :-- | :-- |\n| 命中 | 段落在缓存里找到 |\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M14",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "代码围栏结束后直接接下一节标题，没有承接句",
+  "covers": "§5.2 2a (c) 代码",
+  "form": "",
+  "expect": "flag",
+  "signal": "^NO BRIDGE: 行 \\d+ 代码$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "\n\n这段代码只做一件事，按段落的键把缓存记录存起来。",
+    "new": ""
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M15",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "图片行之后的第一段用「这张图」指回：不报",
+  "covers": "§5.2 2a (c) 指回词",
+  "form": "",
+  "expect": "flag",
+  "signal": "^NO BRIDGE: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。",
+    "new": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。\n\n![检索流程示意](assets/retrieve.png)\n\n这张图把检索、查缓存、生成三步串成一条线。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M16",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "表格之后的第一段用「表中」指回：不报",
+  "covers": "§5.2 2a (c) 指回词",
+  "form": "",
+  "expect": "flag",
+  "signal": "^NO BRIDGE: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。",
+    "new": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。\n\n| 环节 | 输入 |\n| :-- | :-- |\n| 检索 | 用户问题 |\n\n表中只列了检索这一环的输入。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M17",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "图片行下一行是图注（*图 2 · …*）：图注算承接，不报",
+  "covers": "§5.2 2a (c) 图注",
+  "form": "",
+  "expect": "flag",
+  "signal": "^NO BRIDGE: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。",
+    "new": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。\n\n![检索流程示意](assets/retrieve.png)\n*图 2 · 检索、查缓存、生成三步串成一条线*"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M18",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "折叠块里出现全部五个机制词（规则、步骤、条件、必须、因为）：逐词报出",
+  "covers": "§5.2 2a (d)",
+  "form": "",
+  "expect": "flag",
+  "signal": "^FOLD KEY: 行 \\d+: 规则\\|步骤\\|条件\\|必须\\|因为$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "能命中的比例因此逐渐接近上限，增长先快后慢。",
+    "new": "能命中的比例因此逐渐接近上限，增长先快后慢。换出规则分两个步骤，触发条件是条目已满，而且必须先换出最旧的一条，因为它最久没被用到。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M19",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "更新规则那句挪回推导折叠块（关键解释埋在折叠块）",
+  "covers": "§5.2 2a (d)",
+  "form": "",
+  "expect": "flag",
+  "signal": "^FOLD KEY: 行 \\d+: 规则$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "相通 [3]。权重的更新规则是 $\\alpha \\leftarrow \\alpha + 0.1$，步长 0.1 由验证集选定。\n",
+    "new": "相通 [3]。\n"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "增长先快后慢。\n",
+    "new": "增长先快后慢。权重的更新规则是 $\\alpha \\leftarrow \\alpha + 0.1$，步长 0.1 由验证集选定。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M20",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "摘要只写「答案」（不是「答案与解析」）的折叠块不整块放行",
+  "covers": "§5.2 2a (d) 放行只认「答案与解析」",
+  "form": "",
+  "expect": "flag",
+  "signal": "^FOLD KEY: 行 \\d+: 因为$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "2. 缓存条目的上限是多少？（答案：5 条）\n",
+    "new": "2. 缓存条目的上限是多少？（答案：5 条）\n\n<details>\n<summary>答案</summary>\n\n1. 最近 3 轮，因为缓存只收重复出现的段落。\n\n</details>\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M21",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "摘要为「答案与解析」的自测答案折叠块含机制词：整块放行，汇总行放行计数为 1",
+  "covers": "§5.2 2a (d) 自测答案块放行",
+  "form": "",
+  "expect": "flag",
+  "signal": "^FOLD KEY: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "2. 缓存条目的上限是多少？（答案：5 条）\n",
+    "new": "2. 缓存条目的上限是多少？（答案：5 条）\n\n<details>\n<summary>答案与解析</summary>\n\n1. 最近 3 轮。因为缓存只收重复出现的段落，必须在 3 轮内再次出现才进缓存。\n2. 5 条：这是论文给的规则，超出时先换出最旧的记录。\n\n</details>\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "· 自测答案块放行 1$"
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M22",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "单行折叠块 <details><summary>深入</summary>…</details> 关闭后，后文正文的机制词不报",
+  "covers": "§5.2 2a (d) 单行折叠块的嵌套深度（已修缺陷的回归）",
+  "form": "",
+  "expect": "flag",
+  "signal": "^FOLD KEY: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。",
+    "new": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。\n\n<details><summary>深入</summary>检索参数沿用默认值。</details>"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "而不是全部原文。",
+    "new": "而不是全部原文，因为模型必须拿到未命中段落的原文。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M23",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "机制词只出现在折叠块的摘要行与行内代码里：不报",
+  "covers": "§5.2 2a (d) 摘要行与行内代码不算",
+  "form": "",
+  "expect": "flag",
+  "signal": "^FOLD KEY: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "<summary>推导：为什么命中率会饱和</summary>",
+    "new": "<summary>推导：命中规则为什么会饱和</summary>"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "能命中的比例因此逐渐接近上限，增长先快后慢。",
+    "new": "能命中的比例因此逐渐接近上限，增长先快后慢（伪代码里记作 `必须换出`）。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M24",
+  "script": "FP-09",
+  "class": "silent",
+  "desc": "代码围栏未闭合：其后的未注缩写 FP16 不再检查，候选合计为 0，只靠 WARN 行拦住",
+  "covers": "§5.2 2a 输出以 WARN 为准",
+  "form": "",
+  "expect": "flag",
+  "signal": "^WARN: 代码围栏未闭合",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "    CACHE[key] = value\n```\n",
+    "new": "    CACHE[key] = value\n"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "论文评测集包含 2000 条查询。",
+    "new": "论文评测集包含 2000 条查询，推理以 FP16 精度运行。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": [
+   {
+    "stdout_has": "候选合计 0 "
+   },
+   {
+    "stdout_lacks": "^ABBR: 行 \\d+: FP16$"
+   }
+  ]
+ },
+ {
+  "id": "FP09-M25",
+  "script": "FP-09",
+  "class": "usage",
+  "desc": "成稿路径不存在",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {
+   "GL_F": "{WS}/doc/missing.md"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M26",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "不带列表符的参考条目（[5] …）里的 GPT：参考条目跳过，不报",
+  "covers": "§5.2 2a (a) 参考条目两种行首都跳过",
+  "form": "",
+  "expect": "flag",
+  "signal": "^ABBR: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "Available: https://darkish.example/memory\n",
+    "new": "Available: https://darkish.example/memory\n[5] 合成作者, \"GPT-style decoding with paragraph caches,\" 2025.\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M27",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "无围栏的缩进代码块里的大写标识符 CACHE：按代码处理，不报",
+  "covers": "§5.2 2a 缩进代码块不扫 (a)(b)(d)",
+  "form": "",
+  "expect": "flag",
+  "signal": "^ABBR: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。",
+    "new": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。\n\n    def cache_put(key, value):\n        CACHE[key] = value\n\n这段代码把段落按键存进缓存。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M28",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "无围栏的缩进代码块之后的第一段没有承接句",
+  "covers": "§5.2 2a (c) 缩进代码块",
+  "form": "",
+  "expect": "flag",
+  "signal": "^NO BRIDGE: 行 \\d+ 代码$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。",
+    "new": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。\n\n    def cache_put(key, value):\n        cache[key] = value\n\n检索结果按相关度排好序再往下传。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M29",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "正文行内代码写 `<details>` 后，后文正文里的机制词不报",
+  "covers": "§5.2 2a (d) 行内代码里的标签不计嵌套深度",
+  "form": "",
+  "expect": "flag",
+  "signal": "^FOLD KEY: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。",
+    "new": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。\n\n成稿里的折叠块用 `<details>` 标签包起来。"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "而不是全部原文。",
+    "new": "而不是全部原文，因为模型必须拿到未命中段落的原文。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M30",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "摘要写成 <summary><b>答案与解析</b></summary> 的自测答案折叠块：整块放行，汇总行放行计数为 1",
+  "covers": "§5.2 2a (d) 摘要去 HTML 标签后比对",
+  "form": "",
+  "expect": "flag",
+  "signal": "^FOLD KEY: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "2. 缓存条目的上限是多少？（答案：5 条）\n",
+    "new": "2. 缓存条目的上限是多少？（答案：5 条）\n\n<details>\n<summary><b>答案与解析</b></summary>\n\n1. 最近 3 轮。因为缓存只收重复出现的段落，必须在 3 轮内再次出现才进缓存。\n2. 5 条：这是论文给的规则，超出时先换出最旧的记录。\n\n</details>\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "· 自测答案块放行 1$"
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M31",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "缩写与括注之间隔强调符：**KV**（键值）不报",
+  "covers": "§5.2 2a (a) 括注可隔强调符",
+  "form": "",
+  "expect": "flag",
+  "signal": "^ABBR: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "就被压成一条缓存记录。",
+    "new": "就被压成一条 **KV**（键值）缓存记录。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M32",
+  "script": "FP-09",
+  "class": "benign",
+  "desc": "缩写与半角括注之间隔空格：KV (key-value) 不报",
+  "covers": "§5.2 2a (a) 括注可隔空格",
+  "form": "",
+  "expect": "flag",
+  "signal": "^ABBR: 行",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "就被压成一条缓存记录。",
+    "new": "就被压成一条 KV (key-value) 缓存记录。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ }
+]
