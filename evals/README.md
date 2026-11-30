@@ -7,13 +7,15 @@
 | 层 | 回答什么问题 | 脚本或评测集 | 指标 | 样本量 | 判据 | 成本量级 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | L0 触发 | 该用本 Skill 的请求会不会触发，不该用的会不会误触 | [run_trigger_eval.py](scripts/run_trigger_eval.py)；[trigger-evals.json](trigger-evals.json)、[heldout-trigger-evals.json](heldout-trigger-evals.json)、[trigger-evals-v2-heldout.json](trigger-evals-v2-heldout.json) | 应触发召回率、不应触发误触率，分开报 | 现有三集 24、20、34 条，每条 3 次；协议设计值为正负例各至少 100 | 新版误触率上界不高于旧版加 5 个点，召回率下界不低于旧版减 5 个点 | 每条每次一次无头调用，启动到首个工具调用约 110 到 215 秒；单臂三集全跑约 240 次调用（含 3 条正向对照） |
-| L1 门禁回归 | references 内嵌的门禁脚本拦不拦得住已知错误形态、会不会误报干净稿 | [gate_regression.py](scripts/gate_regression.py)；夹具与 mutation 在 [outcome/gates/](outcome/gates/) | mutation 检出率、干净变体误报率、入参误用 ABORT 率 | 241 个 mutation、14 次干净运行 | 静默通过 0、误报 0、干净夹具全绿 | 不调模型，全量约 1 到 2 分钟 |
-| L2 Checker 错误注入 | 源稿对账的 Checker 能否判出注入的事实错误，又不冤枉干净论断 | [checker_injection.py](scripts/checker_injection.py)；冻结 claim 集在 [outcome/injection/](outcome/injection/README.md) | 注入检出率（TPR）、干净判完整支持率（TNR），按八类注入分列 | 每份材料干净 50 条加注入 50 条；协议设计值为两类各 100 以上 | TPR 下界不低于 0.80，TNR 下界不低于 0.90 | 每份材料出题与 Checker 合计 5 到 10 次调用，Checker 带只读工具、单次至多 900 秒 |
-| L3 读者学习增益 | 只凭成稿，拿不到其他输入的读者代理能不能答对预注册题 | [reader_probe.py](scripts/reader_probe.py)；题库在 [outcome/test-banks/](outcome/test-banks/README.md) | pass¹、pass³、闭卷先验可答率、normalized gain，按测项与迁移距离分层 | 每份材料 8 到 12 题，开卷每题 3 次，闭卷每个题库 1 遍 | 新版对旧版非劣：配对差的 95% CI 下界不低于事先定的非劣幅度 | 每份文档约「题数 × 次数 × 2」次调用（读者与判分各一），闭卷另计一遍 |
+| L1 门禁回归 | references 内嵌的门禁脚本拦不拦得住已知错误形态、会不会误报干净稿 | [gate_regression.py](scripts/gate_regression.py)；夹具与 mutation 在 [outcome/gates/](outcome/gates/) | mutation 检出率、干净变体误报率、入参误用 ABORT 率 | 379 个 mutation、14 次干净运行 | 静默通过 0、误报 0、干净夹具全绿 | 不调模型，全量约 7 到 8 分钟 |
+| L2 Checker 错误注入 | 源稿对账的 Checker 能否判出注入的事实错误，又不冤枉干净论断 | [checker_injection.py](scripts/checker_injection.py)；冻结的 claim 集与注入集在 [outcome/injection/](outcome/injection/README.md) | 注入检出率（TPR，分「限定格判丢失」与「别处检出」两列）、干净判完整支持率（TNR），按十一类注入分列、限定词丢失再分四个子型，附限定格四值的取值分布 | 每份材料干净 50 条加注入 50 条；协议设计值为两类各 100 以上 | TPR 下界不低于 0.80，TNR 下界不低于 0.90；改后对现行的两臂对比另按预注册：限定词家族 TPR 配对差方向为升，TNR 按同一批干净行配对、下界不低于现行臂减 5 个点，其余四类（`--per-type` 示例里的 number_unit、range_narrow、range_extend、term_swap）TPR 不低于现行臂 | 每份材料出题与 Checker 合计 5 到 10 次调用，Checker 带只读工具、单次至多 900 秒 |
+| L3 读者学习增益 | 只凭成稿，拿不到其他输入的读者代理能不能答对预注册题 | [reader_probe.py](scripts/reader_probe.py)；题库在 [outcome/test-banks/](outcome/test-banks/README.md)，现有六份：三份旧材料（Hybrid Clock、arXiv:2611.34662v1、SQLite 架构文档）加三份新的 held-out 材料（arXiv:2611.34615v1、colibri README、Cloudflare QuePaxa） | pass¹、pass³、闭卷先验可答率、normalized gain，按测项与迁移距离分层 | 每份材料 8 到 12 题，开卷每题 3 次，闭卷每个题库 1 遍 | 新版对旧版非劣：配对差的 95% CI 下界不低于事先定的非劣幅度 | 每份文档约「题数 × 次数 × 2」次调用（读者与判分各一），闭卷另计一遍 |
 | L4 可读性盲评 | 同一信源的两份成稿哪份更好读 | [judge_pairwise.py](scripts/judge_pairwise.py) | 去平局的决定性胜率与含平局胜率、12 项检查表逐项通过率、机械字数比 | 每对 3 位判官、奇偶换序；pilot 30 对，确认性 200 个决定性比较 | pilot 胜率不低于 0.70，确认性胜率 CI 下界高于 0.50 | 每对「判官数」次调用 |
-| L5 端到端 | 整条流水线跑完，交付的文档是否干净出闸、首测就过的比例多高、花了多少 | [evals.json](evals.json) 6 例；三份题库材料各跑一次完整流程，配 L3 与 L4 复测成稿 | 干净出闸率、首测通过率、已知局限率、每份通过文档的派发数与成本 | 6 例加 3 份材料，每臂每例至少 1 次；协议设计值 30 篇起步 | 干净出闸率非劣，成本不超预算；通过率到 100% 时加难 | 每次是一次完整六阶段执行，读者派发至多 10 次、判分另计，成本最高 |
+| L5 端到端 | 整条流水线跑完，交付的文档是否干净出闸、首测就过的比例多高、花了多少 | [evals.json](evals.json) 6 例；六份题库材料各跑一次完整流程，配 L3 与 L4 复测成稿 | 干净出闸率、首测通过率、已知局限率、每份通过文档的派发数与成本 | 6 例加 6 份材料，每臂每份材料至少 1 次；协议设计值 30 篇起步 | 干净出闸率非劣，成本不超预算；通过率到 100% 时加难 | 每次是一次完整六阶段执行，读者派发至多 10 次、判分另计，成本最高 |
 
 L5 的数字直接取自每次运行写下的运行回执 `run-receipt.json`（字段见 [final-polish §6.1](../references/final-polish.md#61-运行回执)）：首测通过率取 `four_tests.first_pass`，干净出闸率取 `four_tests.clean_exit`，已知局限率取 `four_tests.known_limitations` 非空的运行占比，三者并列报告，不把有界闭合后的终态当成首测成绩。派发前预检修掉的可懂性缺陷取 `dispatches.pre_check_fixes`（预检候选数见 [final-polish §5.2](../references/final-polish.md#52-外行四测施测) 第 2a 步的 `PRE-CHECK:` 汇总行），与首测通过率对照看：预检把缺陷挡在派发前时，应看到首测通过率上升、`dispatches.total` 下降。
+
+端到端评测分两段跑，材料、判据与预算事先定死。Stage 1：改后臂在三份旧材料和一份新的 held-out 材料上各跑 1 场，无 Skill 臂在三份旧材料上各跑 1 场作时段对照，配 L3（两个读者）与 L4（改后对无 Skill、改后对改前，另附 haiku 判官敏感性表），约 390 美元，跑完按预注册的四项判定：G1 字数（`words.final` 减已登记补阙字数不超过上限、补阙合计不超过 800、`WORDS OVER` 行与回执一致）、G2 盲评（只看改后对无 Skill：第 3、5、6、10 项逐项通过数不低于无 Skill 臂减 3，或决定性胜不少于 4/9）、G3 读者（SQLite 用去剔除口径，haiku pass¹ 不低于 0.55）、G4 运行（主会话事件数三场合计不高于 1,818，`dispatches.total` 触顶且留有触顶未做项的不超过 1 份），G2 必过且其余至少过 2 项才进 Stage 2。Stage 2：无 Skill、改前、改后三臂在三份旧材料和三份新的 held-out 材料上各跑 1 次，共 18 场，L3、L4 同步，约 1,330 美元，结论按材料类型的固定效应表述。
 
 ## 2. 判据与统计口径
 
@@ -27,7 +29,7 @@ L5 的数字直接取自每次运行写下的运行回执 `run-receipt.json`（�
 ## 3. in-sample 与 held-out 纪律
 
 - **触发集**：[trigger-evals.json](trigger-evals.json) 与 [heldout-trigger-evals.json](heldout-trigger-evals.json) 都参与过 description 调参，视为 in-sample，只用来查回归；[trigger-evals-v2-heldout.json](trigger-evals-v2-heldout.json) 是 held-out，评完之前不得拿来调 description。评完之后它也转为 in-sample，下一轮调参要另建新集。
-- **端到端材料**：Hybrid Clock 与 [evals.json](evals.json) 第 2、4 条同源，属 in-sample；arXiv:2611.34662v1 与 SQLite 架构文档两份是 held-out。结论以 held-out 两份为主，in-sample 那份只作回归参照。
+- **端到端材料**：Hybrid Clock、arXiv:2611.34662v1 与 SQLite 架构文档是三份旧材料，成稿与 lab 已用来审规约、定改法，视为 in-sample（Hybrid Clock 另与 [evals.json](evals.json) 第 2、4 条同源），只作回归参照；arXiv:2611.34615v1、colibri README 与 Cloudflare QuePaxa 是三份新的 held-out 材料，题库先冻结、后出成稿，结论以这三份为主。
 - **预注册题库**：题库在生成任何被测成稿之前定稿并冻结，冻结后不得按成稿改题或改答案键（规则见 [test-banks/README.md](outcome/test-banks/README.md)）；新旧版本只在同一 sha256 的题库上配对。
 - **先闭卷后开卷**：看任何开卷结果之前，先把闭卷基线跑完，并按闭卷结果定下剔除清单（先验可答的题不计入开卷结论）；开卷结果出来之后不再改剔除清单。
 - **量具冻结**：作答准则与 12 项检查表这类量具，所有臂取自同一份冻结快照（见第 5 节），被测的只有成稿或 Skill 本身。
@@ -58,41 +60,51 @@ L5 的数字直接取自每次运行写下的运行回执 `run-receipt.json`（�
 
 | 脚本 | 一句话说明 | 命令 |
 | :--- | :--- | :--- |
-| [gate_regression.py](scripts/gate_regression.py) | L1：抽出 references 内嵌的门禁脚本，在合成夹具上逐个 mutation 实跑 | `python3 -I evals/scripts/gate_regression.py all --out .temp/guided-learn-eval/gates` |
+| [gate_regression.py](scripts/gate_regression.py) | L1：抽出 references 内嵌的门禁脚本，在合成夹具上逐个 mutation 实跑；`--awk` 换一种 awk 整轮重跑，`--compare` 与默认 awk 的结果逐条对比 | `python3 -I evals/scripts/gate_regression.py all --out .temp/guided-learn-eval/gates` |
 | [lint_skill.py](scripts/lint_skill.py) | 仓内静态检查：站内链接与锚点、§ 指针、frontmatter、一段一行、evals 计数对账 | `python3 -I evals/scripts/lint_skill.py --repo .` |
 | [run_trigger_eval.py](scripts/run_trigger_eval.py) | L0：触发召回率与误触率，先跑 3 条正向对照 | `python3 -I evals/scripts/run_trigger_eval.py --eval-file evals/trigger-evals-v2-heldout.json --skill-dir <候选目录> --skill-name gl-cand --label new --runs 3 --workers 3 --model sonnet` |
 | [measure_tokens.py](scripts/measure_tokens.py) | SKILL.md 正文的 Token 实测，配对基线差值法，禁用工具与钩子 | `python3 -I evals/scripts/measure_tokens.py .temp/tokens.json <不含 CLAUDE.md 的空目录> SKILL.md` |
 | [reader_probe.py](scripts/reader_probe.py) | L3：读者代理闭卷与开卷作答，grading 代理逐要点判分 | `python3 -I evals/scripts/reader_probe.py --doc <成稿> --label new --bank evals/outcome/test-banks/<材料>.json --reader-model haiku --skill-dir <冻结快照> --runs 3` |
-| [judge_pairwise.py](scripts/judge_pairwise.py) | L4：同信源两份成稿的换序多判官盲评 | `python3 -I evals/scripts/judge_pairwise.py --a <旧成稿> --b <新成稿> --judges 3 --skill-dir <冻结快照>` |
+| [judge_pairwise.py](scripts/judge_pairwise.py) | L4：同信源两份成稿的换序多判官盲评；`--pack` 另做真人校准的匿名出包，不调模型 | `python3 -I evals/scripts/judge_pairwise.py --a <旧成稿> --b <新成稿> --judges 3 --skill-dir <冻结快照>` |
 | [stats.py](scripts/stats.py) | 各层共用的区间、配对检验、效应量、多重校正与样本量 | `python3 -I evals/scripts/stats.py mcnemar --data '{"b":2,"c":8}'` |
-| [checker_injection.py](scripts/checker_injection.py) | L2：对干净 claim 做八类确定性注入，派全新 Checker 判定 | `python3 -I evals/scripts/checker_injection.py --doc <成稿> --source <S1 快照> --arm new --claims evals/outcome/injection/<材料>/claims_clean.json` |
+| [checker_injection.py](scripts/checker_injection.py) | L2：对干净 claim 做十一类确定性注入（限定词丢失分四个子型），派全新 Checker 判定；协议取「Checker 口径」小节、到「覆盖对账」小节前截断 | `python3 -I evals/scripts/checker_injection.py --source <S1 快照> --arm old --skill-dir <旧版目录> --items <新臂产物目录>/items.json` |
 
-先跑零成本的形态确认：reader_probe、judge_pairwise、checker_injection 与 run_trigger_eval 都有 `--dry-run`；除 checker_injection 外另有 `--self-test`，lint_skill 有 `--selftest`。
+checker_injection.py 的给料方式与口径（完整参数见脚本 docstring）：
+
+- `--claims` 跳过出题，对这份干净 claim 现场注入；`--items <items.json>` 整份复用冻结的注入集（含批号与 K 号），跳过出题与注入，`--doc` 可省、`--source` 仍须给足；`--manifest <清单.json>` 让多份成稿逐份跑，每份等价于一次单份调用，清单格式见 [injection/README.md](outcome/injection/README.md)。正式的两臂对比一律两臂传同一份 `--items`，注入集与分批逐字节相同，逐条结果才能做 McNemar。已知边界：`--items` 只校验冻结集里的 `S#` 都在本次 `--source` 里，不校验快照内容与生成那次一致，快照 sha256 没有随冻结集入仓；快照个数、顺序与内容按 [injection/README.md](outcome/injection/README.md) 手工对齐（paper 的 S0 要用当时那份），两臂用同一份快照时配对比较不受影响，受影响的只是与上一轮绝对数字的可比性。
+- `--per-type` 定注入配额，三种写法：`auto`（默认，注入数等于干净数，均摊到各注入单元，限定词丢失按四个子型计）、一个整数（每个注入单元同数）、`键=数` 逗号分隔（如 `restrictive_drop=4,number_unit=3`，`qualifier_drop=n` 按四个子型均分）；与 `--items` 互斥。
+- 限定格按协议取四值：`保留：出处段限定词→句中对应写法`、`丢失：缺哪个`、`不涉：词`、`无`，旧协议快照没有四值定义时给 `保留`、`丢失`、`无` 三值；注入行的检出分「限定格判丢失」与「别处检出」两列，报告附限定格取值分布。
+- 限定词丢失（`qualifier_drop`）的注入行计分前先人工抽查一遍：真丢失护栏是词面命中，不分语义，源摘录里的 only 出现在「not only…but also」、May 作月份时，「只支持 UTF-8」「可能在 5 月发布」这类注入会被当成真丢失照注，进 TPR 分母后 Checker 不报就记成漏检。
+- 协议文本从 `--skill-dir` 的 source-reading 抽「Checker 口径」小节，到其末尾的「覆盖对账（仅全量派发）」小节前截断；快照里没有这一小节时退回抽 source-reading §9 整节。抽取方式与协议 sha256 写进 results.json。
+
+judge_pairwise.py 的出包模式写成 `python3 -I evals/scripts/judge_pairwise.py --pack <配对清单.json> --pack-out <出包目录>`，不调模型、不与 `--a`、`--b` 同用。脚本把清单里每对同材料的两份成稿按种子（默认 20261129）随机标成 X、Y，逐字节复制为 `pair<N>-X.md` 与 `pair<N>-Y.md`，钥匙并进出包目录上一级的 `blind-read-key.json`，没有记录表时生成一份空白的 `record.md`；维护者盲读后按记录表标记，用来核「判官在第 3、5、6、10 项的判定与维护者标记的一致率」，只报一致率，不据此写「判官可信」。清单格式见脚本 docstring。
+
+先跑零成本的形态确认：reader_probe、judge_pairwise、checker_injection 与 run_trigger_eval 都有 `--dry-run` 与 `--self-test`，lint_skill 与 stats 有 `--selftest`；gate_regression 全程不调模型（见第 7 节）。
 
 ## 7. 门禁回归
 
 [gate_regression.py](scripts/gate_regression.py) 按「文件、所在小节标题、小节内代码围栏序号」定位 references 里的 11 段 bash 围栏，其中 SR-01、SR-03、SR-04（source-reading）与 FP-04 到 FP-09（final-polish）9 段在合成夹具上实跑，SR-05（起 Chrome 的启动脚本）与 SR-06（含 kill、pkill、rm 的浏览器终扫）只抽取不执行。判定只看 stdout 的标签与计数，不看退出码。
 
 - **运行顺序**：`all` 依次执行 extract、build-fixtures、gen-mutations、run、sr06-unit。单独跑 `run` 时，同一 `--out` 下必须先有 extract 与 build-fixtures 的产物，新的 `--out` 目录缺 `index.json` 时 run 直接 ABORT。
-- **现行数字**（全量回归，夹具指纹 93f24c6bdb7e）：干净运行 14 次全绿；mutation 241 个，应报 158 个全部拦住（Wilson 95% CI 下界 0.976），静默通过 0；不应报 67 个，误报 0（误报率上界 0.054）；入参误用 15 个全部 ABORT；变换断言（FP-07 生成器产物与 SR01-M10 转换结果）16 个全部成立；SR-06 选进程单测 15/15 通过；SR-04 在 GNU sed 4.10 下重跑 37 次，判定与 BSD sed 全部一致。
+- **现行数字**（全量回归，夹具指纹 08383ae369cd）：干净运行 14 次全绿；mutation 379 个，应报 234 个全部拦住（Wilson 95% CI 下界 0.984），静默通过 0；不应报 128 个，误报 0（误报率上界 0.029）；入参误用 20 个全部 ABORT；变换断言（FP-07 生成器产物、SR01-M10 转换结果与 5 条内置断言）22 个全部成立；SR-06 选进程单测 15/15 通过；SR-04 在 GNU sed 4.10 下重跑 96 次，判定与 BSD sed 全部一致。
 
 | 脚本 | mutation | 应报 | 拦住 | 不应报 | 误报 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | SR-01 | 22 | 19 | 19 | 2 | 0 |
 | SR-03 | 23 | 20 | 20 | 3 | 0 |
-| SR-04 | 37 | 30 | 30 | 7 | 0 |
-| FP-04 | 47 | 34 | 34 | 13 | 0 |
-| FP-05 | 19 | 10 | 10 | 9 | 0 |
+| SR-04 | 96 | 61 | 61 | 34 | 0 |
+| FP-04 | 103 | 67 | 67 | 36 | 0 |
+| FP-05 | 20 | 10 | 10 | 10 | 0 |
 | FP-06 | 17 | 12 | 12 | 5 | 0 |
 | FP-07 | 21 | 4 | 4 | 2 | 0 |
 | FP-08 | 23 | 14 | 14 | 9 | 0 |
-| FP-09 | 32 | 15 | 15 | 17 | 0 |
+| FP-09 | 54 | 27 | 27 | 27 | 0 |
 
-入参误用计入应报，以 ABORT 为拦住；应报、不应报之外的余数是变换断言（FP-07 的 15 条与 SR01-M10），单独计数。
+入参误用计入应报，以 ABORT 为拦住；应报、不应报之外的 17 条是 expect 为 assert 的变换断言（FP-07 的 15 条、SR01-M10 与 SR04-M70），连同 5 条内置断言单独计数。
 
-- **夹具要点**：SR-01 的 html 干净用例运行前做首次运行预处理（删 `lab/sources/S0.txt` 与 `lab/units.txt`，清空 sources.md 里 S0 行的 sha256），否则它与 SR01-M09 的输入完全相同，干净用例与 mutation 无法同时成立。干净夹具含 `lab/pending.md`（K1 到 K8）与 `lab/progress.md`（登记基线草稿 sha256）：SR-04 第 3 段以 pending.md 为严格分母，缺表或 K 行与回执不逐一对应即 ABORT；FP-04 在基线 sha256 未登记时 ABORT。FP-08 的输入是作答原文，摘引与复述句由脚本抽取后覆盖写入 quotes.txt、retell.txt，夹具不预置这两个文件。
+- **夹具要点**：SR-01 的 html 干净用例运行前做首次运行预处理（删 `lab/sources/S0.txt` 与 `lab/units.txt`，清空 sources.md 里 S0 行的 sha256），否则它与 SR01-M09 的输入完全相同，干净用例与 mutation 无法同时成立。干净夹具含 `lab/pending.md`（K1 到 K8）与 `lab/progress.md`（登记基线草稿 sha256）：SR-04 第 3 段以 pending.md 为严格分母，缺表或 K 行与回执不逐一对应即 ABORT；FP-04 在基线 sha256 未登记时 ABORT。FP-08 的输入是作答原文，摘引与复述句由脚本抽取后覆盖写入 quotes.txt、retell.txt，夹具不预置这两个文件。对账回执的限定格按「Checker 口径」四选一写：K2、K3 写 `保留：出处段限定词→句中对应写法`，其余各行的逐字摘录不含一档词、写 `无`；裸 `保留` 报 `QUAL BAD NONE`，摘录含一档词而写裸 `无` 报 `QUAL BARE NONE`。U1 到 U7 各一条已覆盖的 V 行（落点摘引逐字落在草稿与成稿的同一行、不少于 6 个表意文字，各行各摘各的），U8 去向为不讲、不进对账；覆盖表上方没有 `类型：论文` 行，论文类靠单元名以节号起头兜底判定，成稿没有机制小节，`COVERAGE` 进对账 7。`lab/polish-log.md` 照 final-polish §6 模板一行一条登记一条外行补阙（`- 外行补阙：` 后接位置、缺陷类型、新增文字、出处四格），新增文字在成稿的「查缓存」小节、不在草稿：FP-04 报 `PATCH WORDS: 登记 1 行 / 受查 1 段 / 合计 12 字 / 未命中 0 段`，不出 `PATCH THIN` 提示行（登记格过短只提示、不计入放行条件，干净夹具也不该出）。对账回执末尾的 `WORDS`、`COUNTS`、`COVERAGE` 回执行照 source-reading §3 模板手抄，没有脚本读它，不参与判定。
 - **SR-06 输出标签**：终扫的标签为 REAP、LEFT、ROW STALE、ROW OPEN、ROW BAD、PID REUSED、PS BLIND、REGISTERED ROWS、BROWSER LEFT COUNT、UNCLOSED ROWS、BROWSERS NONE；有问题退 1，干净退 0。整段不在回归里执行，选进程的 awk 逻辑由 `sr06-unit` 子命令单测：从抽出的 SR-06.sh 取 scan() 的 awk 程序，只喂合成进程表与登记表，不调用 ps、kill、pkill、rm。
-- **工具链**：数字按 macOS 自带的 BSD awk（20200816）与 BSD sed 统计，GNU sed 只对照 SR-04；本机没有 gawk、mawk，Linux 上的 awk 未实测。
+- **工具链**：数字按 macOS 自带的 BSD awk 20200816 与 BSD sed 统计；brew 构建的 mawk 1.3.4 与 gawk 5.4.2 各用 `--awk` 整轮重跑一遍，`--compare` 与 BSD awk 那次的结果逐条对比、差异清单为空（另逐字段比 stdout 与 stderr：mawk 全同，gawk 只有 `FP04-M18` 两行 `NUM MOVED` 先后次序相反，是 awk 里 `for (k in b)` 的遍历顺序随实现而异的行序噪声）；Debian 构建的 mawk、GNU grep 与 bash 5 仍未验证。
 
 ## 8. 改版前基线
 
@@ -106,4 +118,4 @@ L5 的数字直接取自每次运行写下的运行回执 `run-receipt.json`（�
 | 触发评测 | 旧版 description 在三个评测集（in-sample 24 条与 20 条、held-out 34 条）上各跑 3 次，结果见评测报告 |
 | Checker 错误注入（旧协议，两份成稿各 50 条干净加 50 条注入） | 注入检出合计 77/100（Wilson 95% CI 0.68 到 0.84），干净判完整支持 88/100（0.80 到 0.93），限定词丢失 0/14（上界 0.22） |
 
-旧布局的 179 个 mutation 与现行 241 个不可逐条对比：听知改为单次派发、摘引由脚本从作答原文抽取、派发前预检纳入回归之后，mutation 集随流程重出，现行数字见第 7 节。
+旧布局的 179 个 mutation 与现行 379 个不可逐条对比：听知改为单次派发、摘引由脚本从作答原文抽取、派发前预检纳入回归之后，mutation 集随流程重出，现行数字见第 7 节。

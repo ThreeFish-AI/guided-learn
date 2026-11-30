@@ -8,7 +8,7 @@
     差值 = (input_tokens + cache_creation_input_tokens + cache_read_input_tokens) − 基线；基线是只发固定提示的那次调用。
     配对设计：每个采样前后各测一次基线，取两次的均值作为该采样的基线；--runs N 采 N 次，条目取差值的中位数。
     正文 = SKILL.md 去掉 frontmatter 之后的部分；description 与全文只在 --parts all 时量。
-    调用参数固定：--max-turns 1、--tools ""（禁用工具）、--strict-mcp-config、--settings '{"disableAllHooks":true}'（禁用钩子）；
+    调用参数固定：--max-turns 1、--tools ""（禁用工具）、--strict-mcp-config、--settings '{"disableAllHooks":true}'（禁用钩子）、--model（默认 opus，显式传入；Token 数随模型变，跨版本比较须同模型）；
     子进程环境去掉 CLAUDECODE 与 CLAUDE_CODE_ENTRYPOINT，API_TIMEOUT_MS 未设置时补 1200000。
     每次调用的 num_turns 必须为 1，否则该采样作废；作废采样记在 invalid_samples 里，不参与中位数。
     中性 cwd 指不含 CLAUDE.md 与 .claude/ 的空目录，项目级上下文不混进基线；用户级上下文两侧都有，相减后抵消。
@@ -21,8 +21,9 @@
     --runs N      每个条目的采样次数（默认 2；每个采样 3 次调用）
     --parts       SKILL.md 量哪些部分：body（默认，只量正文）或 all（正文、description、全文）
     --timeout     单次调用超时秒数（默认 600）
+    --model      嵌套调用的模型（默认 opus）
 输出
-    JSON：method、runs、model、baseline（全部基线读数的中位数）；每个条目记 tokens、samples、seconds、paired_baselines、chars、bytes；
+    JSON：method、runs、model_arg（传入的 --model）、model（API 回报的模型名，与 model_arg 并存，用来发现别名漂移）、baseline（全部基线读数的中位数）；每个条目记 tokens、samples、seconds、paired_baselines、chars、bytes；
     files 记每个输入文件的 sha256。终端同步打印进度，结束时再打印整份 JSON。
 退出码
     0 每个条目至少有一个有效采样；1 参数或环境错误、有条目没有任何有效采样、输出写不进去
@@ -62,10 +63,10 @@ def child_env():
     return env
 
 
-def usage_tokens(text, cwd, env, timeout):
+def usage_tokens(text, cwd, env, timeout, model):
     """发一次文本，返回 (input 三项之和, 模型名或 None, 耗时秒)。"""
     cmd = ['claude', '-p', '--output-format', 'json', '--max-turns', '1', '--tools', '', '--strict-mcp-config',
-           '--settings', '{"disableAllHooks":true}']
+           '--model', model, '--settings', '{"disableAllHooks":true}']
     t0 = time.monotonic()
     try:
         p = subprocess.run(cmd, input=text, capture_output=True, text=True, encoding='utf-8', errors='replace',
@@ -89,19 +90,19 @@ def usage_tokens(text, cwd, env, timeout):
     return total, model, secs
 
 
-def call_step(label, text, cwd, env, timeout, say):
+def call_step(label, text, cwd, env, timeout, say, model):
     """带进度打印的一次调用；返回 (total, model, secs)。"""
-    total, model, secs = usage_tokens(text, cwd, env, timeout)
+    total, model, secs = usage_tokens(text, cwd, env, timeout, model)
     say('%s：%d Token，%.1f s' % (label, total, secs))
     return total, model, secs
 
 
-def paired_sample(key, text, cwd, env, timeout, say, index, runs):
+def paired_sample(key, text, cwd, env, timeout, say, index, runs, model):
     """一个采样：基线（前）、送入文本、基线（后）三次调用；任何一次失败即整个采样作废（抛 CallError）。"""
     head = '%s 第 %d/%d 次采样' % (key, index, runs)
-    b1, _, _ = call_step(head + '，基线（前）', FIXED, cwd, env, timeout, say)
-    got, model, secs = call_step(head + '，送入文本', FIXED + text, cwd, env, timeout, say)
-    b2, _, _ = call_step(head + '，基线（后）', FIXED, cwd, env, timeout, say)
+    b1, _, _ = call_step(head + '，基线（前）', FIXED, cwd, env, timeout, say, model)
+    got, model, secs = call_step(head + '，送入文本', FIXED + text, cwd, env, timeout, say, model)
+    b2, _, _ = call_step(head + '，基线（后）', FIXED, cwd, env, timeout, say, model)
     rec = {'delta': got - (b1 + b2) / 2, 'seconds': secs, 'paired_baselines': [b1, b2]}
     say(head + '差值：%.1f Token' % rec['delta'])
     return rec, model
@@ -175,6 +176,7 @@ def parse_args(argv):
     ap.add_argument('--parts', choices=('body', 'all'), default='body',
                     help='SKILL.md 量哪些部分：body 只量正文（默认），all 量正文、description 与全文')
     ap.add_argument('--timeout', type=int, default=600, help='单次调用超时秒数（默认 600）')
+    ap.add_argument('--model', default='opus', help='嵌套调用的模型（默认 opus，显式传入，不随宿主默认模型漂移；Token 数随模型变，跨版本比较须同模型）')
     return ap.parse_args(argv)
 
 
@@ -224,7 +226,8 @@ def main(argv=None):
 
     res = {'tool': 'measure_tokens.py', 'method': METHOD, 'runs': args.runs, 'parts': args.parts, 'timeout_s': timeout,
            'calls_planned': len(plan) * args.runs * 3, 'measured_at': time.strftime('%Y-%m-%d %H:%M'), 'cwd': cwd,
-           'api_timeout_ms': env['API_TIMEOUT_MS'], 'repo_root': repo, 'model': None, 'baseline': None, 'files': fseen}
+           'api_timeout_ms': env['API_TIMEOUT_MS'], 'repo_root': repo, 'model_arg': args.model, 'model': None, 'baseline': None,
+           'files': fseen}
     models, baselines, all_ok = set(), [], True
     for key, text in plan:
         rec = {'tokens': None, 'samples': [], 'seconds': [], 'paired_baselines': [], 'invalid_samples': [],
@@ -232,7 +235,7 @@ def main(argv=None):
         res[key] = rec
         for index in range(1, args.runs + 1):
             try:
-                sample, model = paired_sample(key, text, cwd, env, timeout, say, index, args.runs)
+                sample, model = paired_sample(key, text, cwd, env, timeout, say, index, args.runs, args.model)
             except CallError as e:
                 rec['invalid_samples'].append({'run': index, 'error': str(e)})
                 say('%s 第 %d/%d 次采样作废：%s' % (key, index, args.runs, e))

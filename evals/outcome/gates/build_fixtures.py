@@ -3,17 +3,19 @@
 
 用途：为 9 段可执行门禁脚本（SR-01、SR-03、SR-04、FP-04 至 FP-09）提供一份「应当全绿」的合成工作区。
     内容全部是合成材料（虚构论文 TinyCache），不含任何真实用户数据。
-输入：无外部输入，内容写在本文件里；另读 <out>/FP-07.sh（extract 子命令抽出的生成器脚本），在夹具上运行一次生成 polish/lay/ 的开卷稿与听稿。
+输入：无外部输入，内容写在本文件里；另读 <out>/FP-07.sh（extract 子命令抽出的生成器脚本），在夹具上运行一次生成 polish/lay/ 的开卷稿与听稿，运行时的 PATH 由 --path 给定。
 输出：<out>/fixtures/clean/（整目录重建，由脚本生成，不入库）与 <out>/fixtures/clean.fingerprint（夹具指纹）。
 用法：
-    python3 -I evals/outcome/gates/build_fixtures.py [--out <目录>]（python3 -I 可换成 uv run --no-project python -I）
+    python3 -I evals/outcome/gates/build_fixtures.py [--out <目录>] [--path <PATH>]（python3 -I 可换成 uv run --no-project python -I）
+    --path 默认 /usr/bin:/bin；gate_regression.py 换 awk 时传入带 shim 目录的 PATH，让夹具里的 polish/lay 由同一个 awk 生成。
     默认 --out 为 <仓库根>/.temp/guided-learn-eval/gates，仓库根由本文件所在位置（evals/outcome/gates/ 上溯三级）推出。
     通常由 evals/scripts/gate_regression.py 的 all 或 build-fixtures 子命令调用；先 extract 再跑本脚本，可重复运行，产物逐字节相同。
 布局（相对 fixtures/clean，记作 <ws>）：
     orig/paper.md, orig/paper.html            S0 原件的 md 与 html 形态（SR-01 的 md、html 分支）
-    lab/sources.md                            信源登记：新鲜度探针 / 覆盖表 / 信源表 / 缺口单 / 对账回执
+    lab/sources.md                            信源登记：新鲜度探针 / 覆盖表 / 信源表 / 缺口单 / 对账回执（K、L、V 行与 WORDS、COUNTS、COVERAGE 回执行）
     lab/pending.md                            待核表（K1–K8 照抄对账回执的位置、句子、出处定位三列；SR-04 第 3 段的分母）
     lab/progress.md                           进度清单，登记 Phase 4 草稿快照的 sha256（FP-04 的基线登记）
+    lab/polish-log.md                         精修纪要，照 final-polish §6 模板一行一条登记一条外行补阙（FP-04 的 PATCH LOST 与 PATCH WORDS 取它）
     lab/sources/S0.txt S1.txt S2.txt          快照：S0 = paper.md，S1 = 补读信源，S2 = 锚点文献摘要页
     lab/units.txt                             单元清单（等于 SR-01 对 paper.md 的产物，也是 list 模式的输入）
     lab/private.txt                           私有词表（合成标识符）
@@ -351,32 +353,43 @@ GAP_ROWS = [
     ("G3", "T2", "文首", "有没有新版本或勘误？", "无", "tinycache arxiv submission history", "1", "0", "S0", "已闭合"),
 ]
 K_HEAD = ("K#", "位置", "句子", "出处定位", "出处原意", "支持度", "限定", "失真", "时效", "逐字摘录", "处置")
+# 限定格四选一（source-reading「Checker 口径」）：保留、丢失、不涉后须带「：」与内容（裸写报 QUAL BAD NONE），「无」只在逐字摘录不含一档词时用（裸「无」配含一档词的摘录报 QUAL BARE NONE）
 K_ROWS = {
     "K1": ("§3", "实测在 4 块 GPU 上完成，命中率约 62%，端到端时延下降 31%", "S0 §3 · [1]",
-           "论文自述在 4 块 GPU 上命中率为 62%、时延下降 31%", "完整", "保留", "无", "否",
+           "论文自述在 4 块 GPU 上命中率为 62%、时延下降 31%", "完整", "无", "无", "否",
            "我们在 4 块 GPU 上评测，命中率为 62%，端到端时延下降 31%", "保留"),
     "K2": ("§2.2", "段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录", "S0 §2 · [1]",
-           "重复出现的段落才进入缓存", "完整", "保留", "无", "否",
+           "重复出现的段落才进入缓存", "完整", "保留：只有当…才→若…就", "无", "否",
            "只有当段落在最近 3 轮对话中重复出现时，它才会进入缓存", "保留"),
-    "K3": ("§2.2", "缓存条目不超过 5 条", "S0 §2 · [1]", "缓存条目不超过 5 条", "完整", "保留", "无", "否",
+    "K3": ("§2.2", "缓存条目不超过 5 条", "S0 §2 · [1]", "缓存条目不超过 5 条", "完整", "保留：不超过→不超过", "无", "否",
            "缓存条目不超过 5 条", "保留"),
-    "K4": ("§3", "独立复现报告的时延降幅是 28%", "S1 §2 · [2]", "复现的时延降幅为 28%", "完整", "保留", "无", "否",
+    "K4": ("§3", "独立复现报告的时延降幅是 28%", "S1 §2 · [2]", "复现的时延降幅为 28%", "完整", "无", "无", "否",
            "时延下降幅度为 28%，略低于论文自述", "保留"),
     "K5": ("§3", "复现实验在 2 块 GPU 上得到了一致的趋势", "S0 §3+S1 §1 · [1][2]",
-           "两份材料分别给出 4 块与 2 块 GPU 的设置，趋势一致", "完整", "保留", "无", "否",
+           "两份材料分别给出 4 块与 2 块 GPU 的设置，趋势一致", "完整", "无", "无", "否",
            "S0：我们在 4 块 GPU 上评测；S1：硬件为 2 块 GPU", "保留"),
     "K6": ("§2.2", r"权重的更新规则是 $\alpha \leftarrow \alpha + 0.1$，步长 0.1 由验证集选定", "S0 §2 · [1]",
-           "步长 0.1 由验证集选定", "完整", "保留", "无", "否",
+           "步长 0.1 由验证集选定", "完整", "无", "无", "否",
            r"更新规则为 $\alpha \leftarrow \alpha + 0.1$，其中步长 0.1 由验证集选定", "保留"),
     "K7": ("§2.2", "权重的更新方式与理论锚点里的记忆模块思想相通", "S2 摘要 · [3]", "提出可读写外部存储的记忆模块",
            "完整", "无", "无", "否", "We propose a memory module that reads and writes to an external store", "保留"),
     "K8": ("§4", "截至 2024 年 6 月，官方仓库还没有发布新版本", "S0 文首 · [1]", "本文为 v2，修订于 2024 年 6 月",
-           "完整", "保留", "无", "是", "本文为 v2，修订于 2024 年 6 月", "保留"),
+           "完整", "无", "无", "是", "本文为 v2，修订于 2024 年 6 月", "保留"),
 }
 L_ROWS = [
     ("L1", "未在长对话上验证（S0 §5）", "§4"),
     ("L2", "段落几乎不重复时没有收益（S0 §5）", "§4"),
 ]
+# 覆盖对账：去向不以「不讲」起头的 7 个单元各一条已覆盖的 V 行（U8 去向为不讲，不进）；落点摘引逐字落在草稿与成稿的同一行里，且不含竖线
+V_HEAD = ("V#", "U#", "要点", "草稿落点", "判定", "处置")
+V_LAND = {
+    "U1": "§1「每次都把检索到的段落整段塞进提示词」", "U2": "§1「token 花费随段落数线性上涨」", "U3": "§2.2「就被压成一条缓存记录」",
+    "U4": "§3「实测在 4 块 GPU 上完成，命中率约 62%，端到端时延下降 31%」", "U5": "§3「命中集中在第 50~200 条查询之间」",
+    "U6": "§4「长对话上的表现尚未验证」", "U7": "§4「除非业务里重复段落占比很高，否则不宜先上缓存」",
+}
+V_ROWS = {f"V{i}": (f"U{i}", next(r[2] for r in COV_ROWS if r[0] == f"U{i}"), V_LAND[f"U{i}"], "已覆盖", "") for i in range(1, 8)}
+# 外行补阙：新增文字在成稿 §2.2 里、草稿里没有；纯汉字，PATCH WORDS 按 CJK 字数计
+PATCH_TEXT = "超出时最旧的记录先被换出"
 
 
 def row(cells) -> str:
@@ -392,6 +405,10 @@ def set_cell(rowline: str, index: int, value: str) -> str:
 
 def k_row(kid: str) -> str:
     return row([kid] + list(K_ROWS[kid]))
+
+
+def v_row(vid: str) -> str:
+    return row([vid] + list(V_ROWS[vid]))
 
 
 def pending_row(kid: str, cells) -> str:
@@ -420,9 +437,21 @@ def sources_md(sha: dict) -> str:
     lines += [row(list(r)) for r in GAP_ROWS]
     lines += ["## 对账回执", row(list(K_HEAD))] + [k_row(k) for k in sorted(K_ROWS)]
     lines += [row(["L#", "局限（S0 定位）", "正文位置"])] + [row(list(r)) for r in L_ROWS]
-    lines += ["COUNTS 不支持 0 / 部分 0 / 限定丢失 0 / 失真 0 / 照搬 0 / 时效无日期 0 / 摘录/数字未命中 0 / 局限未映射 0 · 核验方式 独立核验 · Read 复核 不适用 · 复用检测 同语种",
-              ""]
+    lines += [row(list(V_HEAD))] + [v_row(v) for v in sorted(V_ROWS)]
+    # 回执行照 source-reading §3 模板：§9 的 WORDS、COUNTS、COVERAGE 三行原样粘贴，COVERAGE 行末加首轮三项。数字是干净夹具上手抄的回执占位，
+    # 没有脚本读它（SR-04 的 rc() 只读对账回执里的 K、V、L 行），不作断言依据；草稿或回执改动后要手动同步
+    lines += ["WORDS: 草稿 749 / 上限 6000 / 余量 5251"
+              " · COUNTS 不支持 0 / 部分 0 / 限定丢失 0 / 失真 0 / 照搬 0 / 时效无日期 0 / 摘录/数字未命中 0 / 局限未映射 0 / 回执 8 行"
+              " · COVERAGE: 进对账 7 / 漏写 0 / 部分 0 / 失真 0 / 不讲 1（其中对账期改判 0）/ 未闭合 0 / 首轮 漏写 0 部分 0 失真 0"
+              " · 核验方式 独立核验 · Read 复核 不适用 · 复用检测 同语种", ""]
     return "\n".join(lines)
+
+
+def polish_log_md(sha: str) -> str:
+    """精修纪要：一条外行补阙登记行，照 final-polish §6 模板一行一条，新增文字照抄成稿 §2.2 里的逐字文字（FP-04 的 PATCH LOST 据此核成稿）。"""
+    return ("# 成文精修纪要 · 013-tinycache\n"
+            f"- 基线：draft/{NOTE_NAME} sha256 {sha}（与进度清单一致） · 勘误：无\n"
+            f"- 外行补阙：§2.2 | 机制步骤缺失 | 「{PATCH_TEXT}」 | S0 §2\n")
 
 
 def units_of(md: str) -> str:
@@ -465,7 +494,11 @@ def reclaim(path: Path, marker: Path) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="build the clean synthetic lab fixture")
     ap.add_argument("--out", default=str(DEFAULT_OUT), help="门禁回归的输出目录，夹具写到 <out>/fixtures/clean")
+    ap.add_argument("--path", default="/usr/bin:/bin", help="FP-07 生成 polish/lay 时钉给脚本的 PATH；换 awk 时由 gate_regression.py 传入带 shim 目录的值")
     args = ap.parse_args(argv)
+    if not args.path.strip():
+        print("ABORT: --path 为空", file=sys.stderr)
+        return 2
     out = Path(args.out).resolve()
     clean, marker, fp07 = out / "fixtures" / "clean", out / "fixtures" / "clean.fingerprint", out / "FP-07.sh"
     if not fp07.is_file():
@@ -487,14 +520,16 @@ def main(argv=None) -> int:
     }
     sha = {sid: hashlib.sha256(files[f"lab/sources/{sid}.txt"].encode("utf-8")).hexdigest() for sid in ("S0", "S1", "S2")}
     files["lab/sources.md"] = sources_md(sha)
-    files["lab/progress.md"] = progress_md(hashlib.sha256(DRAFT_MD.encode("utf-8")).hexdigest())
+    draft_sha = hashlib.sha256(DRAFT_MD.encode("utf-8")).hexdigest()
+    files["lab/progress.md"] = progress_md(draft_sha)
+    files["lab/polish-log.md"] = polish_log_md(draft_sha)
     for rel, text in files.items():
         (clean / rel).parent.mkdir(parents=True, exist_ok=True)
         (clean / rel).write_bytes(text.encode("utf-8"))
     (clean / "doc" / "linked").symlink_to("../ext")
     print(f"写入 {clean}：{len(files)} 个文件 + 符号链接 doc/linked -> ../ext")
 
-    env = {"PATH": "/usr/bin:/bin", "HOME": str(clean), "GL_L": str(clean / "lab"), "GL_F": str(clean / "doc" / NOTE_NAME)}
+    env = {"PATH": args.path, "HOME": str(clean), "GL_L": str(clean / "lab"), "GL_F": str(clean / "doc" / NOTE_NAME)}
     res = subprocess.run(["/bin/bash", str(fp07)], cwd=clean, env=env, capture_output=True, text=True,
                          stdin=subprocess.DEVNULL, timeout=60)
     print("FP-07（在夹具上生成 polish/lay）：")
