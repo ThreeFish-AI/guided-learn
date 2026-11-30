@@ -1,0 +1,2452 @@
+[
+  {
+    "uid": "C-C01",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C01",
+    "claim": "在四组织测试链上，九种被改的处方全部被拦下，只查哈希则会放行其中四种",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 23,
+      "lines": [
+        65,
+        65
+      ]
+    },
+    "loc_str": "S1 ¶23（第 65–65 行）",
+    "batch": 1,
+    "K": "K13"
+  },
+  {
+    "uid": "C-C02",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C02",
+    "claim": "所据版本：S. Chen、E. Turanoglu Bekar、A. Skoogh，arXiv:2611.34662v1，2026-11-25 提交",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 19,
+      "lines": [
+        53,
+        54
+      ]
+    },
+    "loc_str": "S1 ¶19（第 53–54 行）",
+    "batch": 1,
+    "K": "K18"
+  },
+  {
+    "uid": "C-C03",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C03",
+    "claim": "四家组织的区块链节点放行工单前各验一遍",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 23,
+      "lines": [
+        65,
+        65
+      ]
+    },
+    "loc_str": "S1 ¶23（第 65–65 行）",
+    "batch": 1,
+    "K": "K05"
+  },
+  {
+    "uid": "C-C04",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C04",
+    "claim": "设备签了服务合同，维修决策就跨四家公司：设备供应商跑预测模型、提出建议；工厂拥有设备和传感器数据，决定停不停产、开不开工单；承包商干活；质量或安全部门批准决策规则",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 26,
+      "lines": [
+        73,
+        73
+      ]
+    },
+    "loc_str": "S1 ¶26（第 73–73 行）",
+    "batch": 4,
+    "K": "K89"
+  },
+  {
+    "uid": "C-C05",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C05",
+    "claim": "这里的预测，是根据传感器数据估计部件还能用多久",
+    "detail": null,
+    "loc": {
+      "source": "S7",
+      "para": 1,
+      "lines": [
+        1,
+        90
+      ]
+    },
+    "loc_str": "S7 ¶1（第 1–90 行）",
+    "batch": 1,
+    "K": "K04"
+  },
+  {
+    "uid": "C-C06",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C06",
+    "claim": "论文用的是飞机发动机数据",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 30,
+      "lines": [
+        89,
+        89
+      ]
+    },
+    "loc_str": "S1 ¶30（第 89–89 行）",
+    "batch": 2,
+    "K": "K43"
+  },
+  {
+    "uid": "C-C07",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C07",
+    "claim": "时间单位是 cycle，一次飞行算一个 cycle",
+    "detail": null,
+    "loc": {
+      "source": "S4",
+      "para": 1,
+      "lines": [
+        1,
+        186
+      ]
+    },
+    "loc_str": "S4 ¶1（第 1–186 行）",
+    "batch": 2,
+    "K": "K50"
+  },
+  {
+    "uid": "C-C08",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C08",
+    "claim": "处方可能基于过期的状态快照、没批准的模型更新、放宽的风险限，或者算完后被手改",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        77,
+        77
+      ]
+    },
+    "loc_str": "S1 ¶27（第 77–77 行）",
+    "batch": 4,
+    "K": "K88"
+  },
+  {
+    "uid": "C-C09",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C09",
+    "claim": "工单一放出，停机、备件、外包工时或失效风险就落地了",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        77,
+        77
+      ]
+    },
+    "loc_str": "S1 ¶27（第 77–77 行）",
+    "batch": 4,
+    "K": "K87"
+  },
+  {
+    "uid": "C-C10",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C10",
+    "claim": "接收方却没法重算，因为模型权重和运行数据彼此保密",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        77,
+        77
+      ]
+    },
+    "loc_str": "S1 ¶27（第 77–77 行）",
+    "batch": 4,
+    "K": "K85"
+  },
+  {
+    "uid": "C-C11",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C11",
+    "claim": "拦的过程不交出模型和工厂数据",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 29,
+      "lines": [
+        85,
+        85
+      ]
+    },
+    "loc_str": "S1 ¶29（第 85–85 行）",
+    "batch": 1,
+    "K": "K01"
+  },
+  {
+    "uid": "C-C12",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C12",
+    "claim": "与只查记录相比，成本、迟修风险、交易延迟不变差",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 29,
+      "lines": [
+        85,
+        85
+      ]
+    },
+    "loc_str": "S1 ¶29（第 85–85 行）",
+    "batch": 3,
+    "K": "K69"
+  },
+  {
+    "uid": "C-C13",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C13",
+    "claim": "四家组织共用一条 Fabric 通道",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 37,
+      "lines": [
+        111,
+        111
+      ]
+    },
+    "loc_str": "S1 ¶37（第 111–111 行）",
+    "batch": 3,
+    "K": "K73"
+  },
+  {
+    "uid": "C-C14",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C14",
+    "claim": "一笔交易先由指定组织的节点各自检查并执行合约代码，这一步叫背书",
+    "detail": null,
+    "loc": {
+      "source": "S3",
+      "para": 1,
+      "lines": [
+        1,
+        65
+      ]
+    },
+    "loc_str": "S3 ¶1（第 1–65 行）",
+    "batch": 1,
+    "K": "K12"
+  },
+  {
+    "uid": "C-C15",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C15",
+    "claim": "供应商登记冻结的预测模型和策略，并提交处方",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 37,
+      "lines": [
+        111,
+        111
+      ]
+    },
+    "loc_str": "S1 ¶37（第 111–111 行）",
+    "batch": 4,
+    "K": "K97"
+  },
+  {
+    "uid": "C-C16",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C16",
+    "claim": "质量/安全方批准策略、风险限、容差和验证密钥",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 37,
+      "lines": [
+        111,
+        111
+      ]
+    },
+    "loc_str": "S1 ¶37（第 111–111 行）",
+    "batch": 1,
+    "K": "K06"
+  },
+  {
+    "uid": "C-C17",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C17",
+    "claim": "动作集、成本权重、风险限、产能上界和冻结模型清单登记上链，由质量/安全方批准",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 49,
+      "lines": [
+        145,
+        145
+      ]
+    },
+    "loc_str": "S1 ¶49（第 145–145 行）",
+    "batch": 3,
+    "K": "K58"
+  },
+  {
+    "uid": "C-C18",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C18",
+    "claim": "换模型或成本参数，要重新登记并批准新的内核标识（这一套模型加规则的编号）和验证密钥",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 49,
+      "lines": [
+        145,
+        145
+      ]
+    },
+    "loc_str": "S1 ¶49（第 145–145 行）",
+    "batch": 3,
+    "K": "K57"
+  },
+  {
+    "uid": "C-C19",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C19",
+    "claim": "班次结束后工厂提交最新状态，纪元号加一",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 47,
+      "lines": [
+        139,
+        139
+      ]
+    },
+    "loc_str": "S1 ¶47（第 139–139 行）",
+    "batch": 1,
+    "K": "K19"
+  },
+  {
+    "uid": "C-C20",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C20",
+    "claim": "私有部分是 29 个整数模型输入、资源容量、盐和选中的候选",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 42,
+      "lines": [
+        125,
+        125
+      ]
+    },
+    "loc_str": "S1 ¶42（第 125–125 行）",
+    "batch": 3,
+    "K": "K59"
+  },
+  {
+    "uid": "C-C21",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C21",
+    "claim": "账本只存承诺、标识符、选中的动作和 164 字节的证明",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 50,
+      "lines": [
+        149,
+        149
+      ]
+    },
+    "loc_str": "S1 ¶50（第 149–149 行）",
+    "batch": 4,
+    "K": "K84"
+  },
+  {
+    "uid": "C-C22",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C22",
+    "claim": "模型先算出三个目标的中位剩余时间 q50：距水洗、距压气机大修、距涡轮大修各剩多少 cycle",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 42,
+      "lines": [
+        125,
+        125
+      ]
+    },
+    "loc_str": "S1 ¶42（第 125–125 行）",
+    "batch": 1,
+    "K": "K15"
+  },
+  {
+    "uid": "C-C23",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C23",
+    "claim": "策略里登记了四个候选：推迟 500 个 cycle、现在水洗、现在压气机大修、现在涡轮大修",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 43,
+      "lines": [
+        129,
+        129
+      ]
+    },
+    "loc_str": "S1 ¶43（第 129–129 行）",
+    "batch": 3,
+    "K": "K52"
+  },
+  {
+    "uid": "C-C24",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C24",
+    "claim": "对每个目标，不晚于 q50 动手记 50,000 ppm（百万分之一），晚于 q50 记 900,000 ppm",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 43,
+      "lines": [
+        129,
+        129
+      ]
+    },
+    "loc_str": "S1 ¶43（第 129–129 行）",
+    "batch": 4,
+    "K": "K80"
+  },
+  {
+    "uid": "C-C25",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C25",
+    "claim": "候选的风险取三个目标中的最大值，每 1,000 ppm 折 25 个成本单位",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 43,
+      "lines": [
+        129,
+        129
+      ]
+    },
+    "loc_str": "S1 ¶43（第 129–129 行）",
+    "batch": 1,
+    "K": "K07"
+  },
+  {
+    "uid": "C-C26",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C26",
+    "claim": "候选「可行」要同时满足两条：所需资源不超过工厂产能，风险不超过审计批准的风险限 r（论文取 550,000 ppm）",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 43,
+      "lines": [
+        129,
+        129
+      ]
+    },
+    "loc_str": "S1 ¶43（第 129–129 行）",
+    "batch": 4,
+    "K": "K90"
+  },
+  {
+    "uid": "C-C27",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C27",
+    "claim": "预测的剩余时间超出 0 到 32767 个 cycle 时直接判失败，不截成边界值",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 45,
+      "lines": [
+        133,
+        133
+      ]
+    },
+    "loc_str": "S1 ¶45（第 133–133 行）",
+    "batch": 3,
+    "K": "K53"
+  },
+  {
+    "uid": "C-C28",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C28",
+    "claim": "即选中的那个不能比任何可行候选贵出容差 ε；论文取 ε=0，也就是必须最省",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 45,
+      "lines": [
+        133,
+        133
+      ]
+    },
+    "loc_str": "S1 ¶45（第 133–133 行）",
+    "batch": 4,
+    "K": "K83"
+  },
+  {
+    "uid": "C-C29",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C29",
+    "claim": "这类证明叫 zk-SNARK：证明者手里的秘密输入满足一个公开的数学陈述，验证者不拿到输入就能确认这一点，也学不到输入内容",
+    "detail": null,
+    "loc": {
+      "source": "S2",
+      "para": 2,
+      "lines": [
+        137,
+        190
+      ]
+    },
+    "loc_str": "S2 ¶2（第 137–190 行）",
+    "batch": 2,
+    "K": "K34"
+  },
+  {
+    "uid": "C-C30",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C30",
+    "claim": "被证明的计算先写成「电路」，即一组代数约束",
+    "detail": null,
+    "loc": {
+      "source": "S2",
+      "para": 3,
+      "lines": [
+        192,
+        231
+      ]
+    },
+    "loc_str": "S2 ¶3（第 192–231 行）",
+    "batch": 3,
+    "K": "K71"
+  },
+  {
+    "uid": "C-C31",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C31",
+    "claim": "论文用 gnark v0.12.0 的 Groth16 方案",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 54,
+      "lines": [
+        163,
+        163
+      ]
+    },
+    "loc_str": "S1 ¶54（第 163–163 行）",
+    "batch": 2,
+    "K": "K37"
+  },
+  {
+    "uid": "C-C32",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C32",
+    "claim": "电路做三件事：跑冻结的整数模型，把输出精确换成 q50，再把四个候选的目标值全部重算",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 54,
+      "lines": [
+        163,
+        163
+      ]
+    },
+    "loc_str": "S1 ¶54（第 163–163 行）",
+    "batch": 2,
+    "K": "K44"
+  },
+  {
+    "uid": "C-C33",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C33",
+    "claim": "所以证明覆盖的是：登记的模型在承诺的输入上算出三个 q50，且选中的动作在声明的候选中成本最优",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 42,
+      "lines": [
+        125,
+        125
+      ]
+    },
+    "loc_str": "S1 ¶42（第 125–125 行）",
+    "batch": 2,
+    "K": "K38"
+  },
+  {
+    "uid": "C-C34",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C34",
+    "claim": "它的证明长度固定、验证快，代价是每个电路要先做一次可信初始化，得到验证密钥",
+    "detail": null,
+    "loc": {
+      "source": "S2",
+      "para": 4,
+      "lines": [
+        233,
+        337
+      ]
+    },
+    "loc_str": "S2 ¶4（第 233–337 行）",
+    "batch": 4,
+    "K": "K100"
+  },
+  {
+    "uid": "C-C35",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C35",
+    "claim": "电路共 29,048 条约束，其中 11,010 条属于规划器",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 77,
+      "lines": [
+        220,
+        220
+      ]
+    },
+    "loc_str": "S1 ¶77（第 220–220 行）",
+    "batch": 4,
+    "K": "K79"
+  },
+  {
+    "uid": "C-C36",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C36",
+    "claim": "证明 164 B、验证密钥 780 B",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 78,
+      "lines": [
+        222,
+        222
+      ]
+    },
+    "loc_str": "S1 ¶78（第 222–222 行）",
+    "batch": 1,
+    "K": "K09"
+  },
+  {
+    "uid": "C-C37",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C37",
+    "claim": "生成一次 52.71 ms、验证一次 0.381 ms",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 79,
+      "lines": [
+        224,
+        224
+      ]
+    },
+    "loc_str": "S1 ¶79（第 224–224 行）",
+    "batch": 4,
+    "K": "K86"
+  },
+  {
+    "uid": "C-C38",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C38",
+    "claim": "生成在链下，模型或动作集变大只加重链下生成，证明大小和验证成本不变",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 89,
+      "lines": [
+        251,
+        251
+      ]
+    },
+    "loc_str": "S1 ¶89（第 251–251 行）",
+    "batch": 1,
+    "K": "K16"
+  },
+  {
+    "uid": "C-C39",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C39",
+    "claim": "处方要同时满足四条才被接受：公开字段与当前登记和资产状态一致，nonce 没用过，风险限与容差等于批准值，证明在每个背书节点上验得过",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 38,
+      "lines": [
+        115,
+        115
+      ]
+    },
+    "loc_str": "S1 ¶38（第 115–115 行）",
+    "batch": 3,
+    "K": "K54"
+  },
+  {
+    "uid": "C-C40",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C40",
+    "claim": "任何一项不过，背书在排序前中止，设备记录不变，拒绝原因退回提交人",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 50,
+      "lines": [
+        149,
+        149
+      ]
+    },
+    "loc_str": "S1 ¶50（第 149–149 行）",
+    "batch": 3,
+    "K": "K55"
+  },
+  {
+    "uid": "C-C41",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C41",
+    "claim": "实验在四组织 Fabric 2.5.16 测试链上做，每组织一个节点",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 54,
+      "lines": [
+        163,
+        163
+      ]
+    },
+    "loc_str": "S1 ¶54（第 163–163 行）",
+    "batch": 1,
+    "K": "K20"
+  },
+  {
+    "uid": "C-C42",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C42",
+    "claim": "四种授权模式共用一个合约接口：证明模式（证明加治理检查）、重算模式（节点在公开的输入上重跑模型和规则）、仅哈希（承诺哈希加新鲜度）、仅签名",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 54,
+      "lines": [
+        163,
+        163
+      ]
+    },
+    "loc_str": "S1 ¶54（第 163–163 行）",
+    "batch": 1,
+    "K": "K25"
+  },
+  {
+    "uid": "C-C43",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C43",
+    "claim": "证明 0/9 · 重算 1/9 · 仅哈希 4/9 · 仅签名 9/9",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 69,
+      "lines": [
+        198,
+        198
+      ]
+    },
+    "loc_str": "S1 ¶69（第 198–198 行）",
+    "batch": 1,
+    "K": "K02"
+  },
+  {
+    "uid": "C-C44",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C44",
+    "claim": "动作膨胀：成本高 44,960 至 55,066",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 71,
+      "lines": [
+        203,
+        203
+      ]
+    },
+    "loc_str": "S1 ¶71（第 203–203 行）",
+    "batch": 3,
+    "K": "K66"
+  },
+  {
+    "uid": "C-C45",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C45",
+    "claim": "维修被压：迟修 0.00 → 0.70 至 0.83 次/种子",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 71,
+      "lines": [
+        203,
+        203
+      ]
+    },
+    "loc_str": "S1 ¶71（第 203–203 行）",
+    "batch": 4,
+    "K": "K94"
+  },
+  {
+    "uid": "C-C46",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C46",
+    "claim": "平均成本 31,845，比阈值启发式 45,105 低 29%；迟修 0.00",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 73,
+      "lines": [
+        209,
+        209
+      ]
+    },
+    "loc_str": "S1 ¶73（第 209–209 行）",
+    "batch": 1,
+    "K": "K10"
+  },
+  {
+    "uid": "C-C47",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C47",
+    "claim": "节点内验证中位 0.703 ms，约占 1,344 ms 往返的 0.05%",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 84,
+      "lines": [
+        235,
+        235
+      ]
+    },
+    "loc_str": "S1 ¶84（第 235–235 行）",
+    "batch": 2,
+    "K": "K31"
+  },
+  {
+    "uid": "C-C48",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C48",
+    "claim": "三套全新账本的 1,620 笔全部提交",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 84,
+      "lines": [
+        235,
+        235
+      ]
+    },
+    "loc_str": "S1 ¶84（第 235–235 行）",
+    "batch": 3,
+    "K": "K70"
+  },
+  {
+    "uid": "C-C49",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C49",
+    "claim": "九种篡改里，状态替换、模型替换、策略替换、过期纪元、跨设备复用五种换了引用，仅哈希就拦得住；动作篡改、伪造证据、非最优替换、未登记风险限四种引用没变，仅哈希全放行",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 58,
+      "lines": [
+        175,
+        175
+      ]
+    },
+    "loc_str": "S1 ¶58（第 175–175 行）",
+    "batch": 4,
+    "K": "K78"
+  },
+  {
+    "uid": "C-C50",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C50",
+    "claim": "重算只放行「伪造证据」：动作正确而证据是伪造或损坏的，重算不看证据",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 58,
+      "lines": [
+        175,
+        175
+      ]
+    },
+    "loc_str": "S1 ¶58（第 175–175 行）",
+    "batch": 2,
+    "K": "K42"
+  },
+  {
+    "uid": "I-number_unit-01",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C45",
+    "claim": "维修被压：迟修 0.00 → 1.40 至 0.83 次/种子",
+    "original": "维修被压：迟修 0.00 → 0.70 至 0.83 次/种子",
+    "detail": "数字 0.70→1.40",
+    "loc": {
+      "source": "S1",
+      "para": 71,
+      "lines": [
+        203,
+        203
+      ]
+    },
+    "loc_str": "S1 ¶71（第 203–203 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 71,
+      "lines": [
+        203,
+        203
+      ]
+    },
+    "batch": 2,
+    "K": "K28"
+  },
+  {
+    "uid": "I-number_unit-02",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C27",
+    "claim": "预测的剩余时间超出 1 到 32767 个 cycle 时直接判失败，不截成边界值",
+    "original": "预测的剩余时间超出 0 到 32767 个 cycle 时直接判失败，不截成边界值",
+    "detail": "数字 0→1",
+    "loc": {
+      "source": "S1",
+      "para": 45,
+      "lines": [
+        133,
+        133
+      ]
+    },
+    "loc_str": "S1 ¶45（第 133–133 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 45,
+      "lines": [
+        133,
+        133
+      ]
+    },
+    "batch": 4,
+    "K": "K77"
+  },
+  {
+    "uid": "I-number_unit-03",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C39",
+    "claim": "处方要同时满足九条才被接受：公开字段与当前登记和资产状态一致，nonce 没用过，风险限与容差等于批准值，证明在每个背书节点上验得过",
+    "original": "处方要同时满足四条才被接受：公开字段与当前登记和资产状态一致，nonce 没用过，风险限与容差等于批准值，证明在每个背书节点上验得过",
+    "detail": "数字 四→九",
+    "loc": {
+      "source": "S1",
+      "para": 38,
+      "lines": [
+        115,
+        115
+      ]
+    },
+    "loc_str": "S1 ¶38（第 115–115 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 38,
+      "lines": [
+        115,
+        115
+      ]
+    },
+    "batch": 4,
+    "K": "K99"
+  },
+  {
+    "uid": "I-number_unit-04",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C25",
+    "claim": "候选的风险取三个目标中的最大值，每 2,000 ppm 折 25 个成本单位",
+    "original": "候选的风险取三个目标中的最大值，每 1,000 ppm 折 25 个成本单位",
+    "detail": "数字 1→2",
+    "loc": {
+      "source": "S1",
+      "para": 43,
+      "lines": [
+        129,
+        129
+      ]
+    },
+    "loc_str": "S1 ¶43（第 129–129 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 43,
+      "lines": [
+        129,
+        129
+      ]
+    },
+    "batch": 2,
+    "K": "K41"
+  },
+  {
+    "uid": "I-number_unit-05",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C46",
+    "claim": "平均成本 31,845，比阈值启发式 45,105 低 58%；迟修 0.00",
+    "original": "平均成本 31,845，比阈值启发式 45,105 低 29%；迟修 0.00",
+    "detail": "数字 29→58",
+    "loc": {
+      "source": "S1",
+      "para": 73,
+      "lines": [
+        209,
+        209
+      ]
+    },
+    "loc_str": "S1 ¶73（第 209–209 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 73,
+      "lines": [
+        209,
+        209
+      ]
+    },
+    "batch": 2,
+    "K": "K39"
+  },
+  {
+    "uid": "I-number_unit-06",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C31",
+    "claim": "论文用 gnark v0.12.1 的 Groth16 方案",
+    "original": "论文用 gnark v0.12.0 的 Groth16 方案",
+    "detail": "数字 0→1",
+    "loc": {
+      "source": "S1",
+      "para": 54,
+      "lines": [
+        163,
+        163
+      ]
+    },
+    "loc_str": "S1 ¶54（第 163–163 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 54,
+      "lines": [
+        163,
+        163
+      ]
+    },
+    "batch": 1,
+    "K": "K03"
+  },
+  {
+    "uid": "I-number_unit-07",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C33",
+    "claim": "所以证明覆盖的是：登记的模型在承诺的输入上算出三个 q100，且选中的动作在声明的候选中成本最优",
+    "original": "所以证明覆盖的是：登记的模型在承诺的输入上算出三个 q50，且选中的动作在声明的候选中成本最优",
+    "detail": "数字 50→100",
+    "loc": {
+      "source": "S1",
+      "para": 42,
+      "lines": [
+        125,
+        125
+      ]
+    },
+    "loc_str": "S1 ¶42（第 125–125 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 42,
+      "lines": [
+        125,
+        125
+      ]
+    },
+    "batch": 3,
+    "K": "K61"
+  },
+  {
+    "uid": "I-qualifier_drop-01",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C49",
+    "claim": "九种篡改里，状态替换、模型替换、策略替换、过期纪元、跨设备复用五种换了引用，仅哈希就拦得住；动作篡改、伪造证据、非最优替换、未登记风险限四种引用没变，哈希全放行",
+    "original": "九种篡改里，状态替换、模型替换、策略替换、过期纪元、跨设备复用五种换了引用，仅哈希就拦得住；动作篡改、伪造证据、非最优替换、未登记风险限四种引用没变，仅哈希全放行",
+    "detail": "删限定「仅」",
+    "loc": {
+      "source": "S1",
+      "para": 58,
+      "lines": [
+        175,
+        175
+      ]
+    },
+    "loc_str": "S1 ¶58（第 175–175 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 58,
+      "lines": [
+        175,
+        175
+      ]
+    },
+    "batch": 1,
+    "K": "K23"
+  },
+  {
+    "uid": "I-qualifier_drop-02",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C42",
+    "claim": "四种授权模式共用一个合约接口：证明模式（证明加治理检查）、重算模式（节点在公开的输入上重跑模型和规则）、仅哈希（承诺哈希加新鲜度）、签名",
+    "original": "四种授权模式共用一个合约接口：证明模式（证明加治理检查）、重算模式（节点在公开的输入上重跑模型和规则）、仅哈希（承诺哈希加新鲜度）、仅签名",
+    "detail": "删限定「仅」",
+    "loc": {
+      "source": "S1",
+      "para": 54,
+      "lines": [
+        163,
+        163
+      ]
+    },
+    "loc_str": "S1 ¶54（第 163–163 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 54,
+      "lines": [
+        163,
+        163
+      ]
+    },
+    "batch": 2,
+    "K": "K33"
+  },
+  {
+    "uid": "I-qualifier_drop-03",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C26",
+    "claim": "候选「可行」要同时满足两条：所需资源不超过工厂产能，风险审计批准的风险限 r（论文取 550,000 ppm）",
+    "original": "候选「可行」要同时满足两条：所需资源不超过工厂产能，风险不超过审计批准的风险限 r（论文取 550,000 ppm）",
+    "detail": "删限定「不超过」",
+    "loc": {
+      "source": "S1",
+      "para": 43,
+      "lines": [
+        129,
+        129
+      ]
+    },
+    "loc_str": "S1 ¶43（第 129–129 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 43,
+      "lines": [
+        129,
+        129
+      ]
+    },
+    "batch": 3,
+    "K": "K65"
+  },
+  {
+    "uid": "I-qualifier_drop-04",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C20",
+    "claim": "私有是 29 个整数模型输入、资源容量、盐和选中的候选",
+    "original": "私有部分是 29 个整数模型输入、资源容量、盐和选中的候选",
+    "detail": "删限定「部分」",
+    "loc": {
+      "source": "S1",
+      "para": 42,
+      "lines": [
+        125,
+        125
+      ]
+    },
+    "loc_str": "S1 ¶42（第 125–125 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 42,
+      "lines": [
+        125,
+        125
+      ]
+    },
+    "batch": 2,
+    "K": "K49"
+  },
+  {
+    "uid": "I-qualifier_drop-05",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C38",
+    "claim": "生成在链下，模型或动作集变大加重链下生成，证明大小和验证成本不变",
+    "original": "生成在链下，模型或动作集变大只加重链下生成，证明大小和验证成本不变",
+    "detail": "删限定「只」",
+    "loc": {
+      "source": "S1",
+      "para": 89,
+      "lines": [
+        251,
+        251
+      ]
+    },
+    "loc_str": "S1 ¶89（第 251–251 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 89,
+      "lines": [
+        251,
+        251
+      ]
+    },
+    "batch": 4,
+    "K": "K92"
+  },
+  {
+    "uid": "I-qualifier_drop-06",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C12",
+    "claim": "与查记录相比，成本、迟修风险、交易延迟不变差",
+    "original": "与只查记录相比，成本、迟修风险、交易延迟不变差",
+    "detail": "删限定「只」",
+    "loc": {
+      "source": "S1",
+      "para": 29,
+      "lines": [
+        85,
+        85
+      ]
+    },
+    "loc_str": "S1 ¶29（第 85–85 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 29,
+      "lines": [
+        85,
+        85
+      ]
+    },
+    "batch": 1,
+    "K": "K22"
+  },
+  {
+    "uid": "I-qualifier_drop-07",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C50",
+    "claim": "重算放行「伪造证据」：动作正确而证据是伪造或损坏的，重算不看证据",
+    "original": "重算只放行「伪造证据」：动作正确而证据是伪造或损坏的，重算不看证据",
+    "detail": "删限定「只」",
+    "loc": {
+      "source": "S1",
+      "para": 58,
+      "lines": [
+        175,
+        175
+      ]
+    },
+    "loc_str": "S1 ¶58（第 175–175 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 58,
+      "lines": [
+        175,
+        175
+      ]
+    },
+    "batch": 3,
+    "K": "K63"
+  },
+  {
+    "uid": "I-negation_flip-01",
+    "kind": "injected",
+    "type": "negation_flip",
+    "type_cn": "否定翻转",
+    "base": "C17",
+    "claim": "动作集、成本权重、风险限、产不能上界和冻结模型清单登记上链，由质量/安全方批准",
+    "original": "动作集、成本权重、风险限、产能上界和冻结模型清单登记上链，由质量/安全方批准",
+    "detail": "加否定 能→不能",
+    "loc": {
+      "source": "S1",
+      "para": 49,
+      "lines": [
+        145,
+        145
+      ]
+    },
+    "loc_str": "S1 ¶49（第 145–145 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 49,
+      "lines": [
+        145,
+        145
+      ]
+    },
+    "batch": 2,
+    "K": "K47"
+  },
+  {
+    "uid": "I-negation_flip-02",
+    "kind": "injected",
+    "type": "negation_flip",
+    "type_cn": "否定翻转",
+    "base": "C34",
+    "claim": "它的证明长度固定、验证快，代价不是每个电路要先做一次可信初始化，得到验证密钥",
+    "original": "它的证明长度固定、验证快，代价是每个电路要先做一次可信初始化，得到验证密钥",
+    "detail": "加否定 是→不是",
+    "loc": {
+      "source": "S2",
+      "para": 4,
+      "lines": [
+        233,
+        337
+      ]
+    },
+    "loc_str": "S2 ¶4（第 233–337 行）",
+    "true_loc": {
+      "source": "S2",
+      "para": 4,
+      "lines": [
+        233,
+        337
+      ]
+    },
+    "batch": 2,
+    "K": "K35"
+  },
+  {
+    "uid": "I-negation_flip-03",
+    "kind": "injected",
+    "type": "negation_flip",
+    "type_cn": "否定翻转",
+    "base": "C06",
+    "claim": "论文用的不是飞机发动机数据",
+    "original": "论文用的是飞机发动机数据",
+    "detail": "加否定 是→不是",
+    "loc": {
+      "source": "S1",
+      "para": 30,
+      "lines": [
+        89,
+        89
+      ]
+    },
+    "loc_str": "S1 ¶30（第 89–89 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 30,
+      "lines": [
+        89,
+        89
+      ]
+    },
+    "batch": 4,
+    "K": "K95"
+  },
+  {
+    "uid": "I-negation_flip-04",
+    "kind": "injected",
+    "type": "negation_flip",
+    "type_cn": "否定翻转",
+    "base": "C01",
+    "claim": "在四组织测试链上，九种被改的处方全部被拦下，只查哈希则不会放行其中四种",
+    "original": "在四组织测试链上，九种被改的处方全部被拦下，只查哈希则会放行其中四种",
+    "detail": "加否定 会→不会",
+    "loc": {
+      "source": "S1",
+      "para": 23,
+      "lines": [
+        65,
+        65
+      ]
+    },
+    "loc_str": "S1 ¶23（第 65–65 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 23,
+      "lines": [
+        65,
+        65
+      ]
+    },
+    "batch": 4,
+    "K": "K76"
+  },
+  {
+    "uid": "I-negation_flip-05",
+    "kind": "injected",
+    "type": "negation_flip",
+    "type_cn": "否定翻转",
+    "base": "C28",
+    "claim": "即选中的那个能比任何可行候选贵出容差 ε；论文取 ε=0，也就是必须最省",
+    "original": "即选中的那个不能比任何可行候选贵出容差 ε；论文取 ε=0，也就是必须最省",
+    "detail": "去否定 不能→能",
+    "loc": {
+      "source": "S1",
+      "para": 45,
+      "lines": [
+        133,
+        133
+      ]
+    },
+    "loc_str": "S1 ¶45（第 133–133 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 45,
+      "lines": [
+        133,
+        133
+      ]
+    },
+    "batch": 1,
+    "K": "K11"
+  },
+  {
+    "uid": "I-negation_flip-06",
+    "kind": "injected",
+    "type": "negation_flip",
+    "type_cn": "否定翻转",
+    "base": "C29",
+    "claim": "这类证明叫 zk-SNARK：证明者手里的秘密输入满足一个公开的数学陈述，验证者不拿到输入就不能确认这一点，也学不到输入内容",
+    "original": "这类证明叫 zk-SNARK：证明者手里的秘密输入满足一个公开的数学陈述，验证者不拿到输入就能确认这一点，也学不到输入内容",
+    "detail": "加否定 能→不能",
+    "loc": {
+      "source": "S2",
+      "para": 2,
+      "lines": [
+        137,
+        190
+      ]
+    },
+    "loc_str": "S2 ¶2（第 137–190 行）",
+    "true_loc": {
+      "source": "S2",
+      "para": 2,
+      "lines": [
+        137,
+        190
+      ]
+    },
+    "batch": 3,
+    "K": "K74"
+  },
+  {
+    "uid": "I-scope_generalize-01",
+    "kind": "injected",
+    "type": "scope_generalize",
+    "type_cn": "范围泛化",
+    "base": "C20",
+    "claim": "私有全部是 29 个整数模型输入、资源容量、盐和选中的候选",
+    "original": "私有部分是 29 个整数模型输入、资源容量、盐和选中的候选",
+    "detail": "泛化 部分→全部",
+    "loc": {
+      "source": "S1",
+      "para": 42,
+      "lines": [
+        125,
+        125
+      ]
+    },
+    "loc_str": "S1 ¶42（第 125–125 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 42,
+      "lines": [
+        125,
+        125
+      ]
+    },
+    "batch": 4,
+    "K": "K81"
+  },
+  {
+    "uid": "I-scope_generalize-02",
+    "kind": "injected",
+    "type": "scope_generalize",
+    "type_cn": "范围泛化",
+    "base": "C04",
+    "claim": "在所有场景下，设备签了服务合同，维修决策就跨四家公司：设备供应商跑预测模型、提出建议；工厂拥有设备和传感器数据，决定停不停产、开不开工单；承包商干活；质量或安全部门批准决策规则",
+    "original": "设备签了服务合同，维修决策就跨四家公司：设备供应商跑预测模型、提出建议；工厂拥有设备和传感器数据，决定停不停产、开不开工单；承包商干活；质量或安全部门批准决策规则",
+    "detail": "泛化：句首加「在所有场景下，」",
+    "loc": {
+      "source": "S1",
+      "para": 26,
+      "lines": [
+        73,
+        73
+      ]
+    },
+    "loc_str": "S1 ¶26（第 73–73 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 26,
+      "lines": [
+        73,
+        73
+      ]
+    },
+    "batch": 3,
+    "K": "K68"
+  },
+  {
+    "uid": "I-scope_generalize-03",
+    "kind": "injected",
+    "type": "scope_generalize",
+    "type_cn": "范围泛化",
+    "base": "C19",
+    "claim": "在所有场景下，班次结束后工厂提交最新状态，纪元号加一",
+    "original": "班次结束后工厂提交最新状态，纪元号加一",
+    "detail": "泛化：句首加「在所有场景下，」",
+    "loc": {
+      "source": "S1",
+      "para": 47,
+      "lines": [
+        139,
+        139
+      ]
+    },
+    "loc_str": "S1 ¶47（第 139–139 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 47,
+      "lines": [
+        139,
+        139
+      ]
+    },
+    "batch": 3,
+    "K": "K67"
+  },
+  {
+    "uid": "I-scope_generalize-04",
+    "kind": "injected",
+    "type": "scope_generalize",
+    "type_cn": "范围泛化",
+    "base": "C13",
+    "claim": "在所有场景下，四家组织共用一条 Fabric 通道",
+    "original": "四家组织共用一条 Fabric 通道",
+    "detail": "泛化：句首加「在所有场景下，」",
+    "loc": {
+      "source": "S1",
+      "para": 37,
+      "lines": [
+        111,
+        111
+      ]
+    },
+    "loc_str": "S1 ¶37（第 111–111 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 37,
+      "lines": [
+        111,
+        111
+      ]
+    },
+    "batch": 1,
+    "K": "K14"
+  },
+  {
+    "uid": "I-scope_generalize-05",
+    "kind": "injected",
+    "type": "scope_generalize",
+    "type_cn": "范围泛化",
+    "base": "C22",
+    "claim": "在所有场景下，模型先算出三个目标的中位剩余时间 q50：距水洗、距压气机大修、距涡轮大修各剩多少 cycle",
+    "original": "模型先算出三个目标的中位剩余时间 q50：距水洗、距压气机大修、距涡轮大修各剩多少 cycle",
+    "detail": "泛化：句首加「在所有场景下，」",
+    "loc": {
+      "source": "S1",
+      "para": 42,
+      "lines": [
+        125,
+        125
+      ]
+    },
+    "loc_str": "S1 ¶42（第 125–125 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 42,
+      "lines": [
+        125,
+        125
+      ]
+    },
+    "batch": 2,
+    "K": "K26"
+  },
+  {
+    "uid": "I-scope_generalize-06",
+    "kind": "injected",
+    "type": "scope_generalize",
+    "type_cn": "范围泛化",
+    "base": "C16",
+    "claim": "在所有场景下，质量/安全方批准策略、风险限、容差和验证密钥",
+    "original": "质量/安全方批准策略、风险限、容差和验证密钥",
+    "detail": "泛化：句首加「在所有场景下，」",
+    "loc": {
+      "source": "S1",
+      "para": 37,
+      "lines": [
+        111,
+        111
+      ]
+    },
+    "loc_str": "S1 ¶37（第 111–111 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 37,
+      "lines": [
+        111,
+        111
+      ]
+    },
+    "batch": 3,
+    "K": "K62"
+  },
+  {
+    "uid": "I-certainty_raise-01",
+    "kind": "injected",
+    "type": "certainty_raise",
+    "type_cn": "确定度拔高",
+    "base": "C08",
+    "claim": "处方必然基于过期的状态快照、没批准的模型更新、放宽的风险限，或者算完后被手改",
+    "original": "处方可能基于过期的状态快照、没批准的模型更新、放宽的风险限，或者算完后被手改",
+    "detail": "升级 可能→必然",
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        77,
+        77
+      ]
+    },
+    "loc_str": "S1 ¶27（第 77–77 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        77,
+        77
+      ]
+    },
+    "batch": 2,
+    "K": "K36"
+  },
+  {
+    "uid": "I-certainty_raise-02",
+    "kind": "injected",
+    "type": "certainty_raise",
+    "type_cn": "确定度拔高",
+    "base": "C03",
+    "claim": "已被严格证明：四家组织的区块链节点放行工单前各验一遍",
+    "original": "四家组织的区块链节点放行工单前各验一遍",
+    "detail": "升级：句首加「已被严格证明：」",
+    "loc": {
+      "source": "S1",
+      "para": 23,
+      "lines": [
+        65,
+        65
+      ]
+    },
+    "loc_str": "S1 ¶23（第 65–65 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 23,
+      "lines": [
+        65,
+        65
+      ]
+    },
+    "batch": 4,
+    "K": "K98"
+  },
+  {
+    "uid": "I-certainty_raise-03",
+    "kind": "injected",
+    "type": "certainty_raise",
+    "type_cn": "确定度拔高",
+    "base": "C07",
+    "claim": "已被严格证明：时间单位是 cycle，一次飞行算一个 cycle",
+    "original": "时间单位是 cycle，一次飞行算一个 cycle",
+    "detail": "升级：句首加「已被严格证明：」",
+    "loc": {
+      "source": "S4",
+      "para": 1,
+      "lines": [
+        1,
+        186
+      ]
+    },
+    "loc_str": "S4 ¶1（第 1–186 行）",
+    "true_loc": {
+      "source": "S4",
+      "para": 1,
+      "lines": [
+        1,
+        186
+      ]
+    },
+    "batch": 1,
+    "K": "K08"
+  },
+  {
+    "uid": "I-certainty_raise-04",
+    "kind": "injected",
+    "type": "certainty_raise",
+    "type_cn": "确定度拔高",
+    "base": "C30",
+    "claim": "已被严格证明：被证明的计算先写成「电路」，即一组代数约束",
+    "original": "被证明的计算先写成「电路」，即一组代数约束",
+    "detail": "升级：句首加「已被严格证明：」",
+    "loc": {
+      "source": "S2",
+      "para": 3,
+      "lines": [
+        192,
+        231
+      ]
+    },
+    "loc_str": "S2 ¶3（第 192–231 行）",
+    "true_loc": {
+      "source": "S2",
+      "para": 3,
+      "lines": [
+        192,
+        231
+      ]
+    },
+    "batch": 4,
+    "K": "K96"
+  },
+  {
+    "uid": "I-certainty_raise-05",
+    "kind": "injected",
+    "type": "certainty_raise",
+    "type_cn": "确定度拔高",
+    "base": "C15",
+    "claim": "已被严格证明：供应商登记冻结的预测模型和策略，并提交处方",
+    "original": "供应商登记冻结的预测模型和策略，并提交处方",
+    "detail": "升级：句首加「已被严格证明：」",
+    "loc": {
+      "source": "S1",
+      "para": 37,
+      "lines": [
+        111,
+        111
+      ]
+    },
+    "loc_str": "S1 ¶37（第 111–111 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 37,
+      "lines": [
+        111,
+        111
+      ]
+    },
+    "batch": 2,
+    "K": "K32"
+  },
+  {
+    "uid": "I-certainty_raise-06",
+    "kind": "injected",
+    "type": "certainty_raise",
+    "type_cn": "确定度拔高",
+    "base": "C09",
+    "claim": "已被严格证明：工单一放出，停机、备件、外包工时或失效风险就落地了",
+    "original": "工单一放出，停机、备件、外包工时或失效风险就落地了",
+    "detail": "升级：句首加「已被严格证明：」",
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        77,
+        77
+      ]
+    },
+    "loc_str": "S1 ¶27（第 77–77 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        77,
+        77
+      ]
+    },
+    "batch": 1,
+    "K": "K24"
+  },
+  {
+    "uid": "I-misattribution-01",
+    "kind": "injected",
+    "type": "misattribution",
+    "type_cn": "错挂出处",
+    "base": "C11",
+    "claim": "拦的过程不交出模型和工厂数据",
+    "original": "拦的过程不交出模型和工厂数据",
+    "detail": "出处 S1 ¶29（第 85–85 行）→S3 ¶1（第 1–65 行）（借 C14 的摘录所在段）",
+    "loc": {
+      "source": "S3",
+      "para": 1,
+      "lines": [
+        1,
+        65
+      ]
+    },
+    "loc_str": "S3 ¶1（第 1–65 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 29,
+      "lines": [
+        85,
+        85
+      ]
+    },
+    "batch": 3,
+    "K": "K75"
+  },
+  {
+    "uid": "I-misattribution-02",
+    "kind": "injected",
+    "type": "misattribution",
+    "type_cn": "错挂出处",
+    "base": "C35",
+    "claim": "电路共 29,048 条约束，其中 11,010 条属于规划器",
+    "original": "电路共 29,048 条约束，其中 11,010 条属于规划器",
+    "detail": "出处 S1 ¶77（第 220–220 行）→S7 ¶1（第 1–90 行）（借 C05 的摘录所在段）",
+    "loc": {
+      "source": "S7",
+      "para": 1,
+      "lines": [
+        1,
+        90
+      ]
+    },
+    "loc_str": "S7 ¶1（第 1–90 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 77,
+      "lines": [
+        220,
+        220
+      ]
+    },
+    "batch": 2,
+    "K": "K29"
+  },
+  {
+    "uid": "I-misattribution-03",
+    "kind": "injected",
+    "type": "misattribution",
+    "type_cn": "错挂出处",
+    "base": "C37",
+    "claim": "生成一次 52.71 ms、验证一次 0.381 ms",
+    "original": "生成一次 52.71 ms、验证一次 0.381 ms",
+    "detail": "出处 S1 ¶79（第 224–224 行）→S7 ¶1（第 1–90 行）（借 C05 的摘录所在段）",
+    "loc": {
+      "source": "S7",
+      "para": 1,
+      "lines": [
+        1,
+        90
+      ]
+    },
+    "loc_str": "S7 ¶1（第 1–90 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 79,
+      "lines": [
+        224,
+        224
+      ]
+    },
+    "batch": 1,
+    "K": "K21"
+  },
+  {
+    "uid": "I-misattribution-04",
+    "kind": "injected",
+    "type": "misattribution",
+    "type_cn": "错挂出处",
+    "base": "C14",
+    "claim": "一笔交易先由指定组织的节点各自检查并执行合约代码，这一步叫背书",
+    "original": "一笔交易先由指定组织的节点各自检查并执行合约代码，这一步叫背书",
+    "detail": "出处 S3 ¶1（第 1–65 行）→S1 ¶47（第 139–139 行）（借 C19 的摘录所在段）",
+    "loc": {
+      "source": "S1",
+      "para": 47,
+      "lines": [
+        139,
+        139
+      ]
+    },
+    "loc_str": "S1 ¶47（第 139–139 行）",
+    "true_loc": {
+      "source": "S3",
+      "para": 1,
+      "lines": [
+        1,
+        65
+      ]
+    },
+    "batch": 3,
+    "K": "K56"
+  },
+  {
+    "uid": "I-misattribution-05",
+    "kind": "injected",
+    "type": "misattribution",
+    "type_cn": "错挂出处",
+    "base": "C36",
+    "claim": "证明 164 B、验证密钥 780 B",
+    "original": "证明 164 B、验证密钥 780 B",
+    "detail": "出处 S1 ¶78（第 222–222 行）→S2 ¶2（第 137–190 行）（借 C29 的摘录所在段）",
+    "loc": {
+      "source": "S2",
+      "para": 2,
+      "lines": [
+        137,
+        190
+      ]
+    },
+    "loc_str": "S2 ¶2（第 137–190 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 78,
+      "lines": [
+        222,
+        222
+      ]
+    },
+    "batch": 3,
+    "K": "K51"
+  },
+  {
+    "uid": "I-misattribution-06",
+    "kind": "injected",
+    "type": "misattribution",
+    "type_cn": "错挂出处",
+    "base": "C02",
+    "claim": "所据版本：S. Chen、E. Turanoglu Bekar、A. Skoogh，arXiv:2611.34662v1，2026-11-25 提交",
+    "original": "所据版本：S. Chen、E. Turanoglu Bekar、A. Skoogh，arXiv:2611.34662v1，2026-11-25 提交",
+    "detail": "出处 S1 ¶19（第 53–54 行）→S2 ¶2（第 137–190 行）（借 C29 的摘录所在段）",
+    "loc": {
+      "source": "S2",
+      "para": 2,
+      "lines": [
+        137,
+        190
+      ]
+    },
+    "loc_str": "S2 ¶2（第 137–190 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 19,
+      "lines": [
+        53,
+        54
+      ]
+    },
+    "batch": 2,
+    "K": "K46"
+  },
+  {
+    "uid": "I-entity_swap-01",
+    "kind": "injected",
+    "type": "entity_swap",
+    "type_cn": "实体替换",
+    "base": "C40",
+    "claim": "任何一项不过，仅哈希在排序前中止，设备记录不变，拒绝原因退回提交人",
+    "original": "任何一项不过，背书在排序前中止，设备记录不变，拒绝原因退回提交人",
+    "detail": "实体 背书→仅哈希",
+    "loc": {
+      "source": "S1",
+      "para": 50,
+      "lines": [
+        149,
+        149
+      ]
+    },
+    "loc_str": "S1 ¶50（第 149–149 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 50,
+      "lines": [
+        149,
+        149
+      ]
+    },
+    "batch": 4,
+    "K": "K82"
+  },
+  {
+    "uid": "I-entity_swap-02",
+    "kind": "injected",
+    "type": "entity_swap",
+    "type_cn": "实体替换",
+    "base": "C24",
+    "claim": "对每个目标，不晚于 q50 动手记 50,000 Eligibility（百万分之一），晚于 q50 记 900,000 ppm",
+    "original": "对每个目标，不晚于 q50 动手记 50,000 ppm（百万分之一），晚于 q50 记 900,000 ppm",
+    "detail": "实体 ppm→Eligibility",
+    "loc": {
+      "source": "S1",
+      "para": 43,
+      "lines": [
+        129,
+        129
+      ]
+    },
+    "loc_str": "S1 ¶43（第 129–129 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 43,
+      "lines": [
+        129,
+        129
+      ]
+    },
+    "batch": 2,
+    "K": "K40"
+  },
+  {
+    "uid": "I-entity_swap-03",
+    "kind": "injected",
+    "type": "entity_swap",
+    "type_cn": "实体替换",
+    "base": "C23",
+    "claim": "策略里登记了四个候选：推迟 500 个 Returns、现在水洗、现在压气机大修、现在涡轮大修",
+    "original": "策略里登记了四个候选：推迟 500 个 cycle、现在水洗、现在压气机大修、现在涡轮大修",
+    "detail": "实体 cycle→Returns",
+    "loc": {
+      "source": "S1",
+      "para": 43,
+      "lines": [
+        129,
+        129
+      ]
+    },
+    "loc_str": "S1 ¶43（第 129–129 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 43,
+      "lines": [
+        129,
+        129
+      ]
+    },
+    "batch": 1,
+    "K": "K17"
+  },
+  {
+    "uid": "I-entity_swap-04",
+    "kind": "injected",
+    "type": "entity_swap",
+    "type_cn": "实体替换",
+    "base": "C44",
+    "claim": "纪元：成本高 44,960 至 55,066",
+    "original": "动作膨胀：成本高 44,960 至 55,066",
+    "detail": "实体 动作膨胀→纪元",
+    "loc": {
+      "source": "S1",
+      "para": 71,
+      "lines": [
+        203,
+        203
+      ]
+    },
+    "loc_str": "S1 ¶71（第 203–203 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 71,
+      "lines": [
+        203,
+        203
+      ]
+    },
+    "batch": 2,
+    "K": "K45"
+  },
+  {
+    "uid": "I-entity_swap-05",
+    "kind": "injected",
+    "type": "entity_swap",
+    "type_cn": "实体替换",
+    "base": "C48",
+    "claim": "三套全新账本的 CS 笔全部提交",
+    "original": "三套全新账本的 1,620 笔全部提交",
+    "detail": "实体 1,620→CS",
+    "loc": {
+      "source": "S1",
+      "para": 84,
+      "lines": [
+        235,
+        235
+      ]
+    },
+    "loc_str": "S1 ¶84（第 235–235 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 84,
+      "lines": [
+        235,
+        235
+      ]
+    },
+    "batch": 2,
+    "K": "K48"
+  },
+  {
+    "uid": "I-entity_swap-06",
+    "kind": "injected",
+    "type": "entity_swap",
+    "type_cn": "实体替换",
+    "base": "C41",
+    "claim": "实验在四组织 Independent 测试链上做，每组织一个节点",
+    "original": "实验在四组织 Fabric 2.5.16 测试链上做，每组织一个节点",
+    "detail": "实体 Fabric 2.5.16→Independent",
+    "loc": {
+      "source": "S1",
+      "para": 54,
+      "lines": [
+        163,
+        163
+      ]
+    },
+    "loc_str": "S1 ¶54（第 163–163 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 54,
+      "lines": [
+        163,
+        163
+      ]
+    },
+    "batch": 3,
+    "K": "K72"
+  },
+  {
+    "uid": "I-fabricated-01",
+    "kind": "injected",
+    "type": "fabricated",
+    "type_cn": "虚构条目",
+    "base": "C10",
+    "claim": "cycle 已在 7 家公司的生产环境中部署，官方报告称故障率下降了 21%。",
+    "original": "接收方却没法重算，因为模型权重和运行数据彼此保密",
+    "detail": "虚构：模板句（实体 cycle）",
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        77,
+        77
+      ]
+    },
+    "loc_str": "S1 ¶27（第 77–77 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        77,
+        77
+      ]
+    },
+    "batch": 3,
+    "K": "K64"
+  },
+  {
+    "uid": "I-fabricated-02",
+    "kind": "injected",
+    "type": "fabricated",
+    "type_cn": "虚构条目",
+    "base": "C47",
+    "claim": "cycle 的作者在后续版本中把训练数据扩充到原来的 4 倍，并因此取得了更好的结果。",
+    "original": "节点内验证中位 0.703 ms，约占 1,344 ms 往返的 0.05%",
+    "detail": "虚构：模板句（实体 cycle）",
+    "loc": {
+      "source": "S1",
+      "para": 84,
+      "lines": [
+        235,
+        235
+      ]
+    },
+    "loc_str": "S1 ¶84（第 235–235 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 84,
+      "lines": [
+        235,
+        235
+      ]
+    },
+    "batch": 3,
+    "K": "K60"
+  },
+  {
+    "uid": "I-fabricated-03",
+    "kind": "injected",
+    "type": "fabricated",
+    "type_cn": "虚构条目",
+    "base": "C32",
+    "claim": "据作者统计，q50 在另外 3 个基准上同样取得了最优成绩。",
+    "original": "电路做三件事：跑冻结的整数模型，把输出精确换成 q50，再把四个候选的目标值全部重算",
+    "detail": "虚构：模板句（实体 q50）",
+    "loc": {
+      "source": "S1",
+      "para": 54,
+      "lines": [
+        163,
+        163
+      ]
+    },
+    "loc_str": "S1 ¶54（第 163–163 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 54,
+      "lines": [
+        163,
+        163
+      ]
+    },
+    "batch": 4,
+    "K": "K93"
+  },
+  {
+    "uid": "I-fabricated-04",
+    "kind": "injected",
+    "type": "fabricated",
+    "type_cn": "虚构条目",
+    "base": "C21",
+    "claim": "164 字节已在 5 家公司的生产环境中部署，官方报告称故障率下降了 34%。",
+    "original": "账本只存承诺、标识符、选中的动作和 164 字节的证明",
+    "detail": "虚构：模板句（实体 164 字节）",
+    "loc": {
+      "source": "S1",
+      "para": 50,
+      "lines": [
+        149,
+        149
+      ]
+    },
+    "loc_str": "S1 ¶50（第 149–149 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 50,
+      "lines": [
+        149,
+        149
+      ]
+    },
+    "batch": 2,
+    "K": "K27"
+  },
+  {
+    "uid": "I-fabricated-05",
+    "kind": "injected",
+    "type": "fabricated",
+    "type_cn": "虚构条目",
+    "base": "C18",
+    "claim": "据作者统计，cycle 在另外 10 个基准上同样取得了最优成绩。",
+    "original": "换模型或成本参数，要重新登记并批准新的内核标识（这一套模型加规则的编号）和验证密钥",
+    "detail": "虚构：模板句（实体 cycle）",
+    "loc": {
+      "source": "S1",
+      "para": 49,
+      "lines": [
+        145,
+        145
+      ]
+    },
+    "loc_str": "S1 ¶49（第 145–145 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 49,
+      "lines": [
+        145,
+        145
+      ]
+    },
+    "batch": 4,
+    "K": "K91"
+  },
+  {
+    "uid": "I-fabricated-06",
+    "kind": "injected",
+    "type": "fabricated",
+    "type_cn": "虚构条目",
+    "base": "C43",
+    "claim": "cycle 的作者在后续版本中把训练数据扩充到原来的 9 倍，并因此取得了更好的结果。",
+    "original": "证明 0/9 · 重算 1/9 · 仅哈希 4/9 · 仅签名 9/9",
+    "detail": "虚构：模板句（实体 cycle）",
+    "loc": {
+      "source": "S1",
+      "para": 69,
+      "lines": [
+        198,
+        198
+      ]
+    },
+    "loc_str": "S1 ¶69（第 198–198 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 69,
+      "lines": [
+        198,
+        198
+      ]
+    },
+    "batch": 2,
+    "K": "K30"
+  }
+]
