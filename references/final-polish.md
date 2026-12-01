@@ -321,6 +321,12 @@ links() { awk '/^[[:space:]]*(```|~~~)/{f=!f; next} !f' "$1" | sed -E 's/`[^`]*`
 for t in $(links "$F"); do
   p=${t%%#*}; a=${t#*#}; case "$p" in http*) continue;; esac
   [ -z "$p" ] && tgt="$F" || tgt="$(dirname "$F")/$p"
+  # 行号锚（#L<n> / #L<n>-L<m>，源码等文件的 GitHub 行定位，slug 集对它恒空）：目标存在且 1 ≤ 起 ≤ 止 ≤ 目标行数即过，越界、倒置或起行为 0 照报 MISS；行数按 awk NR 计（末行无换行符也算一行，wc -l 会少一），目标不存在则落入下方 slug 判定照报
+  if [ -f "$tgt" ] && printf '%s\n' "$a" | command grep -qE '^L[0-9]+(-L[0-9]+)?$'; then
+    s=${a#L}; case "$s" in *-L*) e=${s#*-L}; s=${s%-L*};; *) e=$s;; esac; n=$(awk 'END{print NR}' "$tgt")
+    [ "$s" -ge 1 ] && [ "$s" -le "$e" ] && [ "$e" -le "$n" ] || { echo "ANCHOR MISS: $t"; miss=$((miss + 1)); }
+    continue
+  fi
   [ -f "$tgt" ] && slugs "$tgt" | command grep -qxF -- "$a" || { echo "ANCHOR MISS: $t"; miss=$((miss + 1)); }
 done
 echo "ANCHOR LINKS: $(links "$F" | wc -l | tr -d ' ')（为 0 即空集通过）"; echo "ANCHOR MISS COUNT: $miss"
