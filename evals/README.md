@@ -51,7 +51,7 @@ L5 的数字直接取自每次运行写下的运行回执 `run-receipt.json`（�
 - **技能名**：触发评测把候选装成独立技能名（`--skill-name`），并用 `skillOverrides` 关掉原名，避开用户级同名技能遮蔽；安装名本身是触发信号的一部分，新旧两臂用同一个安装名，靠 `--skill-dir` 与 `--label` 区分。
 - **模型与推理档位显式钉住**：读者探针的判分代理与 Checker 默认 sonnet，盲评判官默认 opus，effort 默认 high，读者模型必须显式传 `--reader-model`；三者都在脚本里写死默认值，不随宿主设置漂移，新旧两臂必须用同一组模型。所用模型名写进各脚本的结果文件。
 - **量具钉到同一快照**：[reader_probe.py](scripts/reader_probe.py) 的作答准则取自 [lecture-format §4.3](../references/lecture-format.md#43-外行读者代理作答准则-learner-subagent-protocol)，[judge_pairwise.py](scripts/judge_pairwise.py) 的 12 项检查表取自 [final-polish §5.1](../references/final-polish.md#51-盲评)；两者都用 `--skill-dir` 指到同一份冻结快照，所有臂一致，结果里记量具 sha256。[checker_injection.py](scripts/checker_injection.py) 的 `--skill-dir` 是被测的协议版本，两臂各给各的，这是被测对象而不是量具。
-- **并发与续跑**：并发不超过 3（[run_trigger_eval.py](scripts/run_trigger_eval.py) 默认 4，评测时显式传 `--workers 3`）。网关报错、超时这类瞬时失败只重跑失败的部分：checker_injection 在同一 `--out` 下不加 `--fresh` 即复用已成功的调用；run_trigger_eval 可在同一 `--out` 下分 `--controls-only` 与 `--samples-only` 两段跑，`--reparse` 不调模型重算；measure_tokens 每量完一个采样就落盘。reader_probe 与 judge_pairwise 不支持断点续跑，作废样本记在 results.json，作废多时换一个 `--out` 整轮重跑。
+- **并发与续跑**：并发不超过 3（[run_trigger_eval.py](scripts/run_trigger_eval.py) 默认 4，评测时显式传 `--workers 3`）。网关报错、超时这类瞬时失败只重跑失败的部分：checker_injection 在同一 `--out` 下不加 `--fresh` 即复用已成功的调用（只在 prompt 逐字相同时复用，注入集或协议改过的批次会重跑）；run_trigger_eval 可在同一 `--out` 下分 `--controls-only` 与 `--samples-only` 两段跑，`--reparse` 不调模型重算；measure_tokens 每量完一个采样就落盘。reader_probe 与 judge_pairwise 不支持断点续跑，作废样本记在 results.json，作废多时换一个 `--out` 整轮重跑。
 - **后台运行**：需要真实模型调用的评测用 `nohup … &` 放后台并落日志，分次查看。
 
 ## 6. 各脚本用法

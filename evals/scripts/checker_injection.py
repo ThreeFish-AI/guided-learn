@@ -738,15 +738,20 @@ def child_env():
 
 
 def run_claude(call_dir, prompt, timeout, model=None, fresh=False):
-    """在 call_dir/input 下跑一次 claude -p；已有成功结果且未 --fresh 时直接复用。"""
+    """在 call_dir/input 下跑一次 claude -p；已有成功结果、prompt 逐字相同且未 --fresh 时直接复用。
+    prompt 变了（注入集重出、协议改过）就重跑：只按目录复用会把旧批次的判定配到新条目上。"""
     call_dir = Path(call_dir)
     inp = call_dir / 'input'
     meta_p = call_dir / 'meta.json'
+    prompt_p = call_dir / 'prompt.txt'
     if meta_p.exists() and not fresh:
         meta = json.loads(meta_p.read_text(encoding='utf-8'))
-        if meta.get('ok'):
+        same = prompt_p.is_file() and prompt_p.read_text(encoding='utf-8') == prompt
+        if meta.get('ok') and same:
             meta['reused'] = True
             return meta, (call_dir / 'stdout.json').read_text(encoding='utf-8')
+        if meta.get('ok'):
+            log('%s：已有结果的 prompt 与本次不同，不复用，重跑' % call_dir.name)
     claude = shutil.which('claude')
     if not claude:
         raise SystemExit('PATH 里找不到 claude CLI')
