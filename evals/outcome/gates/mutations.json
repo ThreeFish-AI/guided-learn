@@ -1997,13 +1997,14 @@
   "id": "SR04-M38",
   "script": "SR-04",
   "class": "basic",
-  "desc": "字数上限填 100，成稿 882 字：应报 WORDS OVER",
+  "desc": "字数上限填 100，成稿 997 字：应报 WORDS OVER",
   "covers": "§9 字数门",
   "form": "字数门",
   "expect": "flag",
-  "signal": "^WORDS OVER: 草稿超出上限 782 字$",
+  "signal": "^WORDS OVER: 草稿超出上限 897 字$",
   "ops": [],
   "env": {
+   "GL_WLS": "user",
    "GL_WL": "100"
   },
   "pre": [],
@@ -2014,14 +2015,15 @@
   "id": "SR04-M39",
   "script": "SR-04",
   "class": "basic",
-  "desc": "字数上限比成稿少 1 字（881）：边界，应报超出 1 字",
+  "desc": "字数上限比成稿少 1 字（996）：边界，应报超出 1 字",
   "covers": "§9 字数门边界",
   "form": "字数门",
   "expect": "flag",
   "signal": "^WORDS OVER: 草稿超出上限 1 字$",
   "ops": [],
   "env": {
-   "GL_WL": "881"
+   "GL_WLS": "user",
+   "GL_WL": "996"
   },
   "pre": [],
   "asserts": [],
@@ -2031,19 +2033,20 @@
   "id": "SR04-M40",
   "script": "SR-04",
   "class": "benign",
-  "desc": "字数上限恰好等于成稿字数（882）：余量 0，不报",
+  "desc": "字数上限恰好等于成稿字数（997）：余量 0，不报",
   "covers": "§9 字数门边界",
   "form": "字数门",
   "expect": "flag",
   "signal": "^WORDS OVER",
   "ops": [],
   "env": {
-   "GL_WL": "882"
+   "GL_WLS": "user",
+   "GL_WL": "997"
   },
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "^WORDS: 草稿 882 / 上限 882 / 余量 0$"
+    "stdout_has": "^WORDS: 草稿 997 / 上限 997 / 余量 0$"
    }
   ],
   "evidence": []
@@ -2052,11 +2055,11 @@
   "id": "SR04-M41",
   "script": "SR-04",
   "class": "benign",
-  "desc": "字数上限填 -（《机制映射报告》不计字数）：字数两行都不出",
+  "desc": "字数上限填 -（《机制映射报告》不计字数）：字数各行（WORDS、WORDS FIRST、MECH WORDS）都不出，也不核分档",
   "covers": "§9 字数门 WL=-",
   "form": "字数门",
   "expect": "flag",
-  "signal": "^WORDS OVER",
+  "signal": "^(WORDS OVER|TIER MISMATCH)",
   "ops": [],
   "env": {
    "GL_WL": "-"
@@ -2064,7 +2067,7 @@
   "pre": [],
   "asserts": [
    {
-    "stdout_lacks": "^WORDS"
+    "stdout_lacks": "^(WORDS|MECH WORDS)"
    }
   ],
   "evidence": []
@@ -2073,7 +2076,7 @@
   "id": "SR04-M42",
   "script": "SR-04",
   "class": "benign",
-  "desc": "草稿 749 字对上限 815（草稿用例）：草稿不超，不报",
+  "desc": "草稿 864 字对上限 930（草稿用例）：草稿不超，不报",
   "covers": "§9 字数门：门看 F 指向的文件",
   "form": "字数门",
   "expect": "flag",
@@ -2081,12 +2084,13 @@
   "ops": [],
   "env": {
    "GL_F": "{WS}/lab/draft/013-tinycache.md",
-   "GL_WL": "815"
+   "GL_WLS": "user",
+   "GL_WL": "930"
   },
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "^WORDS: 草稿 749 / 上限 815 / 余量 66$"
+    "stdout_has": "^WORDS: 草稿 864 / 上限 930 / 余量 66$"
    }
   ],
   "evidence": []
@@ -2095,14 +2099,15 @@
   "id": "SR04-M43",
   "script": "SR-04",
   "class": "basic",
-  "desc": "同一上限 815，成稿 882 字（成稿用例）：只成稿超，应报超出 67 字",
+  "desc": "同一上限 930，成稿 997 字（成稿用例）：只成稿超，应报超出 67 字",
   "covers": "§9 字数门：门看 F 指向的文件",
   "form": "字数门",
   "expect": "flag",
   "signal": "^WORDS OVER: 草稿超出上限 67 字$",
   "ops": [],
   "env": {
-   "GL_WL": "815"
+   "GL_WLS": "user",
+   "GL_WL": "930"
   },
   "pre": [],
   "asserts": [],
@@ -2112,17 +2117,17 @@
   "id": "SR04-M74",
   "script": "SR-04",
   "class": "benign",
-  "desc": "默认上限 6000（成稿 882 字）：余量为正，不报",
-  "covers": "§9 字数门：默认上限",
+  "desc": "默认上限 10000（夹具按论文类，成稿 997 字，WLS 填 default）：余量为正，不报字数超出也不报分档不符",
+  "covers": "§9 字数门：默认上限（论文类 10000）",
   "form": "字数门",
   "expect": "flag",
-  "signal": "^WORDS OVER",
+  "signal": "^(WORDS OVER|TIER MISMATCH)",
   "ops": [],
   "env": {},
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "^WORDS: 草稿 882 / 上限 6000 / 余量 5118$"
+    "stdout_has": "^WORDS: 草稿 997 / 上限 10000 / 余量 9003$"
    }
   ],
   "evidence": []
@@ -2139,6 +2144,40 @@
   "ops": [],
   "env": {
    "GL_WL": "0"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M107",
+  "script": "SR-04",
+  "class": "usage",
+  "desc": "字数上限来源 WLS 填 foo（不是 default 或 user）",
+  "covers": "",
+  "form": "入参留空或非法",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {
+   "GL_WLS": "foo"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M108",
+  "script": "SR-04",
+  "class": "usage",
+  "desc": "字数上限来源 WLS 留空",
+  "covers": "",
+  "form": "入参留空或非法",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {
+   "GL_WLS": ""
   },
   "pre": [],
   "asserts": [],
@@ -2425,7 +2464,7 @@
   "id": "SR04-M54",
   "script": "SR-04",
   "class": "basic",
-  "desc": "成稿 2.1 小节标题含「机制」而没有落在该小节的 V 行：夹具没有「类型：论文」行、单元名以节号起头，按单元名兜底判论文类，应报 COVERAGE MISS（论文类机制子节）",
+  "desc": "成稿 2.1 小节加自测折叠块成为机制小节，而没有落在该小节的 V 行：夹具没有「类型：论文」行、单元名以节号起头，按单元名兜底判论文类，应报 COVERAGE MISS（论文类机制子节）",
   "covers": "§9 机制子节挂 V 行；缺类型行时按单元名兜底",
   "form": "覆盖对账",
   "expect": "flag",
@@ -2434,8 +2473,8 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "### 2.1 检索",
-    "new": "### 2.1 机制：检索"
+    "old": "\n### 2.2 查缓存",
+    "new": "\n读到这里，可以试着回答：这一步为什么不用改？\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n### 2.2 查缓存"
    }
   ],
   "env": {},
@@ -2447,7 +2486,7 @@
   "id": "SR04-M55",
   "script": "SR-04",
   "class": "benign",
-  "desc": "V5 判定漏写、处置不讲，覆盖表 U5 去向同步改成不讲：处置为不讲的行不计漏写，进对账 6、不讲 2、对账期改判 1，不报",
+  "desc": "V5 判定漏写、处置不讲，覆盖表 U5 去向同步改成不讲：处置为不讲的行不计漏写，进对账 7、不讲 2、对账期改判 1，不报（已登记覆盖表更正）",
   "covers": "",
   "form": "覆盖对账",
   "expect": "flag",
@@ -2476,13 +2515,18 @@
     "file": "lab/sources.md",
     "old": "| U5 | 4. 主要结果 | 时延从 120 毫秒降到 83 毫秒，走势先快后慢 | 正文 §3 |",
     "new": "| U5 | 4. 主要结果 | 时延从 120 毫秒降到 83 毫秒，走势先快后慢 | 不讲：篇幅所限 |"
+   },
+   {
+    "op": "append",
+    "file": "lab/progress.md",
+    "text": "- 覆盖表更正 U5：篇幅所限\n"
    }
   ],
   "env": {},
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "^COVERAGE: 进对账 6 / 漏写 0 / 部分 0 / 失真 0 / 不讲 2（其中对账期改判 1）/ 未闭合 0$"
+    "stdout_has": "^COVERAGE: 进对账 7 / 漏写 0 / 部分 0 / 失真 0 / 不讲 2（其中对账期改判 1）/ 未闭合 0$"
    }
   ],
   "evidence": []
@@ -2491,7 +2535,7 @@
   "id": "SR04-M56",
   "script": "SR-04",
   "class": "benign",
-  "desc": "覆盖表 U7 去向本来就是不讲、没有 V 行：不进对账，不报",
+  "desc": "覆盖表 U7 去向改成不讲（登记覆盖表更正）并删掉 V 行：不进对账，不报",
   "covers": "",
   "form": "覆盖对账",
   "expect": "flag",
@@ -2504,6 +2548,11 @@
     "new": "| U7 | 6. 结论与展望 | 轻量节省手段，未来做自适应上限 | 不讲：仅备查 |"
    },
    {
+    "op": "append",
+    "file": "lab/progress.md",
+    "text": "- 覆盖表更正 U7：仅备查\n"
+   },
+   {
     "op": "replace",
     "file": "lab/sources.md",
     "old": "| V7 | U7 | 轻量节省手段，未来做自适应上限 | §4「除非业务里重复段落占比很高，否则不宜先上缓存」 | 已覆盖 |  |\n",
@@ -2514,7 +2563,7 @@
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "^COVERAGE: 进对账 6 / 漏写 0 / 部分 0 / 失真 0 / 不讲 2（其中对账期改判 0）/ 未闭合 0$"
+    "stdout_has": "^COVERAGE: 进对账 7 / 漏写 0 / 部分 0 / 失真 0 / 不讲 2（其中对账期改判 0）/ 未闭合 0$"
    }
   ],
   "evidence": []
@@ -2546,7 +2595,7 @@
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "^COVERAGE: 进对账 7 / 漏写 0 / 部分 0 / 失真 0 / 不讲 1（其中对账期改判 0）/ 未闭合 0$"
+    "stdout_has": "^COVERAGE: 进对账 8 / 漏写 0 / 部分 0 / 失真 0 / 不讲 1（其中对账期改判 0）/ 未闭合 0$"
    }
   ],
   "evidence": []
@@ -2555,7 +2604,7 @@
   "id": "SR04-M58",
   "script": "SR-04",
   "class": "benign",
-  "desc": "成稿 2.1 小节标题含「机制」，并补一条落在 §2.1 的 V 行：进对账 8，不报",
+  "desc": "成稿 2.1 小节加自测折叠块成为机制小节，并补一条落在 §2.1 的 V 行：进对账 9，不报",
   "covers": "",
   "form": "覆盖对账",
   "expect": "flag",
@@ -2564,8 +2613,8 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "### 2.1 检索",
-    "new": "### 2.1 机制：检索"
+    "old": "\n### 2.2 查缓存",
+    "new": "\n读到这里，可以试着回答：这一步为什么不用改？\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n### 2.2 查缓存"
    },
    {
     "op": "replace",
@@ -2578,7 +2627,7 @@
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "^COVERAGE: 进对账 8 / 漏写 0 / 部分 0 / 失真 0 / 不讲 1（其中对账期改判 0）/ 未闭合 0$"
+    "stdout_has": "^COVERAGE: 进对账 9 / 漏写 0 / 部分 0 / 失真 0 / 不讲 1（其中对账期改判 0）/ 未闭合 0$"
    }
   ],
   "evidence": []
@@ -2596,8 +2645,8 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "### 2.1 检索",
-    "new": "### 2.1 机制：检索"
+    "old": "\n### 2.2 查缓存",
+    "new": "\n读到这里，可以试着回答：这一步为什么不用改？\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n### 2.2 查缓存"
    },
    {
     "op": "replace",
@@ -2610,7 +2659,7 @@
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "^COVERAGE: 进对账 8 / 漏写 0 / 部分 0 / 失真 0 / 不讲 1（其中对账期改判 0）/ 未闭合 0$"
+    "stdout_has": "^COVERAGE: 进对账 9 / 漏写 0 / 部分 0 / 失真 0 / 不讲 1（其中对账期改判 0）/ 未闭合 0$"
    }
   ],
   "evidence": []
@@ -2628,8 +2677,8 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "### 2.1 检索",
-    "new": "### 2.1 机制：检索"
+    "old": "\n### 2.2 查缓存",
+    "new": "\n读到这里，可以试着回答：这一步为什么不用改？\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n### 2.2 查缓存"
    },
    {
     "op": "replace",
@@ -2642,7 +2691,7 @@
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "^COVERAGE: 进对账 8 / 漏写 0 / 部分 0 / 失真 0 / 不讲 1（其中对账期改判 0）/ 未闭合 0$"
+    "stdout_has": "^COVERAGE: 进对账 9 / 漏写 0 / 部分 0 / 失真 0 / 不讲 1（其中对账期改判 0）/ 未闭合 0$"
    }
   ],
   "evidence": []
@@ -2651,17 +2700,17 @@
   "id": "SR04-M77",
   "script": "SR-04",
   "class": "basic",
-  "desc": "成稿小节标题写成「### 机制一：检索」而没有落在该小节的 V 行：应报 COVERAGE MISS（机制小节的第二种标题）",
-  "covers": "A7 机制小节两种标题",
+  "desc": "论文类成稿去掉 2.2 小节的自测折叠块：识别不到任何机制小节（含「答案与解析」折叠块的三级小节为 0），应 ABORT，不得静默跳过机制小节对账",
+  "covers": "C7 机制小节识别键；论文类零机制小节即 ABORT",
   "form": "覆盖对账",
   "expect": "flag",
-  "signal": "^COVERAGE MISS: 「机制一」 检索 没有落在本小节的 V 行$",
+  "signal": "^ABORT: 论文类草稿没有识别到机制小节",
   "ops": [
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "### 2.1 检索",
-    "new": "### 机制一：检索"
+    "old": "<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n",
+    "new": ""
    }
   ],
   "env": {},
@@ -2673,11 +2722,11 @@
   "id": "SR04-M78",
   "script": "SR-04",
   "class": "basic",
-  "desc": "覆盖表上方有「类型：论文」行、成稿 2.1 小节标题含「机制」而没有 V 行：应报 COVERAGE MISS（类型行优先于单元名）",
+  "desc": "覆盖表上方有「类型：论文」行、成稿 2.1 小节加自测折叠块成为机制小节而没有 V 行：应报 COVERAGE MISS（类型行优先于单元名）",
   "covers": "A7 类型行",
   "form": "覆盖对账",
   "expect": "flag",
-  "signal": "^COVERAGE MISS: §2\\.1 机制：检索 没有落在本小节的 V 行$",
+  "signal": "^COVERAGE MISS: §2\\.1 检索 没有落在本小节的 V 行$",
   "ops": [
    {
     "op": "replace",
@@ -2688,8 +2737,8 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "### 2.1 检索",
-    "new": "### 2.1 机制：检索"
+    "old": "\n### 2.2 查缓存",
+    "new": "\n读到这里，可以试着回答：这一步为什么不用改？\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n### 2.2 查缓存"
    }
   ],
   "env": {},
@@ -2701,7 +2750,7 @@
   "id": "SR04-M79",
   "script": "SR-04",
   "class": "benign",
-  "desc": "类型行写「类型：长文档」（值含分流矩阵行名「长文档」、不含「论文」）而成稿小节标题含「机制」：判非论文类，机制小节不查，不报",
+  "desc": "类型行写「类型：长文档」（值含分流矩阵行名「长文档」、不含「论文」）而成稿 2.1 小节加自测折叠块：判非论文类，机制小节不查，不报",
   "covers": "R4 类型行值为分流矩阵其余行名时判非论文",
   "form": "覆盖对账",
   "expect": "flag",
@@ -2716,11 +2765,13 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "### 2.1 检索",
-    "new": "### 2.1 机制：检索"
+    "old": "\n### 2.2 查缓存",
+    "new": "\n读到这里，可以试着回答：这一步为什么不用改？\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n### 2.2 查缓存"
    }
   ],
-  "env": {},
+  "env": {
+   "GL_WLS": "user"
+  },
   "pre": [],
   "asserts": [
    {
@@ -2733,18 +2784,12 @@
   "id": "SR04-M80",
   "script": "SR-04",
   "class": "benign",
-  "desc": "论文类单元 U3 改判不讲（V3 判定漏写、处置不讲、去向同步）后，节号起头的机制小节 2.2 免查：进对账 6、不讲 2、对账期改判 1，不报",
+  "desc": "论文类单元 U3 改判不讲（V3 判定漏写、处置不讲、去向同步，并登记覆盖表更正）后，节号起头的机制小节 2.2 免查：进对账 6、不讲 2、对账期改判 1，不报",
   "covers": "A10 论文类单元改判不讲后机制小节免查",
   "form": "覆盖对账",
   "expect": "flag",
   "signal": "^(UNRESOLVED|COVERAGE MISS|LANDING MISS|LANDING REUSED)",
   "ops": [
-   {
-    "op": "replace",
-    "file": "doc/013-tinycache.md",
-    "old": "### 2.2 查缓存",
-    "new": "### 2.2 机制：查缓存"
-   },
    {
     "op": "replace",
     "file": "lab/sources.md",
@@ -2768,6 +2813,11 @@
     "file": "lab/sources.md",
     "old": "| U3 | 2. 方法 | 重复段落压成缓存，模型按需取用 | 正文 §2 |",
     "new": "| U3 | 2. 方法 | 重复段落压成缓存，模型按需取用 | 不讲：机制已在生成一节说明 |"
+   },
+   {
+    "op": "append",
+    "file": "lab/progress.md",
+    "text": "- 覆盖表更正 U3：机制已在生成一节说明\n"
    }
   ],
   "env": {},
@@ -3002,11 +3052,11 @@
   "id": "SR04-M93",
   "script": "SR-04",
   "class": "basic",
-  "desc": "类型行写「类型：arXiv 论文」（值含「论文」而不是以它起头）、成稿 2.1 小节标题含「机制」而没有 V 行：判论文类，应报 COVERAGE MISS",
+  "desc": "类型行写「类型：arXiv 论文」（值含「论文」而不是以它起头）、成稿 2.1 小节加自测折叠块而没有 V 行：判论文类，应报 COVERAGE MISS",
   "covers": "R4 类型行值含「论文」即判论文类",
   "form": "覆盖对账",
   "expect": "flag",
-  "signal": "^COVERAGE MISS: §2\\.1 机制：检索 没有落在本小节的 V 行$",
+  "signal": "^COVERAGE MISS: §2\\.1 检索 没有落在本小节的 V 行$",
   "ops": [
    {
     "op": "replace",
@@ -3017,8 +3067,8 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "### 2.1 检索",
-    "new": "### 2.1 机制：检索"
+    "old": "\n### 2.2 查缓存",
+    "new": "\n读到这里，可以试着回答：这一步为什么不用改？\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n### 2.2 查缓存"
    }
   ],
   "env": {},
@@ -3030,11 +3080,11 @@
   "id": "SR04-M94",
   "script": "SR-04",
   "class": "basic",
-  "desc": "类型行写「类型：随便」（对不上分流矩阵任一行名）而成稿 2.1 小节标题含「机制」而没有 V 行：回落单元名兜底，单元名以节号起头判论文类，应报 COVERAGE MISS",
+  "desc": "类型行写「类型：随便」（对不上分流矩阵任一行名）而成稿 2.1 小节加自测折叠块而没有 V 行：回落单元名兜底，单元名以节号起头判论文类，应报 COVERAGE MISS",
   "covers": "R4 类型行值对不上行名时回落单元名兜底",
   "form": "覆盖对账",
   "expect": "flag",
-  "signal": "^COVERAGE MISS: §2\\.1 机制：检索 没有落在本小节的 V 行$",
+  "signal": "^COVERAGE MISS: §2\\.1 检索 没有落在本小节的 V 行$",
   "ops": [
    {
     "op": "replace",
@@ -3045,8 +3095,8 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "### 2.1 检索",
-    "new": "### 2.1 机制：检索"
+    "old": "\n### 2.2 查缓存",
+    "new": "\n读到这里，可以试着回答：这一步为什么不用改？\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n### 2.2 查缓存"
    }
   ],
   "env": {},
@@ -3073,8 +3123,8 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "### 2.1 检索",
-    "new": "### 2.1 机制：检索"
+    "old": "\n### 2.2 查缓存",
+    "new": "\n读到这里，可以试着回答：这一步为什么不用改？\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n### 2.2 查缓存"
    },
    {
     "op": "replace",
@@ -3123,9 +3173,16 @@
     "file": "lab/sources.md",
     "old": "| U8 | 参考文献 | 两篇合成文献 | 不讲：仅备查 |",
     "new": "| U8 | 引用书目 | 两篇合成文献 | 不讲：仅备查 |"
+   },
+   {
+    "op": "append",
+    "file": "lab/progress.md",
+    "text": "- 覆盖表更正 U1、U2、U3、U4、U5、U6、U7、U8：单元名去掉节号\n"
    }
   ],
-  "env": {},
+  "env": {
+   "GL_WLS": "user"
+  },
   "pre": [],
   "asserts": [
    {
@@ -3138,7 +3195,7 @@
   "id": "SR04-M96",
   "script": "SR-04",
   "class": "benign",
-  "desc": "类型行写 SKILL.md 分流矩阵的整行行名「长文档 / 架构规格 / 网页」而成稿小节标题含「机制」：判非论文，不报",
+  "desc": "类型行写 SKILL.md 分流矩阵的整行行名「长文档 / 架构规格 / 网页」而成稿 2.1 小节加自测折叠块：判非论文，不报",
   "covers": "R4 分流矩阵行名取词",
   "form": "覆盖对账",
   "expect": "flag",
@@ -3153,15 +3210,487 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "### 2.1 检索",
-    "new": "### 2.1 机制：检索"
+    "old": "\n### 2.2 查缓存",
+    "new": "\n读到这里，可以试着回答：这一步为什么不用改？\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n### 2.2 查缓存"
+   }
+  ],
+  "env": {
+   "GL_WLS": "user"
+  },
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "^COVERAGE: 进对账 7 / "
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M109",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "2.2 自测折叠块的 summary 写成「参考答案」：不是识别键（只认「答案与解析」），论文类识别不到机制小节，应 ABORT",
+  "covers": "C7 识别键只认 summary 含答案与解析",
+  "form": "覆盖对账",
+  "expect": "flag",
+  "signal": "^ABORT: 论文类草稿没有识别到机制小节",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "<summary>答案与解析</summary>",
+    "new": "<summary>参考答案</summary>"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M110",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "类型行写「类型：长文档」并去掉成稿唯一的自测折叠块：非论文类不因识别不到机制小节而中止，进对账 7，不报（上限标成用户给定；出口机制小节 0 字会出 MECH SHRUNK 提示，只提示）",
+  "covers": "C7 非论文类零机制小节不中止、只提示",
+  "form": "覆盖对账",
+  "expect": "flag",
+  "signal": "^(ABORT|COVERAGE MISS)",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "## 覆盖表\n",
+    "new": "## 覆盖表\n\n类型：长文档\n\n"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n",
+    "new": ""
+   }
+  ],
+  "env": {
+   "GL_WLS": "user"
+  },
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "^COVERAGE: 进对账 7 / "
+   },
+   {
+    "stdout_has": "^MECH NONE"
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M111",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "覆盖表冻结后改 U3 要点（「压成缓存」改成「直接丢弃」，V3 要点同步）而没有更正登记：应报 COV CHANGED",
+  "covers": "C8 覆盖表冻结：要点不得按草稿改写或收窄",
+  "form": "覆盖对账",
+  "expect": "flag",
+  "signal": "^COV CHANGED: U3 ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| U3 | 2. 方法 | 重复段落压成缓存，模型按需取用 | 正文 §2 |",
+    "new": "| U3 | 2. 方法 | 重复段落直接丢弃，不再送进提示词 | 正文 §2 |"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| V3 | U3 | 重复段落压成缓存，模型按需取用 | §2.2「就被压成一条缓存记录」 | 已覆盖 |  |",
+    "new": "| V3 | U3 | 重复段落直接丢弃，不再送进提示词 | §2.2「就被压成一条缓存记录」 | 已覆盖 |  |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M112",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "U3 与 V3 的要点只在逗号后多一个空格：归一化后相同，不报 COV CHANGED",
+  "covers": "C8 归一化比对",
+  "form": "覆盖对账",
+  "expect": "flag",
+  "signal": "^COV CHANGED",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| U3 | 2. 方法 | 重复段落压成缓存，模型按需取用 | 正文 §2 |",
+    "new": "| U3 | 2. 方法 | 重复段落压成缓存， 模型按需取用 | 正文 §2 |"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| V3 | U3 | 重复段落压成缓存，模型按需取用 | §2.2「就被压成一条缓存记录」 | 已覆盖 |  |",
+    "new": "| V3 | U3 | 重复段落压成缓存， 模型按需取用 | §2.2「就被压成一条缓存记录」 | 已覆盖 |  |"
    }
   ],
   "env": {},
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "^COVERAGE: 进对账 7 / "
+    "stdout_has": "/ 未闭合 0$"
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M113",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "覆盖表冻结后把 U5 的去向改成「不讲：合成」而没有更正登记：去向标志由 0 变 1，应报 COV CHANGED",
+  "covers": "C8 冻结后改判不讲须登记",
+  "form": "覆盖对账",
+  "expect": "flag",
+  "signal": "^COV CHANGED: U5 ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| U5 | 4. 主要结果 | 时延从 120 毫秒降到 83 毫秒，走势先快后慢 | 正文 §3 |",
+    "new": "| U5 | 4. 主要结果 | 时延从 120 毫秒降到 83 毫秒，走势先快后慢 | 不讲：合成 |"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M114",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "改 U3 与 V3 的要点并在 progress.md 登记「覆盖表更正 U3」：报出 COV CHANGED 但不计未闭合",
+  "covers": "C8 更正登记出口",
+  "form": "覆盖对账",
+  "expect": "flag",
+  "signal": "^ABORT",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| U3 | 2. 方法 | 重复段落压成缓存，模型按需取用 | 正文 §2 |",
+    "new": "| U3 | 2. 方法 | 重复段落直接丢弃，不再送进提示词 | 正文 §2 |"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| V3 | U3 | 重复段落压成缓存，模型按需取用 | §2.2「就被压成一条缓存记录」 | 已覆盖 |  |",
+    "new": "| V3 | U3 | 重复段落直接丢弃，不再送进提示词 | §2.2「就被压成一条缓存记录」 | 已覆盖 |  |"
+   },
+   {
+    "op": "append",
+    "file": "lab/progress.md",
+    "text": "- 覆盖表更正 U3：要点措辞按原文改准\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "^COV CHANGED: U3 .*（progress.md 已登记覆盖表更正）$"
+   },
+   {
+    "stdout_has": "/ 未闭合 0$"
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M115",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "删掉覆盖表冻结件而 progress.md 仍有它的登记：应 ABORT，不得退回不比对",
+  "covers": "C8 登记了冻结件而文件缺失即 ABORT",
+  "form": "覆盖对账",
+  "expect": "flag",
+  "signal": "^ABORT: 覆盖表冻结件缺失",
+  "ops": [
+   {
+    "op": "delete",
+    "file": "lab/cov-frozen.txt"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M116",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "删掉覆盖表冻结件并删掉 progress.md 的登记行（旧 lab 的形态）：出 COV NOFREEZE 提示，不计未闭合",
+  "covers": "C8 旧 lab 没有冻结件时只提示",
+  "form": "覆盖对账",
+  "expect": "flag",
+  "signal": "^ABORT",
+  "ops": [
+   {
+    "op": "delete",
+    "file": "lab/cov-frozen.txt"
+   },
+   {
+    "op": "replace",
+    "file": "lab/progress.md",
+    "old": "- [x] Phase 0 覆盖表冻结 cov-frozen.txt COV FROZEN: 8 行 sha256=5f50a0d2daa422f11e52504994519233f8b38d344139ee6b1357e40a08e3f25f\n",
+    "new": ""
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "^COV NOFREEZE"
+   },
+   {
+    "stdout_has": "/ 未闭合 0$"
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M117",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "字数上限来源填 default 而上限填 6000（夹具按论文类，默认档 10000）：应报 TIER MISMATCH",
+  "covers": "C11 分档核对",
+  "form": "字数门",
+  "expect": "flag",
+  "signal": "^TIER MISMATCH",
+  "ops": [],
+  "env": {
+   "GL_WLS": "default",
+   "GL_WL": "6000"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M118",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "字数上限来源填 user 而上限填 6000：用户给定的上限不核分档，成稿也不超，不报",
+  "covers": "C11 用户给定不核",
+  "form": "字数门",
+  "expect": "flag",
+  "signal": "^(TIER MISMATCH|WORDS OVER)",
+  "ops": [],
+  "env": {
+   "GL_WLS": "user",
+   "GL_WL": "6000"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M119",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "删掉首稿快照 draft/first.md 后首跑字数门：脚本自动把草稿存成首稿并出 WORDS FIRST，MECH WORDS 首稿等于出口稿",
+  "covers": "C10 首稿留痕",
+  "form": "字数门",
+  "expect": "flag",
+  "signal": "^WORDS FIRST: 首稿 \\d+$",
+  "ops": [
+   {
+    "op": "delete",
+    "file": "lab/draft/first.md"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "^MECH WORDS: 首稿 (\\d+) / 出口 \\1$"
+   },
+   {
+    "file_has": [
+     "lab/draft/first.md",
+     "读到这里"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M120",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "首稿的 2.2 机制小节比出口稿长一倍以上（出口稿不足首稿的七成）：应出 MECH SHRUNK 提示",
+  "covers": "C10 机制小节字数对比",
+  "form": "字数门",
+  "expect": "flag",
+  "signal": "^MECH SHRUNK",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/first.md",
+    "old": "\n### 2.2 查缓存\n",
+    "new": "\n### 2.2 查缓存\n\n这一段只是为了把首稿的机制小节撑长，内容本身不重要。这一段只是为了把首稿的机制小节撑长，内容本身不重要。这一段只是为了把首稿的机制小节撑长，内容本身不重要。这一段只是为了把首稿的机制小节撑长，内容本身不重要。这一段只是为了把首稿的机制小节撑长，内容本身不重要。这一段只是为了把首稿的机制小节撑长，内容本身不重要。这一段只是为了把首稿的机制小节撑长，内容本身不重要。这一段只是为了把首稿的机制小节撑长，内容本身不重要。这一段只是为了把首稿的机制小节撑长，内容本身不重要。这一段只是为了把首稿的机制小节撑长，内容本身不重要。这一段只是为了把首稿的机制小节撑长，内容本身不重要。这一段只是为了把首稿的机制小节撑长，内容本身不重要。\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M121",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "V3 落点的那句话从正文挪进 2.2 的折叠块：折叠块里的文字不作落点，应报 LANDING MISS",
+  "covers": "C9 落点过滤：折叠块与代码围栏不作落点",
+  "form": "覆盖对账",
+  "expect": "flag",
+  "signal": "^LANDING MISS: V3 ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "就被压成一条缓存记录",
+    "new": "就被压成一条记录"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "随着查询数增加",
+    "new": "段落重复出现时就被压成一条缓存记录。随着查询数增加"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M122",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "核心机制写成不带子节的二级节（讲完带自测折叠块）而没有落在该节的 V 行：二级叶子节同样算机制小节，应报 COVERAGE MISS",
+  "covers": "C7 机制小节兼认二级叶子节",
+  "form": "覆盖对账",
+  "expect": "flag",
+  "signal": "^COVERAGE MISS: §6 ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "\n## 3. 实测数据：缓存把命中率拉高、时延压低",
+    "new": "\n## 6. 换出：最旧的记录先走\n\n缓存满了以后，最旧的记录第一个被换出，新来的才有位置。\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n\n## 3. 实测数据：缓存把命中率拉高、时延压低"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M123",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "同一个核心机制小节既写成带自测折叠块的二级叶子节、又有落在该节的 V 行：进对账 9，不报",
+  "covers": "C7 机制小节兼认二级叶子节",
+  "form": "覆盖对账",
+  "expect": "flag",
+  "signal": "^(UNRESOLVED|COVERAGE MISS|LANDING MISS|LANDING REUSED)",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "\n## 3. 实测数据：缓存把命中率拉高、时延压低",
+    "new": "\n## 6. 换出：最旧的记录先走\n\n缓存满了以后，最旧的记录第一个被换出，新来的才有位置。\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n\n## 3. 实测数据：缓存把命中率拉高、时延压低"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| V7 | U7 | 轻量节省手段，未来做自适应上限 | §4「除非业务里重复段落占比很高，否则不宜先上缓存」 | 已覆盖 |  |\n",
+    "new": "| V7 | U7 | 轻量节省手段，未来做自适应上限 | §4「除非业务里重复段落占比很高，否则不宜先上缓存」 | 已覆盖 |  |\n| V8 | U3 | 缓存满了最旧的先换出 | §6「最旧的记录第一个被换出」 | 已覆盖 |  |\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "^COVERAGE: 进对账 9 / "
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M124",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "回 Phase 4 重做时 WL 填字数界（默认档 10000 加已登记补阙 300，WLS 仍为 default）：落在默认档到默认档加 800 之间，不报 TIER MISMATCH",
+  "covers": "C11 回炉时 WL 填字数界不误报",
+  "form": "字数门",
+  "expect": "flag",
+  "signal": "^TIER MISMATCH",
+  "ops": [],
+  "env": {
+   "GL_WL": "10300"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M125",
+  "script": "SR-04",
+  "class": "basic",
+  "desc": "WL 填默认档加 801（超出补阙额度能撑到的上沿）：不在默认档到默认档加 800 之间，应报 TIER MISMATCH",
+  "covers": "C11 字数界的上沿",
+  "form": "字数门",
+  "expect": "flag",
+  "signal": "^TIER MISMATCH",
+  "ops": [],
+  "env": {
+   "GL_WL": "10801"
+  },
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "SR04-M126",
+  "script": "SR-04",
+  "class": "benign",
+  "desc": "折叠块写成单行（开标签、摘要、内容、收尾标签同一行），其后正文的落点照常核对：V 行落在 §2.3 应命中，不报 LANDING MISS",
+  "covers": "C9 落点过滤：单行折叠块之后不算折叠块",
+  "form": "覆盖对账",
+  "expect": "flag",
+  "signal": "^LANDING MISS",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "<details>\n<summary>推导：为什么命中率会饱和</summary>\n\n随着查询数增加，新段落的占比下降，能命中的比例因此逐渐接近上限，增长先快后慢。\n\n</details>",
+    "new": "<details><summary>推导：为什么命中率会饱和</summary>随着查询数增加，新段落的占比下降，能命中的比例因此逐渐接近上限，增长先快后慢。</details>"
+   },
+   {
+    "op": "replace",
+    "file": "lab/sources.md",
+    "old": "| V7 | U7 | 轻量节省手段，未来做自适应上限 | §4「除非业务里重复段落占比很高，否则不宜先上缓存」 | 已覆盖 |  |\n",
+    "new": "| V7 | U7 | 轻量节省手段，未来做自适应上限 | §4「除非业务里重复段落占比很高，否则不宜先上缓存」 | 已覆盖 |  |\n| V8 | U3 | 生成时只把缓存记录和未命中的段落给模型 | §2.3「而不是全部原文」 | 已覆盖 |  |\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "/ 未闭合 0$"
    }
   ],
   "evidence": []
@@ -3975,7 +4504,7 @@
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 3724aa9177331d1b13aaff7887517841011c65ed73bb8838aea2da83310b2352\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 6c8b36893376ee3e2b0364cc42541bde5457a7bcab5e60c275cde4de13b564c4\n"
    }
   ],
   "env": {},
@@ -4024,13 +4553,13 @@
    {
     "op": "replace",
     "file": "lab/draft/013-tinycache.md",
-    "old": "## 4. 局限与争议\n\n作者只评测了",
-    "new": "## 4. 局限与争议\n\n该机制只有在段落重复出现的条件下才成立。作者只评测了"
+    "old": "## 4. 局限：长对话没验证，段落少重复时没收益\n\n作者只评测了",
+    "new": "## 4. 局限：长对话没验证，段落少重复时没收益\n\n该机制只有在段落重复出现的条件下才成立。作者只评测了"
    },
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 68e5bcd6c6e9fc9b9af4940fdef34352b5eb35372de389a9a7ad22c94ef67797\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 78e7bf1b1d9374b8c676685a8dc5d4af5fb1b215d33b8870ddadda051f04185d\n"
    }
   ],
   "env": {},
@@ -4377,7 +4906,7 @@
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 3034fd8dd766cd6677bfbd0e31d0e46f2ca1d19a7b39b80da5524235ae92ac80\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 29998bb4f0e9e2415d1e9d7ca7bd8144aad173e9dfd1853effa5f22374db9877\n"
    }
   ],
   "env": {},
@@ -4398,19 +4927,19 @@
    {
     "op": "replace",
     "file": "lab/draft/013-tinycache.md",
-    "old": "## 3. 实测数据",
-    "new": "## 过程记录\n\n本节记录编辑过程，随交付移出正文。\n\n## 3. 实测数据"
+    "old": "## 3. 实测数据：缓存把命中率拉高、时延压低",
+    "new": "## 过程记录\n\n本节记录编辑过程，随交付移出正文。\n\n## 3. 实测数据：缓存把命中率拉高、时延压低"
    },
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png)\n*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n来源：合成作者 2024 [1] 原文图 2，CC BY 4.0\n\n## 4. 局限与争议",
-    "new": "## 4. 局限与争议\n\n![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png)\n*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n来源：合成作者 2024 [1] 原文图 2，CC BY 4.0"
+    "old": "![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png)\n*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n来源：合成作者 2024 [1] 原文图 2，CC BY 4.0\n\n## 4. 局限：长对话没验证，段落少重复时没收益",
+    "new": "## 4. 局限：长对话没验证，段落少重复时没收益\n\n![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png)\n*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n来源：合成作者 2024 [1] 原文图 2，CC BY 4.0"
    },
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 aeebc22ee1370a8f2d1a5c3ed8249161e485d833e2bcf6b21d6518030c17623e\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 a2f319a5e38158c007211f79ffa6fb2ae6b640916ad92c0b916b08e49515778a\n"
    }
   ],
   "env": {},
@@ -4506,19 +5035,19 @@
    {
     "op": "replace",
     "file": "lab/draft/013-tinycache.md",
-    "old": "## 4. 局限与争议",
+    "old": "## 4. 局限：长对话没验证，段落少重复时没收益",
     "new": "## 第 4 章 局限与争议"
    },
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "## 4. 局限与争议",
+    "old": "## 4. 局限：长对话没验证，段落少重复时没收益",
     "new": "## 第 7 章 局限与争议"
    },
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 248fb5d129e0ccb898a610aabea759577f3af00a6f98b5cd3b318cb72a24eceb\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 587c5660dc3ab92baf74e6dbb0e7aa9f42e980021b62351f8bb668e59e4e6dc1\n"
    }
   ],
   "env": {},
@@ -4589,7 +5118,7 @@
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 13f2ce80197311fb0daed392a315ec61d6f996d86e227bf13ce66a0f48aa6bba\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 80c504fc80aaa670cdd6ba74d45485f8fae650373d3b9ee36832cce6830764b1\n"
    }
   ],
   "env": {},
@@ -4622,7 +5151,7 @@
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 fc8e1c688dd9ec559b02fc2c86e931b438c6aa816415489ea83cb0774ce5b665\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 7feb1a1996dcf8d4329cd513ad8badcb8c287805b16278f48604093d8ef9ac6d\n"
    }
   ],
   "env": {},
@@ -4693,7 +5222,7 @@
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 ce6c5e536a4e97d92b1f5619d80ea1b9d37024697218dfaebaca11da1f5a4262\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 e47c980670710fdaf2b58af28b5ae5a269b5e01860efec821e58a3cc6ce7f2ad\n"
    }
   ],
   "env": {},
@@ -4765,7 +5294,7 @@
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 faa9023148d57b2fd0578f63d4b3afa6b62f3dbea9ced5732176ef8d83325a47\n- [x] Phase 4 快照 draft/013-tinycache.v2.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 dfd6cd50bd4a0f837e06050cbdf52fffd2284ccd1ad7239ebbbf694bc93f7a05\n- [x] Phase 4 快照 draft/013-tinycache.v2.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14\n"
    }
   ],
   "env": {},
@@ -4820,7 +5349,7 @@
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 8e1e57e49b90b4cd35c3d73134df6d85b7ef92f3d8e26d9ca7c4a0c072dab113\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 bebfaea53dac9a00644c4c0dc43e9c08a8c1582c7b89cfb2930fbfd824746a69\n"
    }
   ],
   "env": {},
@@ -5051,11 +5580,11 @@
   "id": "FP04-M57",
   "script": "FP-04",
   "class": "basic",
-  "desc": "字数上限填 100，成稿 882 字：应报 WORDS OVER（只报成稿，基线 749 字也超但不报）",
+  "desc": "字数上限填 100，成稿 997 字：应报 WORDS OVER（只报成稿，基线 864 字也超但不报）",
   "covers": "§4.1 字数门",
   "form": "字数门",
   "expect": "flag",
-  "signal": "^WORDS OVER: 成稿超出上限 782 字$",
+  "signal": "^WORDS OVER: 成稿超出上限 897 字$",
   "ops": [],
   "env": {
    "GL_WL": "100"
@@ -5068,19 +5597,19 @@
   "id": "FP04-M58",
   "script": "FP-04",
   "class": "basic",
-  "desc": "字数上限 815（基线 749 字不超、成稿 882 字超）：只成稿超，应报 WORDS OVER",
+  "desc": "字数上限 930（基线 864 字不超、成稿 997 字超）：只成稿超，应报 WORDS OVER",
   "covers": "§4.1 字数门：只成稿超",
   "form": "字数门",
   "expect": "flag",
   "signal": "^WORDS OVER: 成稿超出上限 67 字$",
   "ops": [],
   "env": {
-   "GL_WL": "815"
+   "GL_WL": "930"
   },
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "^WORDS: 基线 749 / 成稿 882 / 上限 815 / 余量 -67$"
+    "stdout_has": "^WORDS: 基线 864 / 成稿 997 / 上限 930 / 余量 -67$"
    }
   ],
   "evidence": []
@@ -5089,19 +5618,19 @@
   "id": "FP04-M59",
   "script": "FP-04",
   "class": "benign",
-  "desc": "字数上限恰好等于成稿字数（882）：余量 0，不报",
+  "desc": "字数上限恰好等于成稿字数（997）：余量 0，不报",
   "covers": "§4.1 字数门边界",
   "form": "字数门",
   "expect": "flag",
   "signal": "^WORDS OVER",
   "ops": [],
   "env": {
-   "GL_WL": "882"
+   "GL_WL": "997"
   },
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "^WORDS: 基线 749 / 成稿 882 / 上限 882 / 余量 0$"
+    "stdout_has": "^WORDS: 基线 864 / 成稿 997 / 上限 997 / 余量 0$"
    }
   ],
   "evidence": []
@@ -5191,12 +5720,12 @@
    {
     "op": "write",
     "file": "lab/draft-r1/013-tinycache.md",
-    "content": "# TinyCache 段落缓存 · 精读与通俗拆解\n\n> 所据版本：arXiv v2（2024 年 6 月）。原型入口见 `lab.py:88`，自测命令是 `uv run cache.py --selftest`。\n> 修订记录：二〇二四年版把原 013 §6 并入 §4，旧号失效。\n\n## 1. 它要解决什么问题\n\n**白话**：检索增强生成（RAG）每次都把检索到的段落整段塞进提示词，token 花费随段落数线性上涨 [1]。本节对应覆盖表的第三行。\n\n**机制**：TinyCache 把反复出现的段落只存一份，再让模型按需取用。想直接看流程的读者可以跳到 [查缓存](#22-查缓存)。\n\n## 2. 机制：三步走查\n\n### 2.1 检索\n\n检索步骤不变。\n\n### 2.2 查缓存\n\n段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录。缓存条目不超过 5 条。权重的更新方式与理论锚点里的记忆模块思想相通 [3]。\n\n<details>\n<summary>推导：为什么命中率会饱和</summary>\n\n随着查询数增加，新段落的占比下降，能命中的比例因此逐渐接近上限，增长先快后慢。权重的更新规则是 $\\alpha \\leftarrow \\alpha + 0.1$，步长 0.1 由验证集选定。\n\n</details>\n\n### 2.3 生成\n\n```python\ndef cache_put(key, value):\n    CACHE[key] = value\n```\n\n## 3. 实测数据\n\n| 配置 | 命中率 | 时延 |\n| :-- | --: | --: |\n| 关闭缓存 | 20% | 120 毫秒 |\n| 开启缓存 | 62% | 83 毫秒 |\n\n> [!NOTE]\n> 表中数字均为论文自述，独立复现的幅度略低。\n\n实测在 4 块 GPU 上完成，命中率约 62%，端到端时延下降 31% [1]。论文评测集包含 2000 条查询。命中集中在第 50~200 条查询之间。独立复现报告的时延降幅是 28% [2]。复现实验在 2 块 GPU 上得到了一致的趋势。映射见 [映射说明](other.md#落库与映射)。\n\n![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png)\n*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n来源：合成作者 2024 [1] 原文图 2，CC BY 4.0\n\n## 4. 局限与争议\n\n作者只评测了单轮长度不超过 512 token 的对话，长对话上的表现尚未验证。这种设计在段落几乎不重复的场景里可能没有收益。除非业务里重复段落占比很高，否则不宜先上缓存。截至 2024 年 6 月，官方仓库还没有发布新版本。命中率约为基线的 3 倍（≈ 62% 对 20%），仅在论文的评测集上成立，绝对数值为 120 毫秒降到 83 毫秒。本节要点已写入答案键。\n\n## 5. 自测题\n\n1. 一段文字要在几轮内重复出现才会进入缓存？（答案：最近 3 轮）\n2. 缓存条目的上限是多少？（答案：5 条）\n\n## 参考\n\n[1] 合成作者, \"TinyCache: Paragraph caching for retrieval-augmented generation,\" arXiv:2406.01234v2, 2024. [Online]. Available: https://arxiv.org/abs/2406.01234\n[2] 复现组, \"Independent replication note for TinyCache,\" 2025. [Online]. Available: https://darkish.example/replication\n[3] 合成作者, \"Memory-augmented networks,\" 2016. [Online]. Available: https://darkish.example/memory\n"
+    "content": "# TinyCache 段落缓存 · 精读与通俗拆解\n\n> 所据版本：arXiv v2（2024 年 6 月）。原型入口见 `lab.py:88`，自测命令是 `uv run cache.py --selftest`。\n> 修订记录：二〇二四年版把原 013 §6 并入 §4，旧号失效。\n\n## 1. 提示词越来越长，重复段落占了大头\n\n**白话**：检索增强生成（RAG）每次都把检索到的段落整段塞进提示词，token 花费随段落数线性上涨 [1]。本节对应覆盖表的第三行。\n\n**机制**：TinyCache 把反复出现的段落只存一份，再让模型按需取用。想直接看流程的读者可以跳到 [查缓存](#22-查缓存)。\n\n## 2. 缓存怎么做：重复段落只存一份，三步走完\n\n### 2.1 检索\n\n检索步骤不变。\n\n### 2.2 查缓存\n\n段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录。缓存条目不超过 5 条。权重的更新方式与理论锚点里的记忆模块思想相通 [3]。\n\n<details>\n<summary>推导：为什么命中率会饱和</summary>\n\n随着查询数增加，新段落的占比下降，能命中的比例因此逐渐接近上限，增长先快后慢。权重的更新规则是 $\\alpha \\leftarrow \\alpha + 0.1$，步长 0.1 由验证集选定。\n\n</details>\n\n读到这里，可以试着回答：缓存条目的上限是多少，满了以后谁先被换出？\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n### 2.3 生成\n\n```python\ndef cache_put(key, value):\n    CACHE[key] = value\n```\n\n## 3. 实测数据：缓存把命中率拉高、时延压低\n\n| 配置 | 命中率 | 时延 |\n| :-- | --: | --: |\n| 关闭缓存 | 20% | 120 毫秒 |\n| 开启缓存 | 62% | 83 毫秒 |\n\n> [!NOTE]\n> 表中数字均为论文自述，独立复现的幅度略低。\n\n实测在 4 块 GPU 上完成，命中率约 62%，端到端时延下降 31% [1]。论文评测集包含 2000 条查询。命中集中在第 50~200 条查询之间。独立复现报告的时延降幅是 28% [2]。复现实验在 2 块 GPU 上得到了一致的趋势。映射见 [映射说明](other.md#落库与映射)。\n\n![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png)\n*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n来源：合成作者 2024 [1] 原文图 2，CC BY 4.0\n\n## 4. 局限：长对话没验证，段落少重复时没收益\n\n作者只评测了单轮长度不超过 512 token 的对话，长对话上的表现尚未验证。这种设计在段落几乎不重复的场景里可能没有收益。除非业务里重复段落占比很高，否则不宜先上缓存。截至 2024 年 6 月，官方仓库还没有发布新版本。命中率约为基线的 3 倍（≈ 62% 对 20%），仅在论文的评测集上成立，绝对数值为 120 毫秒降到 83 毫秒。本节要点已写入答案键。\n\n## 5. 用户自测与费曼研讨套件\n\n1. 一段文字要在几轮内重复出现才会进入缓存？（答案：最近 3 轮）\n2. 缓存条目的上限是多少？（答案：5 条）\n\n## 参考\n\n[1] 合成作者, \"TinyCache: Paragraph caching for retrieval-augmented generation,\" arXiv:2406.01234v2, 2024. [Online]. Available: https://arxiv.org/abs/2406.01234\n[2] 复现组, \"Independent replication note for TinyCache,\" 2025. [Online]. Available: https://darkish.example/replication\n[3] 合成作者, \"Memory-augmented networks,\" 2016. [Online]. Available: https://darkish.example/memory\n"
    },
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14\n"
    }
   ],
   "env": {
@@ -5269,7 +5798,7 @@
   "signal": null,
   "ops": [],
   "env": {
-   "GL_WL": "870"
+   "GL_WL": "985"
   },
   "pre": [],
   "asserts": [
@@ -5293,7 +5822,7 @@
   "signal": "^WORDS OVER: 成稿超出上限 13 字$",
   "ops": [],
   "env": {
-   "GL_WL": "869"
+   "GL_WL": "984"
   },
   "pre": [],
   "asserts": [
@@ -5307,7 +5836,7 @@
   "id": "FP04-M103",
   "script": "FP-04",
   "class": "basic",
-  "desc": "回 Phase 4 重拍后重跑（GL_R=draft-r1，快照已登记），WL 填的字数界比成稿 882 字少 12：报出 WORDS OVER 超出 12 字，恰等于补阙合计 12 字也不放行，应拦",
+  "desc": "回 Phase 4 重拍后重跑（GL_R=draft-r1，快照已登记），WL 填的字数界比成稿 997 字少 12：报出 WORDS OVER 超出 12 字，恰等于补阙合计 12 字也不放行，应拦",
   "covers": "§5.3 回 Phase 4 重跑时报出 WORDS OVER 即按非补阙超出处置",
   "form": "回 Phase 4 重拍",
   "expect": "flag",
@@ -5316,17 +5845,17 @@
    {
     "op": "write",
     "file": "lab/draft-r1/013-tinycache.md",
-    "content": "# TinyCache 段落缓存 · 精读与通俗拆解\n\n> 所据版本：arXiv v2（2024 年 6 月）。原型入口见 `lab.py:88`，自测命令是 `uv run cache.py --selftest`。\n> 修订记录：二〇二四年版把原 013 §6 并入 §4，旧号失效。\n\n## 1. 它要解决什么问题\n\n**白话**：检索增强生成（RAG）每次都把检索到的段落整段塞进提示词，token 花费随段落数线性上涨 [1]。本节对应覆盖表的第三行。\n\n**机制**：TinyCache 把反复出现的段落只存一份，再让模型按需取用。想直接看流程的读者可以跳到 [查缓存](#22-查缓存)。\n\n## 2. 机制：三步走查\n\n### 2.1 检索\n\n检索步骤不变。\n\n### 2.2 查缓存\n\n段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录。缓存条目不超过 5 条。权重的更新方式与理论锚点里的记忆模块思想相通 [3]。\n\n<details>\n<summary>推导：为什么命中率会饱和</summary>\n\n随着查询数增加，新段落的占比下降，能命中的比例因此逐渐接近上限，增长先快后慢。权重的更新规则是 $\\alpha \\leftarrow \\alpha + 0.1$，步长 0.1 由验证集选定。\n\n</details>\n\n### 2.3 生成\n\n```python\ndef cache_put(key, value):\n    CACHE[key] = value\n```\n\n## 3. 实测数据\n\n| 配置 | 命中率 | 时延 |\n| :-- | --: | --: |\n| 关闭缓存 | 20% | 120 毫秒 |\n| 开启缓存 | 62% | 83 毫秒 |\n\n> [!NOTE]\n> 表中数字均为论文自述，独立复现的幅度略低。\n\n实测在 4 块 GPU 上完成，命中率约 62%，端到端时延下降 31% [1]。论文评测集包含 2000 条查询。命中集中在第 50~200 条查询之间。独立复现报告的时延降幅是 28% [2]。复现实验在 2 块 GPU 上得到了一致的趋势。映射见 [映射说明](other.md#落库与映射)。\n\n![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png)\n*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n来源：合成作者 2024 [1] 原文图 2，CC BY 4.0\n\n## 4. 局限与争议\n\n作者只评测了单轮长度不超过 512 token 的对话，长对话上的表现尚未验证。这种设计在段落几乎不重复的场景里可能没有收益。除非业务里重复段落占比很高，否则不宜先上缓存。截至 2024 年 6 月，官方仓库还没有发布新版本。命中率约为基线的 3 倍（≈ 62% 对 20%），仅在论文的评测集上成立，绝对数值为 120 毫秒降到 83 毫秒。本节要点已写入答案键。\n\n## 5. 自测题\n\n1. 一段文字要在几轮内重复出现才会进入缓存？（答案：最近 3 轮）\n2. 缓存条目的上限是多少？（答案：5 条）\n\n## 参考\n\n[1] 合成作者, \"TinyCache: Paragraph caching for retrieval-augmented generation,\" arXiv:2406.01234v2, 2024. [Online]. Available: https://arxiv.org/abs/2406.01234\n[2] 复现组, \"Independent replication note for TinyCache,\" 2025. [Online]. Available: https://darkish.example/replication\n[3] 合成作者, \"Memory-augmented networks,\" 2016. [Online]. Available: https://darkish.example/memory\n"
+    "content": "# TinyCache 段落缓存 · 精读与通俗拆解\n\n> 所据版本：arXiv v2（2024 年 6 月）。原型入口见 `lab.py:88`，自测命令是 `uv run cache.py --selftest`。\n> 修订记录：二〇二四年版把原 013 §6 并入 §4，旧号失效。\n\n## 1. 提示词越来越长，重复段落占了大头\n\n**白话**：检索增强生成（RAG）每次都把检索到的段落整段塞进提示词，token 花费随段落数线性上涨 [1]。本节对应覆盖表的第三行。\n\n**机制**：TinyCache 把反复出现的段落只存一份，再让模型按需取用。想直接看流程的读者可以跳到 [查缓存](#22-查缓存)。\n\n## 2. 缓存怎么做：重复段落只存一份，三步走完\n\n### 2.1 检索\n\n检索步骤不变。\n\n### 2.2 查缓存\n\n段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录。缓存条目不超过 5 条。权重的更新方式与理论锚点里的记忆模块思想相通 [3]。\n\n<details>\n<summary>推导：为什么命中率会饱和</summary>\n\n随着查询数增加，新段落的占比下降，能命中的比例因此逐渐接近上限，增长先快后慢。权重的更新规则是 $\\alpha \\leftarrow \\alpha + 0.1$，步长 0.1 由验证集选定。\n\n</details>\n\n读到这里，可以试着回答：缓存条目的上限是多少，满了以后谁先被换出？\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n### 2.3 生成\n\n```python\ndef cache_put(key, value):\n    CACHE[key] = value\n```\n\n## 3. 实测数据：缓存把命中率拉高、时延压低\n\n| 配置 | 命中率 | 时延 |\n| :-- | --: | --: |\n| 关闭缓存 | 20% | 120 毫秒 |\n| 开启缓存 | 62% | 83 毫秒 |\n\n> [!NOTE]\n> 表中数字均为论文自述，独立复现的幅度略低。\n\n实测在 4 块 GPU 上完成，命中率约 62%，端到端时延下降 31% [1]。论文评测集包含 2000 条查询。命中集中在第 50~200 条查询之间。独立复现报告的时延降幅是 28% [2]。复现实验在 2 块 GPU 上得到了一致的趋势。映射见 [映射说明](other.md#落库与映射)。\n\n![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png)\n*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n来源：合成作者 2024 [1] 原文图 2，CC BY 4.0\n\n## 4. 局限：长对话没验证，段落少重复时没收益\n\n作者只评测了单轮长度不超过 512 token 的对话，长对话上的表现尚未验证。这种设计在段落几乎不重复的场景里可能没有收益。除非业务里重复段落占比很高，否则不宜先上缓存。截至 2024 年 6 月，官方仓库还没有发布新版本。命中率约为基线的 3 倍（≈ 62% 对 20%），仅在论文的评测集上成立，绝对数值为 120 毫秒降到 83 毫秒。本节要点已写入答案键。\n\n## 5. 用户自测与费曼研讨套件\n\n1. 一段文字要在几轮内重复出现才会进入缓存？（答案：最近 3 轮）\n2. 缓存条目的上限是多少？（答案：5 条）\n\n## 参考\n\n[1] 合成作者, \"TinyCache: Paragraph caching for retrieval-augmented generation,\" arXiv:2406.01234v2, 2024. [Online]. Available: https://arxiv.org/abs/2406.01234\n[2] 复现组, \"Independent replication note for TinyCache,\" 2025. [Online]. Available: https://darkish.example/replication\n[3] 合成作者, \"Memory-augmented networks,\" 2016. [Online]. Available: https://darkish.example/memory\n"
    },
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14\n"
    }
   ],
   "env": {
    "GL_R": "draft-r1",
-   "GL_WL": "870"
+   "GL_WL": "985"
   },
   "pre": [],
   "asserts": [
@@ -5352,7 +5881,7 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n- 外行补阙：见 polish/lay/pending-inc.md\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n- 外行补阙：见 polish/lay/pending-inc.md\n"
    }
   ],
   "env": {},
@@ -5395,12 +5924,12 @@
    {
     "op": "write",
     "file": "lab/draft-r1/013-tinycache.md",
-    "content": "# TinyCache 段落缓存 · 精读与通俗拆解\n\n> 所据版本：arXiv v2（2024 年 6 月）。原型入口见 `lab.py:88`，自测命令是 `uv run cache.py --selftest`。\n> 修订记录：二〇二四年版把原 013 §6 并入 §4，旧号失效。\n\n## 1. 它要解决什么问题\n\n**白话**：检索增强生成（RAG）每次都把检索到的段落整段塞进提示词，token 花费随段落数线性上涨 [1]。本节对应覆盖表的第三行。\n\n**机制**：TinyCache 把反复出现的段落只存一份，再让模型按需取用。想直接看流程的读者可以跳到 [查缓存](#22-查缓存)。\n\n## 2. 机制：三步走查\n\n### 2.1 检索\n\n检索步骤不变。\n\n### 2.2 查缓存\n\n段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录。缓存条目不超过 5 条。权重的更新方式与理论锚点里的记忆模块思想相通 [3]。\n\n<details>\n<summary>推导：为什么命中率会饱和</summary>\n\n随着查询数增加，新段落的占比下降，能命中的比例因此逐渐接近上限，增长先快后慢。权重的更新规则是 $\\alpha \\leftarrow \\alpha + 0.1$，步长 0.1 由验证集选定。\n\n</details>\n\n### 2.3 生成\n\n```python\ndef cache_put(key, value):\n    CACHE[key] = value\n```\n\n## 3. 实测数据\n\n| 配置 | 命中率 | 时延 |\n| :-- | --: | --: |\n| 关闭缓存 | 20% | 120 毫秒 |\n| 开启缓存 | 62% | 83 毫秒 |\n\n> [!NOTE]\n> 表中数字均为论文自述，独立复现的幅度略低。\n\n实测在 4 块 GPU 上完成，命中率约 62%，端到端时延下降 31% [1]。论文评测集包含 2000 条查询。命中集中在第 50~200 条查询之间。独立复现报告的时延降幅是 28% [2]。复现实验在 2 块 GPU 上得到了一致的趋势。映射见 [映射说明](other.md#落库与映射)。\n\n![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png)\n*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n来源：合成作者 2024 [1] 原文图 2，CC BY 4.0\n\n## 4. 局限与争议\n\n作者只评测了单轮长度不超过 512 token 的对话，长对话上的表现尚未验证。这种设计在段落几乎不重复的场景里可能没有收益。除非业务里重复段落占比很高，否则不宜先上缓存。截至 2024 年 6 月，官方仓库还没有发布新版本。命中率约为基线的 3 倍（≈ 62% 对 20%），仅在论文的评测集上成立，绝对数值为 120 毫秒降到 83 毫秒。本节要点已写入答案键。\n\n## 5. 自测题\n\n1. 一段文字要在几轮内重复出现才会进入缓存？（答案：最近 3 轮）\n2. 缓存条目的上限是多少？（答案：5 条）\n\n## 参考\n\n[1] 合成作者, \"TinyCache: Paragraph caching for retrieval-augmented generation,\" arXiv:2406.01234v2, 2024. [Online]. Available: https://arxiv.org/abs/2406.01234\n[2] 复现组, \"Independent replication note for TinyCache,\" 2025. [Online]. Available: https://darkish.example/replication\n[3] 合成作者, \"Memory-augmented networks,\" 2016. [Online]. Available: https://darkish.example/memory\n"
+    "content": "# TinyCache 段落缓存 · 精读与通俗拆解\n\n> 所据版本：arXiv v2（2024 年 6 月）。原型入口见 `lab.py:88`，自测命令是 `uv run cache.py --selftest`。\n> 修订记录：二〇二四年版把原 013 §6 并入 §4，旧号失效。\n\n## 1. 提示词越来越长，重复段落占了大头\n\n**白话**：检索增强生成（RAG）每次都把检索到的段落整段塞进提示词，token 花费随段落数线性上涨 [1]。本节对应覆盖表的第三行。\n\n**机制**：TinyCache 把反复出现的段落只存一份，再让模型按需取用。想直接看流程的读者可以跳到 [查缓存](#22-查缓存)。\n\n## 2. 缓存怎么做：重复段落只存一份，三步走完\n\n### 2.1 检索\n\n检索步骤不变。\n\n### 2.2 查缓存\n\n段落若在最近 3 轮对话里重复出现过，就被压成一条缓存记录。缓存条目不超过 5 条。权重的更新方式与理论锚点里的记忆模块思想相通 [3]。\n\n<details>\n<summary>推导：为什么命中率会饱和</summary>\n\n随着查询数增加，新段落的占比下降，能命中的比例因此逐渐接近上限，增长先快后慢。权重的更新规则是 $\\alpha \\leftarrow \\alpha + 0.1$，步长 0.1 由验证集选定。\n\n</details>\n\n读到这里，可以试着回答：缓存条目的上限是多少，满了以后谁先被换出？\n\n<details>\n<summary>答案与解析</summary>\n\n上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。\n\n</details>\n\n### 2.3 生成\n\n```python\ndef cache_put(key, value):\n    CACHE[key] = value\n```\n\n## 3. 实测数据：缓存把命中率拉高、时延压低\n\n| 配置 | 命中率 | 时延 |\n| :-- | --: | --: |\n| 关闭缓存 | 20% | 120 毫秒 |\n| 开启缓存 | 62% | 83 毫秒 |\n\n> [!NOTE]\n> 表中数字均为论文自述，独立复现的幅度略低。\n\n实测在 4 块 GPU 上完成，命中率约 62%，端到端时延下降 31% [1]。论文评测集包含 2000 条查询。命中集中在第 50~200 条查询之间。独立复现报告的时延降幅是 28% [2]。复现实验在 2 块 GPU 上得到了一致的趋势。映射见 [映射说明](other.md#落库与映射)。\n\n![原文图 2 · 缓存命中率的走势](assets/fig-cache-hit.png)\n*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n来源：合成作者 2024 [1] 原文图 2，CC BY 4.0\n\n## 4. 局限：长对话没验证，段落少重复时没收益\n\n作者只评测了单轮长度不超过 512 token 的对话，长对话上的表现尚未验证。这种设计在段落几乎不重复的场景里可能没有收益。除非业务里重复段落占比很高，否则不宜先上缓存。截至 2024 年 6 月，官方仓库还没有发布新版本。命中率约为基线的 3 倍（≈ 62% 对 20%），仅在论文的评测集上成立，绝对数值为 120 毫秒降到 83 毫秒。本节要点已写入答案键。\n\n## 5. 用户自测与费曼研讨套件\n\n1. 一段文字要在几轮内重复出现才会进入缓存？（答案：最近 3 轮）\n2. 缓存条目的上限是多少？（答案：5 条）\n\n## 参考\n\n[1] 合成作者, \"TinyCache: Paragraph caching for retrieval-augmented generation,\" arXiv:2406.01234v2, 2024. [Online]. Available: https://arxiv.org/abs/2406.01234\n[2] 复现组, \"Independent replication note for TinyCache,\" 2025. [Online]. Available: https://darkish.example/replication\n[3] 合成作者, \"Memory-augmented networks,\" 2016. [Online]. Available: https://darkish.example/memory\n"
    },
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14\n"
    },
    {
     "op": "delete",
@@ -5463,11 +5992,11 @@
   "id": "FP04-M77",
   "script": "FP-04",
   "class": "basic",
-  "desc": "补阙登记 29 句、每句 28 字，合计 812 字：超出 800，应报 PATCH OVER",
-  "covers": "§4.1 PATCH OVER",
+  "desc": "补阙登记 29 句合计 812 字、上限设为成稿字数减 801（1008）：补阙只按 800 计入字数界，成稿超出 1 字，应报 WORDS OVER（按 812 计则恰好不超）",
+  "covers": "C3 补阙额度封顶：超出 800 的部分不给额度",
   "form": "补阙登记行",
   "expect": "flag",
-  "signal": "^PATCH OVER: 补阙合计 812 字，超出 800 的部分按已知局限声明$",
+  "signal": "^WORDS OVER: 成稿超出上限 801 字$",
   "ops": [
    {
     "op": "replace",
@@ -5478,10 +6007,12 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊辰句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己巳句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚午句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛未句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第壬申句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第癸酉句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲戌句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙亥句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚辰句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛巳句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第壬午句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第癸未句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲申句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙酉句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙戌句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁亥句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第壬辰句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊辰句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己巳句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚午句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛未句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第壬申句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第癸酉句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲戌句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙亥句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚辰句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛巳句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第壬午句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第癸未句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲申句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙酉句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙戌句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁亥句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第壬辰句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n"
    }
   ],
-  "env": {},
+  "env": {
+   "GL_WL": "1008"
+  },
   "pre": [],
   "asserts": [],
   "evidence": []
@@ -5505,7 +6036,7 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊辰句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己巳句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚午句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛未句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第壬申句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第癸酉句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲戌句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙亥句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚辰句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛巳句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第壬午句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第癸未句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲申句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙酉句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙戌句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁亥句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊辰句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己巳句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚午句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛未句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第壬申句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第癸酉句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲戌句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙亥句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚辰句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛巳句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第壬午句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第癸未句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲申句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙酉句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙戌句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁亥句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n"
    }
   ],
   "env": {},
@@ -5558,7 +6089,7 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n### 外行补阙\n\n| 位置 | 缺陷类型 | 新增文字 | 出处 |\n| :-- | :-- | :-- | :-- |\n| §2.2 | 机制步骤缺失 | 「超出时最旧的记录先被换出」 | S0 §2 |\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n### 外行补阙\n\n| 位置 | 缺陷类型 | 新增文字 | 出处 |\n| :-- | :-- | :-- | :-- |\n| §2.2 | 机制步骤缺失 | 「超出时最旧的记录先被换出」 | S0 §2 |\n"
    },
    {
     "op": "replace",
@@ -5585,7 +6116,7 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n**外行补阙**\n\n| 位置 | 缺陷类型 | 新增文字 | 出处 |\n| :-- | :-- | :-- | :-- |\n| §2.2 | 机制步骤缺失 | 「超出时最旧的记录先被换出」 | S0 §2 |\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n**外行补阙**\n\n| 位置 | 缺陷类型 | 新增文字 | 出处 |\n| :-- | :-- | :-- | :-- |\n| §2.2 | 机制步骤缺失 | 「超出时最旧的记录先被换出」 | S0 §2 |\n"
    },
    {
     "op": "replace",
@@ -5612,7 +6143,7 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n- 外行补阙：§2.2 | 机制步骤缺失 | 「超出时最旧的记录先被换出」 | S0 §2\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n- 外行补阙：§2.2 | 机制步骤缺失 | 「超出时最旧的记录先被换出」 | S0 §2\n"
    },
    {
     "op": "replace",
@@ -5707,7 +6238,7 @@
   "id": "FP04-M92",
   "script": "FP-04",
   "class": "benign",
-  "desc": "只登记一条 5 字的真补阙、字数上限 883（成稿超出 4 字，不多于补阙合计 5 字）：只因补阙超出，照常出闸",
+  "desc": "只登记一条 5 字的真补阙、字数上限 998（成稿超出 4 字，不多于补阙合计 5 字）：只因补阙超出，照常出闸",
   "covers": "R1 短补阙计入 PATCH WORDS 合计",
   "form": "补阙登记行",
   "expect": "flag",
@@ -5716,7 +6247,7 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n- 外行补阙：\n| 位置 | 缺陷类型 | 新增文字 | 出处 |\n| :-- | :-- | :-- | :-- |\n| §2.2 | 机制步骤缺失 | 「先拿排他锁」 | S0 §2 |\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n- 外行补阙：\n| 位置 | 缺陷类型 | 新增文字 | 出处 |\n| :-- | :-- | :-- | :-- |\n| §2.2 | 机制步骤缺失 | 「先拿排他锁」 | S0 §2 |\n"
    },
    {
     "op": "replace",
@@ -5726,7 +6257,7 @@
    }
   ],
   "env": {
-   "GL_WL": "883"
+   "GL_WL": "998"
   },
   "pre": [],
   "asserts": [
@@ -5743,7 +6274,7 @@
   "id": "FP04-M93",
   "script": "FP-04",
   "class": "basic",
-  "desc": "只登记一条 5 字的真补阙、字数上限 881（成稿超出 6 字，比补阙合计 5 字多 1 字）：不全是补阙超出，应拦",
+  "desc": "只登记一条 5 字的真补阙、字数上限 996（成稿超出 6 字，比补阙合计 5 字多 1 字）：不全是补阙超出，应拦",
   "covers": "R1 短补阙计入 PATCH WORDS 合计（边界）",
   "form": "补阙登记行",
   "expect": "flag",
@@ -5752,7 +6283,7 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n- 外行补阙：\n| 位置 | 缺陷类型 | 新增文字 | 出处 |\n| :-- | :-- | :-- | :-- |\n| §2.2 | 机制步骤缺失 | 「先拿排他锁」 | S0 §2 |\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n- 外行补阙：\n| 位置 | 缺陷类型 | 新增文字 | 出处 |\n| :-- | :-- | :-- | :-- |\n| §2.2 | 机制步骤缺失 | 「先拿排他锁」 | S0 §2 |\n"
    },
    {
     "op": "replace",
@@ -5762,7 +6293,7 @@
    }
   ],
   "env": {
-   "GL_WL": "881"
+   "GL_WL": "996"
   },
   "pre": [],
   "asserts": [
@@ -5849,7 +6380,7 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n- 本轮无外行补阙。\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n- 本轮无外行补阙。\n"
    }
   ],
   "env": {},
@@ -5870,7 +6401,7 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n- 未产生外行补阙。\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n- 未产生外行补阙。\n"
    }
   ],
   "env": {},
@@ -5891,7 +6422,7 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n## 外行补阙\n本轮无外行补阙。\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n## 外行补阙\n本轮无外行补阙。\n"
    }
   ],
   "env": {},
@@ -5912,7 +6443,7 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n### 本轮未做任何外行补阙\n没有新增外行补阙，四测全过。\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n### 本轮未做任何外行补阙\n没有新增外行补阙，四测全过。\n"
    }
   ],
   "env": {},
@@ -5933,7 +6464,7 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n- 四测读懂未过；外行补阙：见 polish/lay/pending-inc.md\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n- 四测读懂未过；外行补阙：见 polish/lay/pending-inc.md\n"
    }
   ],
   "env": {},
@@ -5954,7 +6485,7 @@
    {
     "op": "write",
     "file": "lab/polish-log.md",
-    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 3903521f90fdaefd98a116e75fcc1d14cd5ec913ea841aab6575600cca6f738b（与进度清单一致） · 勘误：无\n- 外行补阙：<位置> | <缺陷类型> | <新增文字> | <出处（摘录 grep -F 命中）>\n"
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n- 外行补阙：<位置> | <缺陷类型> | <新增文字> | <出处（摘录 grep -F 命中）>\n"
    }
   ],
   "env": {},
@@ -6040,7 +6571,7 @@
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 675916fed6dbe2b4c72d847eefd6920ffab3fe592c65f6eab9376d37a51989fb\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 8ffc1075b8f63c262ab2329f74cbdd3ba2d086a6cecb9267e67991995d12f0fd\n"
    }
   ],
   "env": {},
@@ -6067,7 +6598,7 @@
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 44aae181579127707b6b87d28fbcb6b4421c6ae7b13e407deb089f6d78615d61\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 3166a584b19c31fb0cc2a279e53d343afd1f7b0204c4c490b1ecf6f34c69e26a\n"
    }
   ],
   "env": {},
@@ -6110,19 +6641,19 @@
    {
     "op": "replace",
     "file": "lab/draft/013-tinycache.md",
-    "old": "## 4. 局限与争议\n\n作者只评测了",
-    "new": "## 4. 局限与争议\n\n缓存并非万能药！它的收益取决于重复段落的多少；换句话说…… 这一点要看清。作者只评测了"
+    "old": "## 4. 局限：长对话没验证，段落少重复时没收益\n\n作者只评测了",
+    "new": "## 4. 局限：长对话没验证，段落少重复时没收益\n\n缓存并非万能药！它的收益取决于重复段落的多少；换句话说…… 这一点要看清。作者只评测了"
    },
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "## 4. 局限与争议\n\n作者只评测了",
-    "new": "## 4. 局限与争议\n\n缓存并非万能药！它的收益取决于重复段落的多少；换句话说…… 这一点要看清。作者只评测了"
+    "old": "## 4. 局限：长对话没验证，段落少重复时没收益\n\n作者只评测了",
+    "new": "## 4. 局限：长对话没验证，段落少重复时没收益\n\n缓存并非万能药！它的收益取决于重复段落的多少；换句话说…… 这一点要看清。作者只评测了"
    },
    {
     "op": "write",
     "file": "lab/progress.md",
-    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 6d5947ba381255582fc239c8e27c467abd0a4f1bfc5af3db2a344c42a1628452\n"
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 f8015cfe9a07521e9347b27d7433d0970567f2050f409c4db79dccaa9e53de98\n"
    }
   ],
   "env": {},
@@ -6218,6 +6749,284 @@
   ]
  },
  {
+  "id": "FP04-M104",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "补阙 29 句合计 812 字而上限给到 20000（成稿不超字数界）：只出 PATCH OVER 提示额度已封顶，不报 WORDS OVER",
+  "covers": "C3 PATCH OVER 只提示额度封顶",
+  "form": "补阙登记行",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "\n## 参考\n",
+    "new": "\n## 补阙说明\n\n补阙第甲子句换出后的旧记录不再参与之后的每一次查询和统计。补阙第乙丑句换出后的旧记录不再参与之后的每一次查询和统计。补阙第丙寅句换出后的旧记录不再参与之后的每一次查询和统计。补阙第丁卯句换出后的旧记录不再参与之后的每一次查询和统计。补阙第戊辰句换出后的旧记录不再参与之后的每一次查询和统计。补阙第己巳句换出后的旧记录不再参与之后的每一次查询和统计。补阙第庚午句换出后的旧记录不再参与之后的每一次查询和统计。补阙第辛未句换出后的旧记录不再参与之后的每一次查询和统计。补阙第壬申句换出后的旧记录不再参与之后的每一次查询和统计。补阙第癸酉句换出后的旧记录不再参与之后的每一次查询和统计。补阙第甲戌句换出后的旧记录不再参与之后的每一次查询和统计。补阙第乙亥句换出后的旧记录不再参与之后的每一次查询和统计。补阙第丙子句换出后的旧记录不再参与之后的每一次查询和统计。补阙第丁丑句换出后的旧记录不再参与之后的每一次查询和统计。补阙第戊寅句换出后的旧记录不再参与之后的每一次查询和统计。补阙第己卯句换出后的旧记录不再参与之后的每一次查询和统计。补阙第庚辰句换出后的旧记录不再参与之后的每一次查询和统计。补阙第辛巳句换出后的旧记录不再参与之后的每一次查询和统计。补阙第壬午句换出后的旧记录不再参与之后的每一次查询和统计。补阙第癸未句换出后的旧记录不再参与之后的每一次查询和统计。补阙第甲申句换出后的旧记录不再参与之后的每一次查询和统计。补阙第乙酉句换出后的旧记录不再参与之后的每一次查询和统计。补阙第丙戌句换出后的旧记录不再参与之后的每一次查询和统计。补阙第丁亥句换出后的旧记录不再参与之后的每一次查询和统计。补阙第戊子句换出后的旧记录不再参与之后的每一次查询和统计。补阙第己丑句换出后的旧记录不再参与之后的每一次查询和统计。补阙第庚寅句换出后的旧记录不再参与之后的每一次查询和统计。补阙第辛卯句换出后的旧记录不再参与之后的每一次查询和统计。补阙第壬辰句换出后的旧记录不再参与之后的每一次查询和统计。\n\n## 参考\n"
+   },
+   {
+    "op": "write",
+    "file": "lab/polish-log.md",
+    "content": "# 成文精修纪要 · 013-tinycache\n- 基线：draft/013-tinycache.md sha256 8674f3d3a7f41f83e3b537a38b7783c1db4522a5efe16ca3d782771cd6ac1d14（与进度清单一致） · 勘误：无\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊辰句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己巳句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚午句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛未句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第壬申句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第癸酉句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲戌句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙亥句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚辰句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛巳句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第壬午句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第癸未句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第甲申句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第乙酉句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丙戌句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第丁亥句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第戊子句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第己丑句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第庚寅句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第辛卯句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n- 外行补阙：补阙说明 | 机制步骤缺失 | 补阙第壬辰句换出后的旧记录不再参与之后的每一次查询和统计 | S0 §2\n"
+   }
+  ],
+  "env": {
+   "GL_WL": "20000"
+  },
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "^PATCH OVER: 补阙合计 812 字，超出 800 的部分不计入字数界$"
+   },
+   {
+    "stdout_lacks": "^WORDS OVER"
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M105",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "二级标题以旧栏目名「它要解决什么问题」起头：应报 TEMPLATE HEADING",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "^TEMPLATE HEADING: ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "## 1. 提示词越来越长，重复段落占了大头",
+    "new": "## 1. 它要解决什么问题：提示词越来越长"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M106",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "二级标题以旧栏目名「核心机制」起头：应报 TEMPLATE HEADING",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "^TEMPLATE HEADING: ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "## 2. 缓存怎么做：重复段落只存一份，三步走完",
+    "new": "## 2. 核心机制：缓存怎么做"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M107",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "三级标题写成「机制一：检索」：应报 TEMPLATE HEADING",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "^TEMPLATE HEADING: ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "### 2.1 检索",
+    "new": "### 2.1 机制一：检索"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M108",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "标题写成「规律 1：…」：应报 TEMPLATE HEADING",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "^TEMPLATE HEADING: ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "## 4. 局限：长对话没验证，段落少重复时没收益\n",
+    "new": "## 4. 局限：长对话没验证，段落少重复时没收益\n\n### 规律 1：重复才值得缓存\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M109",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "栏目名后接全角括号（「关键实证数据（三组数字）」）：应报 TEMPLATE HEADING",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "^TEMPLATE HEADING: ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "## 3. 实测数据：缓存把命中率拉高、时延压低",
+    "new": "## 3. 关键实证数据（三组数字）"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M110",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "栏目名后接问号（「全貌概览？」）：应报 TEMPLATE HEADING",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "^TEMPLATE HEADING: ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "## 2. 缓存怎么做：重复段落只存一份，三步走完",
+    "new": "## 2. 全貌概览？"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M111",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "栏目名出现在标题中段而不在起头（「缓存怎么做：核心机制只有三步」）：不报 TEMPLATE HEADING",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "^TEMPLATE HEADING: ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "## 2. 缓存怎么做：重复段落只存一份，三步走完",
+    "new": "## 2. 缓存怎么做：核心机制只有三步"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M115",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "标题以内容义务的通用名「处境」起头（「## 1. 处境：提示词越来越长」）：冒号前只有通用词，应报 TEMPLATE HEADING",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "^TEMPLATE HEADING: ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "## 1. 提示词越来越长，重复段落占了大头",
+    "new": "## 1. 处境：提示词越来越长"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M116",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "标题以内容义务的通用名「实景」起头（「## 3. 实测数据」改成「## 3. 实景」后接空白）：应报 TEMPLATE HEADING",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "^TEMPLATE HEADING: ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "## 3. 实测数据：缓存把命中率拉高、时延压低",
+    "new": "## 3. 实景 缓存把命中率拉高"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M112",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "新增一个只有标题、没有正文的三级小节：应报 EMPTY SECTION",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "^EMPTY SECTION: ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "\n## 3. 实测数据：缓存把命中率拉高、时延压低",
+    "new": "\n### 2.4 换出\n\n## 3. 实测数据：缓存把命中率拉高、时延压低"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M114",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "二级节「局限」的正文压到只剩一句：应出 SECTION THIN 提示",
+  "covers": "",
+  "form": "",
+  "expect": "flag",
+  "signal": "^SECTION THIN: ",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "作者只评测了单轮长度不超过 512 token 的对话，长对话上的表现尚未验证。这种设计在段落几乎不重复的场景里可能没有收益。除非业务里重复段落占比很高，否则不宜先上缓存。截至 2024 年 6 月，官方仓库还没有发布新版本。命中率约为基线的 3 倍（≈ 62% 对 20%），仅在论文的评测集上成立，绝对数值为 120 毫秒降到 83 毫秒。",
+    "new": "长对话上的表现尚未验证。"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
   "id": "FP04-M86",
   "script": "FP-04",
   "class": "silent",
@@ -6288,8 +7097,8 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "## 4. 局限与争议\n\n",
-    "new": "## 4. 局限与争议\n\n### 7.1. 成立条件\n\n段落反复出现时才值得缓存。\n\n"
+    "old": "## 4. 局限：长对话没验证，段落少重复时没收益\n\n",
+    "new": "## 4. 局限：长对话没验证，段落少重复时没收益\n\n### 7.1. 成立条件\n\n段落反复出现时才值得缓存。\n\n"
    }
   ],
   "env": {},
@@ -6547,12 +7356,12 @@
  {
   "id": "FP05-M11",
   "script": "FP-05",
-  "class": "silent",
-  "desc": "成稿删光全部锚链接：ANCHOR LINKS 为 0，按「空集通过」放行",
-  "covers": "u8 §2.1 空集通过",
-  "form": "空集通过",
+  "class": "benign",
+  "desc": "成稿没有任何带 # 片段的链接：ANCHOR LINKS 为 0，不报（页内跳转不是成稿的必备结构）",
+  "covers": "",
+  "form": "空集不报",
   "expect": "flag",
-  "signal": null,
+  "signal": "^ANCHOR MISS: ",
   "ops": [
    {
     "op": "replace",
@@ -6569,7 +7378,14 @@
   ],
   "env": {},
   "pre": [],
-  "asserts": [],
+  "asserts": [
+   {
+    "stdout_has": "^ANCHOR LINKS: 0$"
+   },
+   {
+    "stdout_has": "^ANCHOR MISS COUNT: 0$"
+   }
+  ],
   "evidence": []
  },
  {
@@ -7041,7 +7857,7 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "## 5. 自测题",
+    "old": "## 5. 用户自测与费曼研讨套件",
     "new": "## 5 自测题"
    },
    {
@@ -7363,8 +8179,8 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "\n</details>\n",
-    "new": "\n"
+    "old": "增长先快后慢。\n\n</details>\n",
+    "new": "增长先快后慢。\n\n"
    }
   ],
   "env": {},
@@ -7427,14 +8243,8 @@
    {
     "op": "replace",
     "file": "doc/013-tinycache.md",
-    "old": "<details>",
-    "new": "<DETAILS>"
-   },
-   {
-    "op": "replace",
-    "file": "doc/013-tinycache.md",
-    "old": "</details>",
-    "new": "</DETAILS>"
+    "old": "<details>\n<summary>推导：为什么命中率会饱和</summary>\n\n随着查询数增加，新段落的占比下降，能命中的比例因此逐渐接近上限，增长先快后慢。\n\n</details>",
+    "new": "<DETAILS>\n<summary>推导：为什么命中率会饱和</summary>\n\n随着查询数增加，新段落的占比下降，能命中的比例因此逐渐接近上限，增长先快后慢。\n\n</DETAILS>"
    }
   ],
   "env": {},
@@ -8726,7 +9536,7 @@
   "id": "FP09-M21",
   "script": "FP-09",
   "class": "benign",
-  "desc": "摘要为「答案与解析」的自测答案折叠块含机制词：整块放行，汇总行放行计数为 1",
+  "desc": "摘要为「答案与解析」的自测答案折叠块含机制词：整块放行，汇总行放行计数为 2（夹具自带一个自测答案块）",
   "covers": "§5.2 2a (d) 自测答案块放行",
   "form": "",
   "expect": "flag",
@@ -8743,7 +9553,7 @@
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "· 自测答案块放行 1$"
+    "stdout_has": "· 自测答案块放行 2$"
    }
   ],
   "evidence": []
@@ -8954,7 +9764,7 @@
   "id": "FP09-M30",
   "script": "FP-09",
   "class": "benign",
-  "desc": "摘要写成 <summary><b>答案与解析</b></summary> 的自测答案折叠块：整块放行，汇总行放行计数为 1",
+  "desc": "摘要写成 <summary><b>答案与解析</b></summary> 的自测答案折叠块：整块放行，汇总行放行计数为 2（夹具自带一个自测答案块）",
   "covers": "§5.2 2a (d) 摘要去 HTML 标签后比对",
   "form": "",
   "expect": "flag",
@@ -8971,7 +9781,7 @@
   "pre": [],
   "asserts": [
    {
-    "stdout_has": "· 自测答案块放行 1$"
+    "stdout_has": "· 自测答案块放行 2$"
    }
   ],
   "evidence": []

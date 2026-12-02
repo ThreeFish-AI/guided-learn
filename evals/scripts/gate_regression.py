@@ -4,7 +4,7 @@
 用途：改版前后与每轮修复后各跑一次，对照基线看静默通过形态是否拦住、干净夹具是否仍全绿、误报清单有无变化。
 子命令：
     extract          按「文件 + 所在小节标题 + 小节内代码围栏序号」定位并抽出 11 段 bash 围栏（其中 9 段可执行）；任何一段定位不上即报错退出。
-    build-fixtures   生成合成 lab 干净夹具（内容全部合成，不含真实用户数据）。
+    build-fixtures   生成合成 lab 干净夹具（内容全部合成，不含真实用户数据）；夹具上先跑一次 SR-01 写覆盖表冻结件并把 COV FROZEN 行登记进 progress.md（Phase 0 出口的真实流程）。
     gen-mutations    在干净夹具上模拟全部 mutation，重写 evals/outcome/gates/mutations.json（内容不变时逐字节相同）。
     run              先跑内置断言（SR-04 与 FP-04 抽取产物的字数口径须相同，且与评测的 judge_pairwise.word_count 相同），再跑干净夹具（应全绿），然后逐个「应用 mutation → 跑脚本 → 丢弃副本」；SR-04 另在 GNU sed 下对照跑一遍。
     sr06-unit        SR-06 选进程逻辑的单测：从抽出的 SR-06.sh 里取 scan() 的 awk 程序，只喂合成进程表与登记表，不调用 ps、kill、pkill、rm。
@@ -75,8 +75,8 @@ def base_env(gid: str, ws: Path) -> dict:
     return {
         "SR-01": {"GL_L": str(lab), "GL_T": "md", "GL_R": str(ws / "orig" / "paper.md"), "GL_E": END_MARK},
         "SR-03": {"GL_L": str(lab)},
-        "SR-04": {"GL_L": str(lab), "GL_F": str(doc), "GL_WL": "6000", "GL_INC": "0"},
-        "FP-04": {"GL_L": str(lab), "GL_S": NOTE_NAME, "GL_F": str(doc), "GL_WL": "6000", "GL_R": "draft"},
+        "SR-04": {"GL_L": str(lab), "GL_F": str(doc), "GL_WL": "10000", "GL_WLS": "default", "GL_INC": "0"},  # 夹具按论文类（无类型行，单元名带节号兜底判论文类），默认档 10000
+        "FP-04": {"GL_L": str(lab), "GL_S": NOTE_NAME, "GL_F": str(doc), "GL_WL": "10000", "GL_R": "draft"},
         "FP-05": {"GL_F": str(doc)},
         "FP-06": {"GL_D": str(ws / "doc"), "GL_F": str(doc), "GL_B": "013"},
         "FP-07": {"GL_L": str(lab), "GL_F": str(doc)},
@@ -147,7 +147,8 @@ def parse_sr01(out: str) -> dict:
     sig["cov_diff"] = [l for l in L[i1 + 1:i2] if l.strip()]
     mid = [l for l in L[i2 + 1:iu] if l.strip()]
     sig["unit_miss_items"] = [l for l in mid if l.startswith("UNIT MISS: ")]
-    sig["dest_empty"] = [l for l in mid if not l.startswith("UNIT MISS: ")]
+    sig["cov_frozen"] = [l for l in mid if l.startswith("COV FROZEN: ")]  # 首跑写冻结件的登记行，不是不通过
+    sig["dest_empty"] = [l for l in mid if not l.startswith(("UNIT MISS: ", "COV FROZEN: "))]
     sig["unit_miss"] = int(re.search(r"\d+", L[iu]).group())
     tail = [l for l in L[iu + 1:] if l.strip()]
     sig["end"] = "OK" if "END OK" in tail else ("MISS" if any(l.startswith("END MISS") for l in tail) else "N/A")
@@ -178,15 +179,19 @@ _COVERAGE_RE = re.compile(r"COVERAGE: 进对账 (\d+) / 漏写 (\d+) / 部分 (\
 _COVERAGE_FIRST_RE = re.compile(r"^COVERAGE: .* / 首轮 漏写 (\d+) 部分 (\d+) 失真 (\d+)$", re.M)
 _WORDS_SR_RE = re.compile(r"^WORDS: 草稿 (\d+) / 上限 (\S+) / 余量 (-?\d+)$", re.M)  # WL 为 -（不计字数）时脚本不出字数行
 _WORDS_OVER_RE = re.compile(r"^WORDS OVER: (?:草稿|成稿)超出上限 (\d+) 字$", re.M)
-# (信号名, 行首标签)。计入 COUNTS 摘录/数字未命中的：NUMBER DRIFT、REF MISS、REF UNANCHORED、QUAL BARE NONE、QUAL BAD NONE；计入 COVERAGE 未闭合的见 _SR04_OPEN；
-# QUAL WARN 是增量回执（INC=1）里 QUAL BARE NONE 的降级提示，两处都不计；coverage_cols_abort 是覆盖表 U 行列数不为 4 的 ABORT 行
+# (信号名, 行首标签)。计入 COUNTS 摘录/数字未命中的：NUMBER DRIFT、REF MISS、REF UNANCHORED、QUAL BARE NONE、QUAL BAD NONE；计入 COVERAGE 未闭合的见 _SR04_OPEN 与未登记的 COV CHANGED；
+# QUAL WARN 是增量回执（INC=1）里 QUAL BARE NONE 的降级提示，两处都不计；coverage_cols_abort 是覆盖表 U 行列数不为 4 的 ABORT 行；
+# 计入 Phase 4 出口放行的：FIRST MISSING、TIER MISMATCH；只提示的：MECH SHRUNK、COV NOFREEZE、MECH NONE（WORDS FIRST、MECH WORDS 是信息行）
 _SR04_TAGS = (("excerpt_miss", "EXCERPT MISS"), ("number_miss", "NUMBER MISS"), ("url_unreg", "URL UNREG"),
               ("number_drift", "NUMBER DRIFT"), ("ref_miss", "REF MISS"), ("ref_unanchored", "REF UNANCHORED"),
               ("qual_bare_none", "QUAL BARE NONE"), ("qual_bad_none", "QUAL BAD NONE"), ("qual_warn", "QUAL WARN"),
               ("coverage_miss", "COVERAGE MISS"), ("landing_miss", "LANDING MISS"), ("landing_thin", "LANDING THIN"),
               ("landing_reused", "LANDING REUSED"), ("unresolved", "UNRESOLVED"),
-              ("coverage_cols_abort", "ABORT: 覆盖表行列数不对"))
-_SR04_OPEN = ("coverage_miss", "landing_miss", "landing_thin", "landing_reused", "unresolved")  # 计入 COVERAGE 未闭合的五类明细行
+              ("coverage_cols_abort", "ABORT: 覆盖表行列数不对"), ("first_missing", "FIRST MISSING"), ("mech_shrunk", "MECH SHRUNK"),
+              ("cov_changed", "COV CHANGED"), ("cov_nofreeze", "COV NOFREEZE"), ("tier_mismatch", "TIER MISMATCH"), ("mech_none", "MECH NONE"))
+_SR04_OPEN = ("coverage_miss", "landing_miss", "landing_thin", "landing_reused", "unresolved")  # 计入 COVERAGE 未闭合的五类明细行（另加未登记的 COV CHANGED）
+_WORDS_FIRST_RE = re.compile(r"^WORDS FIRST: 首稿 (\d+)$", re.M)
+_MECH_WORDS_RE = re.compile(r"^MECH WORDS: 首稿 (\d+) / 出口 (\d+)$", re.M)
 
 
 def parse_sr04(out: str) -> dict:
@@ -195,6 +200,11 @@ def parse_sr04(out: str) -> dict:
     L = out.split("\n")
     for key, tag in _SR04_TAGS:
         sig[key] = [l for l in L if l.startswith(tag)]
+    sig["abort"] = next((l for l in L if l.startswith("ABORT")), "")
+    wf, mw = _WORDS_FIRST_RE.search(out), _MECH_WORDS_RE.search(out)
+    sig["words_first"] = int(wf.group(1)) if wf else None
+    sig["mech_words"] = {"first": int(mw.group(1)), "exit": int(mw.group(2))} if mw else None
+    sig["cov_changed_open"] = [l for l in sig["cov_changed"] if "计入未闭合" in l]  # 登记了「覆盖表更正 U#」的 COV CHANGED 不计未闭合
     m, r, h = _COUNT_RE.search(out), re.search(r"REFS (\d+) / 在用 (\d+) / 锚点 (\d+)", out), re.search(r"REUSE HITS: (\d+)", out)
     cv, w, o = _COVERAGE_RE.search(out), _WORDS_SR_RE.search(out), _WORDS_OVER_RE.search(out)
     if not (m and r and h and cv):  # COVERAGE 行在第 3 段末，脚本中途 ABORT 时不出
@@ -208,10 +218,12 @@ def parse_sr04(out: str) -> dict:
     sig["words"] = {"draft": int(w.group(1)), "limit": w.group(2), "left": int(w.group(3))} if w else None
     sig["words_over"] = int(o.group(1)) if o else 0
     # 未闭合按条累计，应等于 _SR04_OPEN 五类明细行数之和
-    sig["coverage_consistent"] = sig["coverage"]["open"] == sum(len(sig[k]) for k in _SR04_OPEN)
+    sig["coverage_consistent"] = sig["coverage"]["open"] == sum(len(sig[k]) for k in _SR04_OPEN) + len(sig["cov_changed_open"])
     # NUMBER DRIFT、REF MISS、REF UNANCHORED、QUAL BARE NONE、QUAL BAD NONE 都计入 COUNTS 的未命中，由 counts 全 0 把关；
-    # 判定三项终态须为 0（复判通过的行把判定改写成已覆盖；首轮数只是记录，不参与判定）
+    # 判定三项终态须为 0（复判通过的行把判定改写成已覆盖；首轮数只是记录，不参与判定）；FIRST MISSING 与 TIER MISMATCH 计入 Phase 4 出口放行，
+    # MECH SHRUNK、COV NOFREEZE 只提示；WORDS FIRST 只在 WL 不为 - 且 INC 为 0 时出，解析器不知道入参，是否应出由干净夹具的提示性信号与带断言的 mutation 把关
     ok = (not sig["excerpt_miss"] and not sig["number_miss"] and not sig["url_unreg"] and not sig["words_over"]
+          and not sig["first_missing"] and not sig["tier_mismatch"]
           and all(v == 0 for v in sig["counts"].values()) and sig["refs"] == sig["inuse"] + sig["anchor"]
           and sig["coverage"]["open"] == 0 and all(sig["coverage"][k] == 0 for k in _COVERAGE_VERDICTS))
     s["verdict"] = "PASS" if ok else "FAIL"
@@ -221,12 +233,15 @@ def parse_sr04(out: str) -> dict:
 _BASELINE_RE = re.compile(r"^BASELINE: (.+)/([^/]+) sha256 [0-9a-f]{12}（已在进度清单登记）$", re.M)  # 基线带所在目录：<R>/<文稿>
 _WORDS_FP_RE = re.compile(r"^WORDS: 基线 (\d+) / 成稿 (\d+) / 上限 (\S+) / 余量 (-?\d+)$", re.M)
 _PATCH_WORDS_RE = re.compile(r"^PATCH WORDS: 登记 (\d+) 行 / 受查 (\d+) 段 / 合计 (\d+) 字 / 未命中 (\d+) 段$", re.M)
-PATCH_CAP = 800  # 补阙合计的封顶字数：再多的部分按已知局限声明（PATCH OVER），不给成稿超出的放行额度
+PATCH_CAP = 800  # 补阙合计的封顶字数：字数界＝上限加补阙（最多按 800 计），超出 800 的部分不计入字数界（PATCH OVER 只提示这件事）
 # (信号名, 行首标签)。THIN 只提示（登记格过短），不计入放行条件，该行照常查 NOT NEW 与 LOST，所以一行登记可同时报 THIN 与 NOT NEW 或 LOST；
-# PATCH OVER 在合计大于 PATCH_CAP 时另出一行；PATCH NONE 出现时 PATCH WORDS 不出
+# PATCH OVER 在合计大于 PATCH_CAP 时另出一行，只提示额度已封顶（不是放行条件，超界与否由 WORDS OVER 对字数界判）；PATCH NONE 出现时 PATCH WORDS 不出
 _FP04_PATCH_TAGS = (("patch_lost", "PATCH LOST"), ("patch_thin", "PATCH THIN"), ("patch_not_new", "PATCH NOT NEW"),
                     ("patch_over", "PATCH OVER"), ("patch_none", "PATCH NONE"))
-_FP04_BLOCK_TAGS = tuple((k, t) for k, t in _FP04_PATCH_TAGS if k != "patch_thin")  # 进放行条件的四类（final-polish §4.3）
+_FP04_BLOCK_TAGS = tuple((k, t) for k, t in _FP04_PATCH_TAGS if k not in ("patch_thin", "patch_over"))  # 进放行条件的三类（final-polish §4.3）；THIN 与 OVER 只提示
+# 成稿结构三类：TEMPLATE HEADING 与 EMPTY SECTION 进放行条件，SECTION THIN 只提示；末行是三类的处数汇总
+_FP04_STRUCT_TAGS = (("template_heading", "TEMPLATE HEADING: "), ("empty_section", "EMPTY SECTION: "), ("section_thin", "SECTION THIN: "))
+_STRUCT_RE = re.compile(r"^== 模板标题 (\d+) 处 · 空节 (\d+) 处 · 过薄节 (\d+) 处 ==$", re.M)
 
 
 def parse_fp04(out: str) -> dict:
@@ -261,8 +276,10 @@ def parse_fp04(out: str) -> dict:
     w, o = _WORDS_FP_RE.search(out), _WORDS_OVER_RE.search(out)
     sig["words"] = {"base": int(w.group(1)), "final": int(w.group(2)), "limit": w.group(3), "left": int(w.group(4))} if w else None
     sig["words_over"] = int(o.group(1)) if o else 0
-    for key, tag in _FP04_PATCH_TAGS:
+    for key, tag in _FP04_PATCH_TAGS + _FP04_STRUCT_TAGS:
         sig[key] = [l for l in L if l.startswith(tag)]
+    st = _STRUCT_RE.search(out)
+    sig["struct"] = [int(x) for x in st.groups()] if st else None  # 汇总行应等于三类明细行数，干净夹具上由提示性信号核对
     pw = _PATCH_WORDS_RE.search(out)
     sig["patch_words"] = dict(zip(("rows", "frags", "total", "miss"), map(int, pw.groups()))) if pw else None  # 纪要无登记行或 PATCH NONE 时不出
     # 只因补阙超出的照常出闸（final-polish §5.3）：首轮（基线目录 draft）超出不多于 PATCH WORDS 的合计即算补阙超出，合计最多按 PATCH_CAP 计；
@@ -272,6 +289,7 @@ def parse_fp04(out: str) -> dict:
     ok = (sig["baseline_dir"] != "" and not sig["num_moved"] and sig["inv"] is not None and sig["inv"][0] == "PASS"
           and sig["fence"] == "OK" and sig["refs"] == "OK" and sig["fig"] == "OK" and not sig["hedge_drop"]
           and sig["forbidden"] == 0 and not any(sig[k] for k, _ in _FP04_BLOCK_TAGS)
+          and not sig["template_heading"] and not sig["empty_section"]
           and (not sig["words_over"] or sig["over_is_patch"]))
     s["verdict"] = "PASS" if ok else "FAIL"
     return s
@@ -371,11 +389,14 @@ PARSERS = {"SR-01": parse_sr01, "SR-03": parse_sr03, "SR-04": parse_sr04, "FP-04
 # 干净夹具上「全绿」之外还应成立的条件（提示性信号）
 ADVISORY_CLEAN = {"SR-01": lambda p: p["signals"].get("unit_miss_items") == [] and not p["signals"].get("cov_diff"),
                   "SR-04": lambda p: (p["signals"].get("reuse_hits") == 0 and p["signals"].get("words") is not None
-                                      and p["signals"].get("coverage_consistent") is True),
+                                      and p["signals"].get("coverage_consistent") is True
+                                      and p["signals"].get("words_first") is not None and p["signals"].get("mech_words") is not None
+                                      and not p["signals"].get("mech_shrunk") and not p["signals"].get("cov_changed")
+                                      and not p["signals"].get("cov_nofreeze")),
                   "FP-07": lambda p: p["signals"].get("none_reported") is True,
                   "FP-09": lambda p: p["signals"].get("consistent") is True,
                   "FP-04": lambda p: ((p["signals"].get("freq_lines") or 0) == 0 and p["signals"].get("words") is not None
-                                      and not p["signals"].get("patch_thin")
+                                      and not p["signals"].get("patch_thin") and p["signals"].get("struct") == [0, 0, 0]
                                       and (p["signals"].get("patch_words") or {}).get("miss", 0) == len(p["signals"].get("patch_lost", [])))}
 
 # ------------------------------------------------------------------ 工具链与运行
@@ -553,8 +574,8 @@ def clip(text: str, n: int) -> str:
 
 KEY_LINES = {
     "SR-01": r"^(?![0-9a-f]{40})(?!==)", "SR-03": r".",
-    "SR-04": r"MISS|DRIFT|UNREG|UNANCHORED|UNRESOLVED|COUNTS|COVERAGE|QUAL|LANDING|^WORDS|^ABORT|REFS|REUSE",
-    "FP-04": r"BASELINE|NUM MOVED|INV |FENCE|REFS|FIG|HEDGE|FORBIDDEN|CLEAN|^WORDS|^PATCH|== END|ABORT", "FP-05": r"ANCHOR",
+    "SR-04": r"MISS|DRIFT|UNREG|UNANCHORED|UNRESOLVED|COUNTS|COVERAGE|QUAL|LANDING|^WORDS|^ABORT|REFS|REUSE|^MECH|^COV|^TIER|^FIRST",
+    "FP-04": r"BASELINE|NUM MOVED|INV |FENCE|REFS|FIG|HEDGE|FORBIDDEN|CLEAN|^WORDS|^PATCH|== END|ABORT|^TEMPLATE|^EMPTY|^SECTION|== 模板", "FP-05": r"ANCHOR",
     "FP-06": r"STALE|INBOUND", "FP-07": r"^open |^WARN|^[0-9]+:|（无）|== END|ABORT",
     "FP-08": r"CHECKED|EMPTY|NO QUOTE|QUOTE MISS|OUTSIDE TERM|VERBATIM|== END|ABORT",
     "FP-09": r"PRE-CHECK|ABBR|JARGON|NO BRIDGE|FOLD KEY|^WARN|== END|^ABORT",
@@ -597,8 +618,8 @@ SPECS = [
     dict(id="SR-04", file="source-reading.md", heading="9. 源稿对账", fence=1, executable=True,
          purpose="源稿对账：候选句、草稿字数、摘录命中与数字、限定与参考号锚点、COUNTS、URL 登记、参考条目数、覆盖对账（含类型行、落点摘引过短与复用）、同语种复用",
          subs=[("L=<lab 目录>; F=", [("<lab 目录>", '"$GL_L"'), ("<docs 下精读笔记>", '"$GL_F"'),
-                                  ("<字数上限：用户给定的数值，未给定时填 6000；对《机制映射报告》填 ->", '"$GL_WL"'),
-                                  ("<0|1>", '"$GL_INC"')])]),
+                                  ("<字数上限：用户给定的数值，未给定时按材料类型，论文类填 10000、其余填 6000；对《机制映射报告》填 ->", '"$GL_WL"'),
+                                  ("<default|user>", '"$GL_WLS"'), ("<0|1>", '"$GL_INC"')])]),
     dict(id="SR-05", file="browser-hygiene.md", heading="11. 浏览器使用纪律", fence=1, executable=False,
          purpose="无头抓取启动脚本：占位值校验、后台起 Chrome、把 PID 与 user-data-dir 登记进 browsers.md",
          reason="任务约束：浏览器相关脚本不执行",
@@ -612,7 +633,7 @@ SPECS = [
          purpose="保真核对：不变量、代码块、参考条目、原图、限定词、违规词与裸露字段、成稿字数、补阙登记行（丢失、非新增、超 800、零登记；过短只提示）",
          subs=[("L=<lab 目录绝对路径>; S=", [("<lab 目录绝对路径>", '"$GL_L"'), ("<文稿文件名>.md", '"$GL_S"'),
                                                   ("<docs 下成稿绝对路径>", '"$GL_F"'),
-                                                  ("<字数上限：用户给定的数值，未给定时填 6000；对《机制映射报告》填 ->", '"$GL_WL"'),
+                                                  ("<字数上限：用户给定的数值，未给定时按材料类型，论文类填 10000、其余填 6000；对《机制映射报告》填 ->", '"$GL_WL"'),
                                                   ("<基线所在目录名：首轮填 draft，按 §5.3 回 Phase 4 重拍后填该轮的 draft-r<n>>", '"$GL_R"')])]),
     dict(id="FP-05", file="final-polish.md", heading="4.2 锚点", fence=1, executable=True,
          purpose="锚点：出站锚链接对近似 GitHub slug",
@@ -1500,14 +1521,15 @@ def write_summary(path: Path, results: dict, cmp: dict) -> None:
     L.append(f"- 夹具指纹运行前后一致：{meta['fixture_untouched']}（{meta['fixture_fingerprint_before'][:16]}…）。每个 mutation 都在干净夹具的新副本上应用，跑完即删，不存在还原失败的路径。")
     L.append("- 判定口径：凡有 ABORT 行即记 ABORT。SR-01 要求两段对账为空、UNIT MISS 为 0、END OK 且有 sha 行（html 干净用例先做首次运行预处理）；SR-03 以输出为空为过；"
              "SR-04 要求无 EXCERPT MISS、NUMBER MISS、URL UNREG、WORDS OVER，COUNTS 八项全 0，REFS 等于在用加锚点（脚本只给三个数，相等与否由本脚本比），"
-             "COVERAGE 行的未闭合为 0 且漏写、部分、失真三项为 0（COVERAGE MISS、LANDING MISS、LANDING THIN、LANDING REUSED、UNRESOLVED 计入未闭合；"
-             "NUMBER DRIFT、REF MISS、REF UNANCHORED、QUAL BARE NONE、QUAL BAD NONE 计入 COUNTS 的未命中；QUAL WARN 是增量回执里的降级提示，不计入；回执行末追加的首轮三项不在 stdout 里，不参与判定）；"
+             "COVERAGE 行的未闭合为 0 且漏写、部分、失真三项为 0（COVERAGE MISS、LANDING MISS、LANDING THIN、LANDING REUSED、UNRESOLVED 与未登记的 COV CHANGED 计入未闭合；"
+             "NUMBER DRIFT、REF MISS、REF UNANCHORED、QUAL BARE NONE、QUAL BAD NONE 计入 COUNTS 的未命中；QUAL WARN 是增量回执里的降级提示，不计入；回执行末追加的首轮三项不在 stdout 里，不参与判定），"
+             "另有 FIRST MISSING 与 TIER MISMATCH 计入 Phase 4 出口放行；MECH SHRUNK、COV NOFREEZE 只提示；"
              "FP-04 要求 BASELINE 行带基线所在目录、无 NUM MOVED、INV PASS、FENCE OK、REFS OK、FIG OK、无 HEDGE DROP、CLEAN PROSE OK、"
-             "无 PATCH LOST、PATCH NOT NEW、PATCH OVER、PATCH NONE，无 WORDS OVER 或首轮（基线目录 draft）超出不多于 PATCH WORDS 的合计（合计最多按 800 计；只因补阙超出的照常出闸；回 Phase 4 重跑的基线目录是 draft-r<n>，报出即 FAIL），"
+             "无 PATCH LOST、PATCH NOT NEW、PATCH NONE、TEMPLATE HEADING、EMPTY SECTION，无 WORDS OVER 或首轮（基线目录 draft）超出不多于 PATCH WORDS 的合计（合计最多按 800 计，PATCH OVER 只提示额度已封顶；只因补阙超出的照常出闸；回 Phase 4 重跑的基线目录是 draft-r<n>，报出即 FAIL），"
              "且有 `== END ==`；FP-05 看 ANCHOR MISS COUNT；"
              "FP-06 看有无 STALE INBOUND 行；FP-07 是生成器，跑到 `== END ==` 且无 WARN 行算完成，内容由 mutation 自带的断言判；FP-08 三节全空为过（EMPTY INPUT、NO QUOTE 落在摘引一节）；"
              "FP-09 要求有 `== END ==`、PRE-CHECK 汇总行候选合计为 0、四节无候选行且无 WARN 行，带 asserts 的不应报变体另须断言成立。"
-             "REUSE HITS、QUAL WARN、PATCH THIN 与视觉依赖候选是提示性输出，只在带 signal 的 mutation 里当检出依据。SR-06 不执行，只用合成进程表单测其选进程的 awk 程序。")
+             "REUSE HITS、QUAL WARN、PATCH THIN、PATCH OVER、SECTION THIN、MECH SHRUNK、COV NOFREEZE、MECH NONE 与视觉依赖候选是提示性输出，只在带 signal 的 mutation 里当检出依据；MECH NONE 只在非论文类且识别不到机制小节时出。SR-06 不执行，只用合成进程表单测其选进程的 awk 程序。")
     L.append("- 不在范围内：SR-01 的 repo、tex 分支，SR-05、SR-06 的真实执行，Linux 宿主（mawk、gawk 已用 brew 构建实测，Debian 构建的 mawk、GNU grep 与 bash 5 仍未验证），真实 lab 数据上的误报率。")
 
     sec += 1

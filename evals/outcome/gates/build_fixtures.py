@@ -3,7 +3,8 @@
 
 用途：为 9 段可执行门禁脚本（SR-01、SR-03、SR-04、FP-04 至 FP-09）提供一份「应当全绿」的合成工作区。
     内容全部是合成材料（虚构论文 TinyCache），不含任何真实用户数据。
-输入：无外部输入，内容写在本文件里；另读 <out>/FP-07.sh（extract 子命令抽出的生成器脚本），在夹具上运行一次生成 polish/lay/ 的开卷稿与听稿，运行时的 PATH 由 --path 给定。
+输入：无外部输入，内容写在本文件里；另读 <out>/SR-01.sh 与 <out>/FP-07.sh（extract 子命令抽出的脚本），在夹具上各运行一次：SR-01 生成覆盖表冻结件 lab/cov-frozen.txt 并取其 COV FROZEN 行登记进 progress.md（Phase 0 出口的真实流程），
+    FP-07 生成 polish/lay/ 的开卷稿与听稿；运行时的 PATH 由 --path 给定。
 输出：<out>/fixtures/clean/（整目录重建，由脚本生成，不入库）与 <out>/fixtures/clean.fingerprint（夹具指纹）。
 用法：
     python3 -I evals/outcome/gates/build_fixtures.py [--out <目录>] [--path <PATH>]（python3 -I 可换成 uv run --no-project python -I）
@@ -14,7 +15,9 @@
     orig/paper.md, orig/paper.html            S0 原件的 md 与 html 形态（SR-01 的 md、html 分支）
     lab/sources.md                            信源登记：新鲜度探针 / 覆盖表 / 信源表 / 缺口单 / 对账回执（K、L、V 行与 WORDS、COUNTS、COVERAGE 回执行）
     lab/pending.md                            待核表（K1–K8 照抄对账回执的位置、句子、出处定位三列；SR-04 第 3 段的分母）
-    lab/progress.md                           进度清单，登记 Phase 4 草稿快照的 sha256（FP-04 的基线登记）
+    lab/progress.md                           进度清单，登记覆盖表冻结件的 COV FROZEN 行（SR-04 的冻结比对）与 Phase 4 草稿快照的 sha256（FP-04 的基线登记）
+    lab/cov-frozen.txt                        覆盖表冻结件：SR-01 在夹具上生成，四列（单元号、单元、要点、去向标志）
+    lab/draft/first.md                        首稿快照（SR-04 的首稿留痕：已存在不覆盖；与 draft 快照同内容，机制小节字数首稿等于出口）
     lab/polish-log.md                         精修纪要，照 final-polish §6 模板一行一条登记一条外行补阙（FP-04 的 PATCH LOST 与 PATCH WORDS 取它）
     lab/sources/S0.txt S1.txt S2.txt          快照：S0 = paper.md，S1 = 补读信源，S2 = 锚点文献摘要页
     lab/units.txt                             单元清单（等于 SR-01 对 paper.md 的产物，也是 list 模式的输入）
@@ -23,7 +26,7 @@
     lab/polish/lay/answer-open.md             开卷作答原文（FP-08 的 A；摘引与复述句由 FP-08 从中抽取，quotes.txt 与 retell.txt 是它的留档输出，不预置）
     lab/polish/lay/answer-listen.md           听知作答原文
     lab/polish/lay/open.md listen*.md         FP-07 从成稿生成的派生产物
-    doc/013-tinycache.md                      成稿（SR-04 与 FP-04 至 FP-09 的 F）
+    doc/013-tinycache.md                      成稿（SR-04 与 FP-04 至 FP-09 的 F）：标题是按内容写的陈述句，2.2 查缓存讲完一道自测题（答案放在摘要为「答案与解析」的折叠块里，SR-04 靠它认机制小节）
     doc/other.md doc/README.md doc/research/map.md doc/.archive/old.md   引用方文档（FP-05、FP-06）
     doc/linked -> ../ext，ext/legacy.md       经符号链接挂入的引用方（FP-06 的 grep -r 不跟随）
 """
@@ -152,11 +155,11 @@ FINAL_MD = r"""# TinyCache 段落缓存 · 精读与通俗拆解
 > 所据版本：arXiv v2（2024 年 6 月）。原型入口见 `lab.py:88`，自测命令是 `uv run cache.py --selftest`。
 > 修订记录：二〇二四年版把原 013 §6 并入 §4，旧号失效。
 
-## 1. 它要解决什么问题
+## 1. 提示词越来越长，重复段落占了大头
 
 检索增强生成（RAG）每次都把检索到的段落整段塞进提示词，token 花费随段落数线性上涨 [1]。TinyCache 的想法很朴素：把反复出现的段落只存一份，模型要用时再去取。它不是新的索引服务，而是在提示词前面加了一层小缓存。想直接看流程的读者可以跳到 [查缓存](#22-查缓存)。
 
-## 2. 机制：三步走查
+## 2. 缓存怎么做：重复段落只存一份，三步走完
 
 ### 2.1 检索
 
@@ -173,6 +176,15 @@ FINAL_MD = r"""# TinyCache 段落缓存 · 精读与通俗拆解
 
 </details>
 
+读到这里，可以试着回答：缓存条目的上限是多少，满了以后谁先被换出？
+
+<details>
+<summary>答案与解析</summary>
+
+上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。
+
+</details>
+
 ### 2.3 生成
 
 模型看到的是「缓存记录加未命中的段落」，而不是全部原文。下面是从源码抽出的核心调用：
@@ -184,7 +196,7 @@ def cache_put(key, value):
 
 这段代码只做一件事，按段落的键把缓存记录存起来。
 
-## 3. 实测数据
+## 3. 实测数据：缓存把命中率拉高、时延压低
 
 | 配置 | 命中率 | 时延 |
 | :-- | --: | --: |
@@ -200,11 +212,11 @@ def cache_put(key, value):
 *图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*
 来源：合成作者 2024 [1] 原文图 2，CC BY 4.0
 
-## 4. 局限与争议
+## 4. 局限：长对话没验证，段落少重复时没收益
 
 作者只评测了单轮长度不超过 512 token 的对话，长对话上的表现尚未验证。这种设计在段落几乎不重复的场景里可能没有收益。除非业务里重复段落占比很高，否则不宜先上缓存。截至 2024 年 6 月，官方仓库还没有发布新版本。命中率约为基线的 3 倍（≈ 62% 对 20%），仅在论文的评测集上成立，绝对数值为 120 毫秒降到 83 毫秒。
 
-## 5. 自测题
+## 5. 用户自测与费曼研讨套件
 
 1. 一段文字要在几轮内重复出现才会进入缓存？（答案：最近 3 轮）
 2. 缓存条目的上限是多少？（答案：5 条）
@@ -221,13 +233,13 @@ DRAFT_MD = r"""# TinyCache 段落缓存 · 精读与通俗拆解
 > 所据版本：arXiv v2（2024 年 6 月）。原型入口见 `lab.py:88`，自测命令是 `uv run cache.py --selftest`。
 > 修订记录：二〇二四年版把原 013 §6 并入 §4，旧号失效。
 
-## 1. 它要解决什么问题
+## 1. 提示词越来越长，重复段落占了大头
 
 **白话**：检索增强生成（RAG）每次都把检索到的段落整段塞进提示词，token 花费随段落数线性上涨 [1]。本节对应覆盖表的第三行。
 
 **机制**：TinyCache 把反复出现的段落只存一份，再让模型按需取用。想直接看流程的读者可以跳到 [查缓存](#22-查缓存)。
 
-## 2. 机制：三步走查
+## 2. 缓存怎么做：重复段落只存一份，三步走完
 
 ### 2.1 检索
 
@@ -244,6 +256,15 @@ DRAFT_MD = r"""# TinyCache 段落缓存 · 精读与通俗拆解
 
 </details>
 
+读到这里，可以试着回答：缓存条目的上限是多少，满了以后谁先被换出？
+
+<details>
+<summary>答案与解析</summary>
+
+上限是 5 条，满了以后最旧的记录先被换出，缓存才不会越存越大。
+
+</details>
+
 ### 2.3 生成
 
 ```python
@@ -251,7 +272,7 @@ def cache_put(key, value):
     CACHE[key] = value
 ```
 
-## 3. 实测数据
+## 3. 实测数据：缓存把命中率拉高、时延压低
 
 | 配置 | 命中率 | 时延 |
 | :-- | --: | --: |
@@ -267,11 +288,11 @@ def cache_put(key, value):
 *图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*
 来源：合成作者 2024 [1] 原文图 2，CC BY 4.0
 
-## 4. 局限与争议
+## 4. 局限：长对话没验证，段落少重复时没收益
 
 作者只评测了单轮长度不超过 512 token 的对话，长对话上的表现尚未验证。这种设计在段落几乎不重复的场景里可能没有收益。除非业务里重复段落占比很高，否则不宜先上缓存。截至 2024 年 6 月，官方仓库还没有发布新版本。命中率约为基线的 3 倍（≈ 62% 对 20%），仅在论文的评测集上成立，绝对数值为 120 毫秒降到 83 毫秒。本节要点已写入答案键。
 
-## 5. 自测题
+## 5. 用户自测与费曼研讨套件
 
 1. 一段文字要在几轮内重复出现才会进入缓存？（答案：最近 3 轮）
 2. 缓存条目的上限是多少？（答案：5 条）
@@ -420,9 +441,10 @@ def pending_md() -> str:
     return "\n".join([row(["K#", "位置", "句子", "出处定位"])] + [pending_row(k, K_ROWS[k]) for k in sorted(K_ROWS)]) + "\n"
 
 
-def progress_md(sha: str, name: str = NOTE_NAME) -> str:
-    """进度清单：FP-04 要求基线 sha256 在这里登记。"""
-    return f"# 进度清单\n\n- [x] Phase 4 快照 draft/{name} sha256 {sha}\n"
+def progress_md(sha: str, name: str = NOTE_NAME, cov: str = "") -> str:
+    """进度清单：FP-04 要求基线 sha256 在这里登记；cov 是 SR-01 输出的 COV FROZEN 行，SR-04 靠它判断冻结件缺失是 ABORT 还是 COV NOFREEZE。"""
+    head = f"- [x] Phase 0 覆盖表冻结 cov-frozen.txt {cov}\n" if cov else ""
+    return f"# 进度清单\n\n{head}- [x] Phase 4 快照 draft/{name} sha256 {sha}\n"
 
 
 def sources_md(sha: dict) -> str:
@@ -440,9 +462,9 @@ def sources_md(sha: dict) -> str:
     lines += [row(list(V_HEAD))] + [v_row(v) for v in sorted(V_ROWS)]
     # 回执行照 source-reading §3 模板：§9 的 WORDS、COUNTS、COVERAGE 三行原样粘贴，COVERAGE 行末加首轮三项。数字是干净夹具上手抄的回执占位，
     # 没有脚本读它（SR-04 的 rc() 只读对账回执里的 K、V、L 行），不作断言依据；草稿或回执改动后要手动同步
-    lines += ["WORDS: 草稿 749 / 上限 6000 / 余量 5251"
+    lines += ["WORDS: 草稿 749 / 上限 10000 / 余量 9251"
               " · COUNTS 不支持 0 / 部分 0 / 限定丢失 0 / 失真 0 / 照搬 0 / 时效无日期 0 / 摘录/数字未命中 0 / 局限未映射 0 / 回执 8 行"
-              " · COVERAGE: 进对账 7 / 漏写 0 / 部分 0 / 失真 0 / 不讲 1（其中对账期改判 0）/ 未闭合 0 / 首轮 漏写 0 部分 0 失真 0"
+              " · COVERAGE: 进对账 8 / 漏写 0 / 部分 0 / 失真 0 / 不讲 1（其中对账期改判 0）/ 未闭合 0 / 首轮 漏写 0 部分 0 失真 0"
               " · 核验方式 独立核验 · Read 复核 不适用 · 复用检测 同语种", ""]
     return "\n".join(lines)
 
@@ -501,9 +523,11 @@ def main(argv=None) -> int:
         return 2
     out = Path(args.out).resolve()
     clean, marker, fp07 = out / "fixtures" / "clean", out / "fixtures" / "clean.fingerprint", out / "FP-07.sh"
-    if not fp07.is_file():
-        print(f"ABORT: 缺 {fp07}，先跑 extract（夹具的 polish/lay 由 FP-07 在夹具上生成）", file=sys.stderr)
-        return 2
+    sr01 = out / "SR-01.sh"
+    for need, why in ((fp07, "夹具的 polish/lay 由 FP-07 在夹具上生成"), (sr01, "夹具的覆盖表冻结件由 SR-01 在夹具上生成")):
+        if not need.is_file():
+            print(f"ABORT: 缺 {need}，先跑 extract（{why}）", file=sys.stderr)
+            return 2
     clean.parent.mkdir(parents=True, exist_ok=True)
     reclaim(clean, marker)
     clean.mkdir()
@@ -516,7 +540,7 @@ def main(argv=None) -> int:
         "doc/other.md": OTHER_MD, "doc/README.md": README_MD, "doc/research/map.md": MAP_MD,
         "doc/.archive/old.md": ARCHIVE_MD, "ext/legacy.md": LEGACY_MD,
         "lab/polish/lay/answer-open.md": ANSWER_OPEN, "lab/polish/lay/answer-listen.md": ANSWER_LISTEN,
-        "lab/pending.md": pending_md(),
+        "lab/pending.md": pending_md(), f"lab/draft/first.md": DRAFT_MD,
     }
     sha = {sid: hashlib.sha256(files[f"lab/sources/{sid}.txt"].encode("utf-8")).hexdigest() for sid in ("S0", "S1", "S2")}
     files["lab/sources.md"] = sources_md(sha)
@@ -528,6 +552,16 @@ def main(argv=None) -> int:
         (clean / rel).write_bytes(text.encode("utf-8"))
     (clean / "doc" / "linked").symlink_to("../ext")
     print(f"写入 {clean}：{len(files)} 个文件 + 符号链接 doc/linked -> ../ext")
+
+    # Phase 0 出口：SR-01 首跑写覆盖表冻结件并输出 COV FROZEN 行，行文登记进 progress.md（SR-04 的冻结比对与「登记而缺件即 ABORT」都靠它）
+    env1 = {"PATH": args.path, "HOME": str(clean), "GL_L": str(clean / "lab"), "GL_T": "md", "GL_R": str(clean / "orig" / "paper.md"), "GL_E": END_MARK}
+    res1 = subprocess.run(["/bin/bash", str(sr01)], cwd=clean, env=env1, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60)
+    frozen = re.search(r"^(COV FROZEN: \d+ 行 sha256=[0-9a-f]{64})$", res1.stdout, re.M)
+    if res1.returncode != 0 or not frozen or "UNIT MISS: 0" not in res1.stdout or not (clean / "lab" / "cov-frozen.txt").is_file():
+        print("ABORT: SR-01 在夹具上未写出覆盖表冻结件\n" + res1.stdout[-600:] + res1.stderr[-300:], file=sys.stderr)
+        return 1
+    print("SR-01（在夹具上生成覆盖表冻结件）：" + frozen.group(1))
+    (clean / "lab" / "progress.md").write_bytes(progress_md(draft_sha, cov=frozen.group(1)).encode("utf-8"))
 
     env = {"PATH": args.path, "HOME": str(clean), "GL_L": str(clean / "lab"), "GL_F": str(clean / "doc" / NOTE_NAME)}
     res = subprocess.run(["/bin/bash", str(fp07)], cwd=clean, env=env, capture_output=True, text=True,
