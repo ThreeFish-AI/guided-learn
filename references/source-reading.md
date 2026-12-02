@@ -161,17 +161,17 @@ L=<lab 目录>; F=<docs 下精读笔记>; M="$L/sources.md"
 P='[0-9]|倍|导致|使得|因此|证明|证实|所有|任何|总是|一定|必然|从不|普遍|优于|更快|更慢|更少|更多|应该|应当|建议|务必|目前|当前|现在|最新|截至|主流|已经|仍然|大于|小于|多于|少于|高于|低于|超过|不足|远超|百分之|一年|一成|一半|(两|二|三|四|五|六|七|八|九|十|百|千|万|亿)(年|成|个|条|次|层|轮|处|种|档)'
 awk -v P="$P" '/^[[:space:]]*(```|~~~)/{f=!f; next} f || /^#/ {next} { s = $0; gsub(/[[][0-9][0-9, -]*[]]|§[0-9.]+|[]][(][^)]*[)]|^[[:space:]]*[0-9]+[.)] /, "", s)
   n = split(s, a, /(。|！|？|；)/); for (i = 1; i <= n; i++) if (a[i] ~ P) printf "%d\t%s\n", NR, a[i] }' "$F" > "$L/pending.auto"
-# 2 摘录命中与计数：出处定位取首个 S# 与 `+` 后 S# 逐锚路由（多锚点联合定位行），摘录按步骤 2 格式以 `；` 分段、跳过纯省略号段，逐段先按原文对所标锚点任一命中，不中且段首 `S#：` 属所标锚点时剥前缀只对该锚点命中；段内省略号 …/... 两侧子片段须在同一快照按序命中，数字对全部命中段并集核对；快照与摘录双侧同步归一——剥提取器残留 `**` 字节、U+2000–U+200A 系与 U+00A0/U+202F/U+205F/U+3000 空格折单空格（arXiv HTML/LaTeXML 快照形态；BSD sed 高位字节区间不可靠，故逐字符枚举）
+# 2 摘录命中与计数：出处定位取首个 S# 与 `+` 后 S# 逐锚路由（多锚点联合定位行），摘录按步骤 2 格式以 `；` 分段、跳过纯省略号段，逐段先按原文对所标锚点任一命中，不中且段首 `S#：` 属所标锚点时剥前缀只对该锚点命中；段内省略号 …/... 两侧子片段须在同一快照按序命中，数字对全部命中段并集核对；快照与摘录双侧同步归一——剥提取器残留 `**` 字节、U+2000–U+200A 系与 U+00A0/U+202F/U+205F/U+3000 空格折单空格（arXiv HTML/LaTeXML 快照形态；BSD sed 高位字节区间不可靠，故逐字符枚举）；锚点名正则 `A` 兼收连字符后缀的辅助快照（如 `S0-figs` 对应 `sources/S0-figs.txt`），出处定位首锚、`+` 后锚与段首 `S#：` 前缀三处同用 `A`（条件：执行者为图面目检转录等另存带后缀的辅助快照，并在出处定位或段首前缀点名它；做法：按完整锚点名路由到同名的 `sources/<锚点名>.txt`，不落到去后缀的主快照；坑位：三处正则写法不一致时首锚截出 `S0` 而段首取不到前缀，逐字出自辅助快照的摘录按主快照命中失败，报假 EXCERPT MISS）
 rc() { awk -v k="$1" '/^## 对账回执/{f=1; next} /^## /{f=0} f && $0 ~ "^[|] *" k "[0-9]"' "$M"; }
 nrm() { tr -d '\000' | sed $'s/\\*\\*//g; s/\\xc2\\xa0/ /g; s/\\xe2\\x80\\x80/ /g; s/\\xe2\\x80\\x81/ /g; s/\\xe2\\x80\\x82/ /g; s/\\xe2\\x80\\x83/ /g; s/\\xe2\\x80\\x84/ /g; s/\\xe2\\x80\\x85/ /g; s/\\xe2\\x80\\x86/ /g; s/\\xe2\\x80\\x87/ /g; s/\\xe2\\x80\\x88/ /g; s/\\xe2\\x80\\x89/ /g; s/\\xe2\\x80\\x8a/ /g; s/\\xe2\\x80\\xaf/ /g; s/\\xe2\\x81\\x9f/ /g; s/\\xe3\\x80\\x80/ /g' | tr -s '[:space:]' ' '; }
 hit() { for c in $1; do nrm < "$L/sources/$c.txt" | G="$(printf '%s' "$2" | nrm)" awk '{ t = t $0 } END { n = split(ENVIRON["G"], a, /\.\.\.|…/); p = 1; k = 0
   for (i = 1; i <= n; i++) { gsub(/^ | $/, "", a[i]); if (a[i] == "") continue; j = index(substr(t, p), a[i]); if (!j) exit 1; p += j - 1 + length(a[i]); k++ } exit !k }' && return 0; done; return 1; }
-m=0; while IFS='|' read -r _ id _ s loc _ _ _ _ _ ex _; do
-  srcs=$({ printf '%s' "$loc" | command grep -oE 'S[0-9]+' | head -n 1; printf '%s' "$loc" | command grep -oE '(\+|＋) *S[0-9]+' | command grep -oE 'S[0-9]+'; } | awk '!x[$0]++' | tr '\n' ' '); [ -n "$srcs" ] || continue
+A='S[0-9]+(-[A-Za-z0-9]+)*'; m=0; while IFS='|' read -r _ id _ s loc _ _ _ _ _ ex _; do
+  srcs=$({ printf '%s' "$loc" | command grep -oE "$A" | head -n 1; printf '%s' "$loc" | command grep -oE "(\+|＋) *$A" | command grep -oE "$A"; } | awk '!x[$0]++' | tr '\n' ' '); [ -n "$srcs" ] || continue
   ok=1; uu=''
   while IFS= read -r g; do
     g=$(printf '%s' "$g" | sed -E 's/^ //; s/ $//'); [ -n "$(printf '%s' "$g" | sed 's/\.\.\.//g; s/…//g; s/ //g')" ] || continue
-    r=$(printf '%s' "$g" | sed -nE 's/^(S[0-9]+)(:|：).*/\1/p')
+    r=$(printf '%s' "$g" | sed -nE "s/^($A)(:|：).*/\1/p")
     hit "$srcs" "$g" || { case " $srcs" in *" ${r:-_} "*) g=$(printf '%s' "$g" | sed -E "s/^$r(:|：) ?//"); hit "$r" "$g" ;; *) false ;; esac; } || ok=0
     uu="$uu$(printf '%s' "$g" | awk '{ gsub(/\.\.\.|…/, " "); print }') "
   done < <(printf '%s' "$ex" | tr -s '[:space:]' ' ' | awk '{ gsub(/；/, "\n"); print }')
