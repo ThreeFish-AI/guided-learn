@@ -622,7 +622,13 @@ while IFS= read -r raw; do
     p=${dest%%#*}; a=${dest#*#}
     [ -z "$p" ] && tgt="$F" || tgt="$(dirname "$F")/$p"
     [ -n "$why" ] || [ -f "$tgt" ] || why="被链接的文档不存在"
-    [ -n "$why" ] || { slugs "$tgt" | command grep -qxF -- "$a" || why="目标标题不存在或写法不同"; }
+    # 行号锚（#L<n> / #L<n>-L<m>，源码等文件的 GitHub 行定位，slug 集对它恒空）：目标存在且 1 ≤ 起 ≤ 止 ≤ 目标行数即过，越界、倒置或起行为 0 照报 MISS；行数按 awk NR 计（末行无换行符也算一行，wc -l 会少一），目标不存在时沿用上一行的报缺
+    if [ -z "$why" ] && printf '%s\n' "$a" | command grep -qE '^L[0-9]+(-L[0-9]+)?$'; then
+      la_s=${a#L}; case "$la_s" in *-L*) la_e=${la_s#*-L}; la_s=${la_s%-L*};; *) la_e=$la_s;; esac; la_n=$(awk 'END{print NR}' "$tgt")
+      [ "$la_s" -ge 1 ] && [ "$la_s" -le "$la_e" ] && [ "$la_e" -le "$la_n" ] || why="行号锚越界、倒置或起行为 0"
+    else
+      [ -n "$why" ] || { slugs "$tgt" | command grep -qxF -- "$a" || why="目标标题不存在或写法不同"; }
+    fi
   fi
   [ -z "$why" ] || { echo "ANCHOR MISS: $raw（$why）"; miss=$((miss + 1)); }
 done < <(links "$F")
