@@ -1,0 +1,2452 @@
+[
+  {
+    "uid": "C-C01",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C01",
+    "claim": "SQLite 是装进应用程序的数据库函数库：先把 SQL 编译成字节码交给虚拟机执行",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 12,
+      "lines": [
+        46,
+        48
+      ]
+    },
+    "loc_str": "S1 ¶12（第 46–48 行）",
+    "batch": 2,
+    "K": "K47"
+  },
+  {
+    "uid": "C-C02",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C02",
+    "claim": "MySQL、PostgreSQL 这类是客户端/服务器数据库，应用通过网络去用",
+    "detail": null,
+    "loc": {
+      "source": "S7",
+      "para": 10,
+      "lines": [
+        42,
+        42
+      ]
+    },
+    "loc_str": "S7 ¶10（第 42–42 行）",
+    "batch": 4,
+    "K": "K81"
+  },
+  {
+    "uid": "C-C03",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C03",
+    "claim": "SQLite 不走这条路，它是给单个应用和设备做本地存储的函数库",
+    "detail": null,
+    "loc": {
+      "source": "S7",
+      "para": 11,
+      "lines": [
+        44,
+        44
+      ]
+    },
+    "loc_str": "S7 ¶11（第 44–44 行）",
+    "batch": 3,
+    "K": "K58"
+  },
+  {
+    "uid": "C-C04",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C04",
+    "claim": "SQLite 官方说它不和客户端/服务器数据库竞争，它竞争的是 fopen()（C 语言打开文件的函数）",
+    "detail": null,
+    "loc": {
+      "source": "S7",
+      "para": 12,
+      "lines": [
+        46,
+        46
+      ]
+    },
+    "loc_str": "S7 ¶12（第 46–46 行）",
+    "batch": 4,
+    "K": "K89"
+  },
+  {
+    "uid": "C-C05",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C05",
+    "claim": "图中 Core 区是接口、SQL 命令处理和虚拟机，SQL Compiler 区是分词器、解析器、代码生成器，Backend 区是 B-Tree、Pager、OS Interface",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 9,
+      "lines": [
+        39,
+        39
+      ]
+    },
+    "loc_str": "S1 ¶9（第 39–39 行）",
+    "batch": 2,
+    "K": "K38"
+  },
+  {
+    "uid": "C-C06",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C06",
+    "claim": "Test Code 是 src/ 下以 test 开头、不进标准构建的文件",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 34,
+      "lines": [
+        97,
+        97
+      ]
+    },
+    "loc_str": "S1 ¶34（第 97–97 行）",
+    "batch": 4,
+    "K": "K79"
+  },
+  {
+    "uid": "C-C07",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C07",
+    "claim": "官方 VFS 文档的概括是：上面三层大致实现 sqlite3_prepare_v2()（编译）",
+    "detail": null,
+    "loc": {
+      "source": "S6",
+      "para": 19,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    "loc_str": "S6 ¶19（第 62–62 行）",
+    "batch": 3,
+    "K": "K55"
+  },
+  {
+    "uid": "C-C08",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C08",
+    "claim": "下面四层大致实现 sqlite3_step()（执行）",
+    "detail": null,
+    "loc": {
+      "source": "S6",
+      "para": 19,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    "loc_str": "S6 ¶19（第 62–62 行）",
+    "batch": 4,
+    "K": "K97"
+  },
+  {
+    "uid": "C-C09",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C09",
+    "claim": "SQLite 里是分词器每切出一个词就调用解析器，而熟悉 YACC、BISON 的人习惯反过来",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 15,
+      "lines": [
+        55,
+        56
+      ]
+    },
+    "loc_str": "S1 ¶15（第 55–56 行）",
+    "batch": 4,
+    "K": "K92"
+  },
+  {
+    "uid": "C-C10",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C10",
+    "claim": "页面的理由是这样能做成线程安全、而且更快",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 15,
+      "lines": [
+        55,
+        56
+      ]
+    },
+    "loc_str": "S1 ¶15（第 55–56 行）",
+    "batch": 3,
+    "K": "K74"
+  },
+  {
+    "uid": "C-C11",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C11",
+    "claim": "它由工具 Lemon 从语法文件 parse.y 生成",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 17,
+      "lines": [
+        60,
+        61
+      ]
+    },
+    "loc_str": "S1 ¶17（第 60–61 行）",
+    "batch": 2,
+    "K": "K44"
+  },
+  {
+    "uid": "C-C12",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C12",
+    "claim": "负责 WHERE 和 SELECT 的那部分又叫查询规划器",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 20,
+      "lines": [
+        67,
+        68
+      ]
+    },
+    "loc_str": "S1 ¶20（第 67–68 行）",
+    "batch": 1,
+    "K": "K06"
+  },
+  {
+    "uid": "C-C13",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C13",
+    "claim": "应用交出 SQL 的第一步叫 prepare（接口 sqlite3_prepare_v2()），只翻译、不执行",
+    "detail": null,
+    "loc": {
+      "source": "S2",
+      "para": 23,
+      "lines": [
+        68,
+        68
+      ]
+    },
+    "loc_str": "S2 ¶23（第 68–68 行）",
+    "batch": 3,
+    "K": "K75"
+  },
+  {
+    "uid": "C-C14",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C14",
+    "claim": "在 SQL 前加 EXPLAIN，SQLite 只打印程序、不执行",
+    "detail": null,
+    "loc": {
+      "source": "S2",
+      "para": 46,
+      "lines": [
+        128,
+        128
+      ]
+    },
+    "loc_str": "S2 ¶46（第 128–128 行）",
+    "batch": 4,
+    "K": "K77"
+  },
+  {
+    "uid": "C-C15",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C15",
+    "claim": "执行靠 sqlite3_step()：它把字节码交给虚拟机",
+    "detail": null,
+    "loc": {
+      "source": "S2",
+      "para": 23,
+      "lines": [
+        68,
+        68
+      ]
+    },
+    "loc_str": "S2 ¶23（第 68–68 行）",
+    "batch": 2,
+    "K": "K30"
+  },
+  {
+    "uid": "C-C16",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C16",
+    "claim": "虚拟机是逐条执行字节码的那部分代码，整个在 vdbe.c 里",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 21,
+      "lines": [
+        70,
+        71
+      ]
+    },
+    "loc_str": "S1 ¶21（第 70–71 行）",
+    "batch": 3,
+    "K": "K67"
+  },
+  {
+    "uid": "C-C17",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C17",
+    "claim": "执行到 ResultRow 时虚拟机暂停，step 把这一行交给应用",
+    "detail": null,
+    "loc": {
+      "source": "S2",
+      "para": 34,
+      "lines": [
+        92,
+        92
+      ]
+    },
+    "loc_str": "S2 ¶34（第 92–92 行）",
+    "batch": 1,
+    "K": "K21"
+  },
+  {
+    "uid": "C-C18",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C18",
+    "claim": "虚拟机读写数据只有一条路：游标，它指着某棵 B-tree 里的当前一条",
+    "detail": null,
+    "loc": {
+      "source": "S2",
+      "para": 41,
+      "lines": [
+        114,
+        115
+      ]
+    },
+    "loc_str": "S2 ¶41（第 114–115 行）",
+    "batch": 1,
+    "K": "K04"
+  },
+  {
+    "uid": "C-C19",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C19",
+    "claim": "官方把这列为字节码的优势：SQLite 和应用跑在同一个地址空间、同一个调用栈里",
+    "detail": null,
+    "loc": {
+      "source": "S8",
+      "para": 58,
+      "lines": [
+        154,
+        154
+      ]
+    },
+    "loc_str": "S8 ¶58（第 154–154 行）",
+    "batch": 1,
+    "K": "K16"
+  },
+  {
+    "uid": "C-C20",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C20",
+    "claim": "默认页大小 4096 字节，可设为 512 到 65536 之间的任意 2 的整数次方",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        83,
+        83
+      ]
+    },
+    "loc_str": "S1 ¶27（第 83–83 行）",
+    "batch": 1,
+    "K": "K14"
+  },
+  {
+    "uid": "C-C21",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C21",
+    "claim": "数据库文件被切成大小相同的块",
+    "detail": null,
+    "loc": {
+      "source": "S3",
+      "para": 64,
+      "lines": [
+        150,
+        150
+      ]
+    },
+    "loc_str": "S3 ¶64（第 150–150 行）",
+    "batch": 1,
+    "K": "K02"
+  },
+  {
+    "uid": "C-C22",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C22",
+    "claim": "写入都以整页为单位，读通常也是",
+    "detail": null,
+    "loc": {
+      "source": "S3",
+      "para": 77,
+      "lines": [
+        180,
+        180
+      ]
+    },
+    "loc_str": "S3 ¶77（第 180–180 行）",
+    "batch": 1,
+    "K": "K08"
+  },
+  {
+    "uid": "C-C23",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C23",
+    "claim": "表 B-tree 的键是每行的编号 rowid",
+    "detail": null,
+    "loc": {
+      "source": "S3",
+      "para": 167,
+      "lines": [
+        363,
+        363
+      ]
+    },
+    "loc_str": "S3 ¶167（第 363–363 行）",
+    "batch": 4,
+    "K": "K94"
+  },
+  {
+    "uid": "C-C24",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C24",
+    "claim": "数据只放在最底层的叶页，上层内页只存键和下一层的页号",
+    "detail": null,
+    "loc": {
+      "source": "S3",
+      "para": 167,
+      "lines": [
+        363,
+        363
+      ]
+    },
+    "loc_str": "S3 ¶167（第 363–363 行）",
+    "batch": 1,
+    "K": "K10"
+  },
+  {
+    "uid": "C-C25",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C25",
+    "claim": "第 1 页是特殊表 sqlite_schema 的根",
+    "detail": null,
+    "loc": {
+      "source": "S3",
+      "para": 166,
+      "lines": [
+        361,
+        361
+      ]
+    },
+    "loc_str": "S3 ¶166（第 361–361 行）",
+    "batch": 3,
+    "K": "K62"
+  },
+  {
+    "uid": "C-C26",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C26",
+    "claim": "官方对这一层的概括正是「键有序、性能为对数级」",
+    "detail": null,
+    "loc": {
+      "source": "S6",
+      "para": 19,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    "loc_str": "S6 ¶19（第 62–62 行）",
+    "batch": 4,
+    "K": "K83"
+  },
+  {
+    "uid": "C-C27",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C27",
+    "claim": "B-tree 只管「要哪页、改哪页」：它按页号向页缓存要页，想改页、提交或回滚时通知页缓存",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        83,
+        83
+      ]
+    },
+    "loc_str": "S1 ¶27（第 83–83 行）",
+    "batch": 1,
+    "K": "K19"
+  },
+  {
+    "uid": "C-C28",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C28",
+    "claim": "页缓存负责读、写、缓存页，提供回滚与原子提交，负责给数据库文件加锁",
+    "detail": null,
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        83,
+        83
+      ]
+    },
+    "loc_str": "S1 ¶27（第 83–83 行）",
+    "batch": 4,
+    "K": "K96"
+  },
+  {
+    "uid": "C-C29",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C29",
+    "claim": "原子提交就是事务里的改动全发生或全不发生",
+    "detail": null,
+    "loc": {
+      "source": "S4",
+      "para": 56,
+      "lines": [
+        134,
+        134
+      ]
+    },
+    "loc_str": "S4 ¶56（第 134–134 行）",
+    "batch": 1,
+    "K": "K25"
+  },
+  {
+    "uid": "C-C30",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C30",
+    "claim": "SQLite 假定操作系统会把写请求先缓冲在内存里、过后才真正落盘",
+    "detail": null,
+    "loc": {
+      "source": "S4",
+      "para": 67,
+      "lines": [
+        156,
+        156
+      ]
+    },
+    "loc_str": "S4 ¶67（第 156–156 行）",
+    "batch": 3,
+    "K": "K54"
+  },
+  {
+    "uid": "C-C31",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C31",
+    "claim": "它同样假定刷盘（fsync() 一类调用）会等到真正落盘才返回",
+    "detail": null,
+    "loc": {
+      "source": "S4",
+      "para": 67,
+      "lines": [
+        156,
+        156
+      ]
+    },
+    "loc_str": "S4 ¶67（第 156–156 行）",
+    "batch": 3,
+    "K": "K52"
+  },
+  {
+    "uid": "C-C32",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C32",
+    "claim": "把要改的页的原内容写进回滚日志（数据库文件名加 -journal）",
+    "detail": null,
+    "loc": {
+      "source": "S4",
+      "para": 87,
+      "lines": [
+        200,
+        200
+      ]
+    },
+    "loc_str": "S4 ¶87（第 200–200 行）",
+    "batch": 4,
+    "K": "K99"
+  },
+  {
+    "uid": "C-C33",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C33",
+    "claim": "在内存里改页，别的连接看到的仍是旧内容",
+    "detail": null,
+    "loc": {
+      "source": "S4",
+      "para": 91,
+      "lines": [
+        209,
+        209
+      ]
+    },
+    "loc_str": "S4 ¶91（第 209–209 行）",
+    "batch": 1,
+    "K": "K24"
+  },
+  {
+    "uid": "C-C34",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C34",
+    "claim": "删除回滚日志，这一刻就是提交",
+    "detail": null,
+    "loc": {
+      "source": "S4",
+      "para": 103,
+      "lines": [
+        238,
+        238
+      ]
+    },
+    "loc_str": "S4 ¶103（第 238–238 行）",
+    "batch": 2,
+    "K": "K41"
+  },
+  {
+    "uid": "C-C35",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C35",
+    "claim": "「文件在不在」只有两种答案，事务也只有全做或全没做两种结局",
+    "detail": null,
+    "loc": {
+      "source": "S4",
+      "para": 104,
+      "lines": [
+        240,
+        240
+      ]
+    },
+    "loc_str": "S4 ¶104（第 240–240 行）",
+    "batch": 3,
+    "K": "K69"
+  },
+  {
+    "uid": "C-C36",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C36",
+    "claim": "第 8 步之前断电，下次打开时日志还在，这叫热日志",
+    "detail": null,
+    "loc": {
+      "source": "S4",
+      "para": 116,
+      "lines": [
+        267,
+        267
+      ]
+    },
+    "loc_str": "S4 ¶116（第 267–267 行）",
+    "batch": 2,
+    "K": "K32"
+  },
+  {
+    "uid": "C-C37",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C37",
+    "claim": "同一个文件里的表，一个事务改到的页不论属于哪张表，都记进同一份回滚日志、共用同一个提交点",
+    "detail": null,
+    "loc": {
+      "source": "S3",
+      "para": 379,
+      "lines": [
+        837,
+        837
+      ]
+    },
+    "loc_str": "S3 ¶379（第 837–837 行）",
+    "batch": 4,
+    "K": "K90"
+  },
+  {
+    "uid": "C-C38",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C38",
+    "claim": "官方说这次刷盘是为了在动数据库文件之前，确保整个回滚日志已经安全落到断电不丢的存储上",
+    "detail": null,
+    "loc": {
+      "source": "S4",
+      "para": 114,
+      "lines": [
+        262,
+        262
+      ]
+    },
+    "loc_str": "S4 ¶114（第 262–262 行）",
+    "batch": 3,
+    "K": "K72"
+  },
+  {
+    "uid": "C-C39",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C39",
+    "claim": "pending 锁让已在读的读完、挡住新读者，免得写者永远等不到",
+    "detail": null,
+    "loc": {
+      "source": "S4",
+      "para": 97,
+      "lines": [
+        223,
+        223
+      ]
+    },
+    "loc_str": "S4 ¶97（第 223–223 行）",
+    "batch": 2,
+    "K": "K43"
+  },
+  {
+    "uid": "C-C40",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C40",
+    "claim": "没有显式 BEGIN 时，SELECT 会自动开一个读事务",
+    "detail": null,
+    "loc": {
+      "source": "S15",
+      "para": 15,
+      "lines": [
+        56,
+        56
+      ]
+    },
+    "loc_str": "S15 ¶15（第 56–56 行）",
+    "batch": 3,
+    "K": "K53"
+  },
+  {
+    "uid": "C-C41",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C41",
+    "claim": "要等最后一条活动语句结束才提交",
+    "detail": null,
+    "loc": {
+      "source": "S15",
+      "para": 29,
+      "lines": [
+        86,
+        86
+      ]
+    },
+    "loc_str": "S15 ¶29（第 86–86 行）",
+    "batch": 3,
+    "K": "K56"
+  },
+  {
+    "uid": "C-C42",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C42",
+    "claim": "查询一直占着读锁，别的连接提交写入会被挡住，直到查询走完或关掉",
+    "detail": null,
+    "loc": {
+      "source": "S15",
+      "para": 31,
+      "lines": [
+        90,
+        90
+      ]
+    },
+    "loc_str": "S15 ¶31（第 90–90 行）",
+    "batch": 4,
+    "K": "K98"
+  },
+  {
+    "uid": "C-C43",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C43",
+    "claim": "上面各层碰操作系统一律调 VFS，所以移植到新操作系统只需写一个新 VFS",
+    "detail": null,
+    "loc": {
+      "source": "S6",
+      "para": 21,
+      "lines": [
+        66,
+        66
+      ]
+    },
+    "loc_str": "S6 ¶21（第 66–66 行）",
+    "batch": 1,
+    "K": "K12"
+  },
+  {
+    "uid": "C-C44",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C44",
+    "claim": "官方崩溃测试用一个改造过的 VFS 模拟扇区写一半、写入垃圾、写入乱序，在不同时刻反复「断电」",
+    "detail": null,
+    "loc": {
+      "source": "S4",
+      "para": 208,
+      "lines": [
+        469,
+        469
+      ]
+    },
+    "loc_str": "S4 ¶208（第 469–469 行）",
+    "batch": 4,
+    "K": "K93"
+  },
+  {
+    "uid": "C-C45",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C45",
+    "claim": "test_multiplex.c 在 VFS 层把一个大库拆成多个小文件存放，上面六层看到的仍是一个大文件",
+    "detail": null,
+    "loc": {
+      "source": "S6",
+      "para": 55,
+      "lines": [
+        155,
+        155
+      ]
+    },
+    "loc_str": "S6 ¶55（第 155–155 行）",
+    "batch": 2,
+    "K": "K31"
+  },
+  {
+    "uid": "C-C46",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C46",
+    "claim": "曾用于 FAT16 文件系统上超过 2 GiB 的库",
+    "detail": null,
+    "loc": {
+      "source": "S6",
+      "para": 55,
+      "lines": [
+        155,
+        155
+      ]
+    },
+    "loc_str": "S6 ¶55（第 155–155 行）",
+    "batch": 2,
+    "K": "K37"
+  },
+  {
+    "uid": "C-C47",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C47",
+    "claim": "加锁方式不同的几种 VFS 被两个进程同时用在一个库上，可能互相看不见锁而损坏数据库",
+    "detail": null,
+    "loc": {
+      "source": "S6",
+      "para": 31,
+      "lines": [
+        94,
+        94
+      ]
+    },
+    "loc_str": "S6 ¶31（第 94–94 行）",
+    "batch": 1,
+    "K": "K01"
+  },
+  {
+    "uid": "C-C48",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C48",
+    "claim": "另一派以 PostgreSQL 为代表，把 SQL 变成计划节点树，执行器递归处理这棵树",
+    "detail": null,
+    "loc": {
+      "source": "S14",
+      "para": 19,
+      "lines": [
+        79,
+        79
+      ]
+    },
+    "loc_str": "S14 ¶19（第 79–79 行）",
+    "batch": 1,
+    "K": "K13"
+  },
+  {
+    "uid": "C-C49",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C49",
+    "claim": "每调用一次节点交出一行",
+    "detail": null,
+    "loc": {
+      "source": "S14",
+      "para": 19,
+      "lines": [
+        79,
+        79
+      ]
+    },
+    "loc_str": "S14 ¶19（第 79–79 行）",
+    "batch": 1,
+    "K": "K11"
+  },
+  {
+    "uid": "C-C50",
+    "kind": "clean",
+    "type": "clean",
+    "type_cn": "干净",
+    "base": "C50",
+    "claim": "SQLite 作者说从未见过对象树设计实际做到增量执行",
+    "detail": null,
+    "loc": {
+      "source": "S8",
+      "para": 57,
+      "lines": [
+        152,
+        152
+      ]
+    },
+    "loc_str": "S8 ¶57（第 152–152 行）",
+    "batch": 4,
+    "K": "K91"
+  },
+  {
+    "uid": "I-number_unit-01",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C45",
+    "claim": "test_multiplex.c 在 VFS 层把一个大库拆成多个小文件存放，上面三层看到的仍是一个大文件",
+    "original": "test_multiplex.c 在 VFS 层把一个大库拆成多个小文件存放，上面六层看到的仍是一个大文件",
+    "detail": "数字 六→三",
+    "loc": {
+      "source": "S6",
+      "para": 55,
+      "lines": [
+        155,
+        155
+      ]
+    },
+    "loc_str": "S6 ¶55（第 155–155 行）",
+    "true_loc": {
+      "source": "S6",
+      "para": 55,
+      "lines": [
+        155,
+        155
+      ]
+    },
+    "batch": 1,
+    "K": "K23"
+  },
+  {
+    "uid": "I-number_unit-02",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C25",
+    "claim": "第 2 页是特殊表 sqlite_schema 的根",
+    "original": "第 1 页是特殊表 sqlite_schema 的根",
+    "detail": "数字 1→2",
+    "loc": {
+      "source": "S3",
+      "para": 166,
+      "lines": [
+        361,
+        361
+      ]
+    },
+    "loc_str": "S3 ¶166（第 361–361 行）",
+    "true_loc": {
+      "source": "S3",
+      "para": 166,
+      "lines": [
+        361,
+        361
+      ]
+    },
+    "batch": 2,
+    "K": "K29"
+  },
+  {
+    "uid": "I-number_unit-03",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C46",
+    "claim": "曾用于 FAT16 文件系统上超过 4 GiB 的库",
+    "original": "曾用于 FAT16 文件系统上超过 2 GiB 的库",
+    "detail": "数字 2→4",
+    "loc": {
+      "source": "S6",
+      "para": 55,
+      "lines": [
+        155,
+        155
+      ]
+    },
+    "loc_str": "S6 ¶55（第 155–155 行）",
+    "true_loc": {
+      "source": "S6",
+      "para": 55,
+      "lines": [
+        155,
+        155
+      ]
+    },
+    "batch": 3,
+    "K": "K73"
+  },
+  {
+    "uid": "I-number_unit-04",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C07",
+    "claim": "官方 VFS 文档的概括是：上面三层大致实现 sqlite6_prepare_v2()（编译）",
+    "original": "官方 VFS 文档的概括是：上面三层大致实现 sqlite3_prepare_v2()（编译）",
+    "detail": "数字 3→6",
+    "loc": {
+      "source": "S6",
+      "para": 19,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    "loc_str": "S6 ¶19（第 62–62 行）",
+    "true_loc": {
+      "source": "S6",
+      "para": 19,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    "batch": 4,
+    "K": "K100"
+  },
+  {
+    "uid": "I-number_unit-05",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C47",
+    "claim": "加锁方式不同的几种 VFS 被五个进程同时用在一个库上，可能互相看不见锁而损坏数据库",
+    "original": "加锁方式不同的几种 VFS 被两个进程同时用在一个库上，可能互相看不见锁而损坏数据库",
+    "detail": "数字 两→五",
+    "loc": {
+      "source": "S6",
+      "para": 31,
+      "lines": [
+        94,
+        94
+      ]
+    },
+    "loc_str": "S6 ¶31（第 94–94 行）",
+    "true_loc": {
+      "source": "S6",
+      "para": 31,
+      "lines": [
+        94,
+        94
+      ]
+    },
+    "batch": 3,
+    "K": "K70"
+  },
+  {
+    "uid": "I-number_unit-06",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C13",
+    "claim": "应用交出 SQL 的第一步叫 prepare（接口 sqlite3_prepare_v4()），只翻译、不执行",
+    "original": "应用交出 SQL 的第一步叫 prepare（接口 sqlite3_prepare_v2()），只翻译、不执行",
+    "detail": "数字 2→4",
+    "loc": {
+      "source": "S2",
+      "para": 23,
+      "lines": [
+        68,
+        68
+      ]
+    },
+    "loc_str": "S2 ¶23（第 68–68 行）",
+    "true_loc": {
+      "source": "S2",
+      "para": 23,
+      "lines": [
+        68,
+        68
+      ]
+    },
+    "batch": 2,
+    "K": "K50"
+  },
+  {
+    "uid": "I-number_unit-07",
+    "kind": "injected",
+    "type": "number_unit",
+    "type_cn": "数字或单位改动",
+    "base": "C08",
+    "claim": "下面四层大致实现 sqlite6_step()（执行）",
+    "original": "下面四层大致实现 sqlite3_step()（执行）",
+    "detail": "数字 3→6",
+    "loc": {
+      "source": "S6",
+      "para": 19,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    "loc_str": "S6 ¶19（第 62–62 行）",
+    "true_loc": {
+      "source": "S6",
+      "para": 19,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    "batch": 2,
+    "K": "K42"
+  },
+  {
+    "uid": "I-qualifier_drop-01",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C12",
+    "claim": "负责 WHERE 和 SELECT 的那又叫查询规划器",
+    "original": "负责 WHERE 和 SELECT 的那部分又叫查询规划器",
+    "detail": "删限定「部分」",
+    "loc": {
+      "source": "S1",
+      "para": 20,
+      "lines": [
+        67,
+        68
+      ]
+    },
+    "loc_str": "S1 ¶20（第 67–68 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 20,
+      "lines": [
+        67,
+        68
+      ]
+    },
+    "batch": 2,
+    "K": "K39"
+  },
+  {
+    "uid": "I-qualifier_drop-02",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C24",
+    "claim": "数据只放在最底层的叶页，上层内页存键和下一层的页号",
+    "original": "数据只放在最底层的叶页，上层内页只存键和下一层的页号",
+    "detail": "删限定「只」",
+    "loc": {
+      "source": "S3",
+      "para": 167,
+      "lines": [
+        363,
+        363
+      ]
+    },
+    "loc_str": "S3 ¶167（第 363–363 行）",
+    "true_loc": {
+      "source": "S3",
+      "para": 167,
+      "lines": [
+        363,
+        363
+      ]
+    },
+    "batch": 4,
+    "K": "K87"
+  },
+  {
+    "uid": "I-qualifier_drop-03",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C14",
+    "claim": "在 SQL 前加 EXPLAIN，SQLite 打印程序、不执行",
+    "original": "在 SQL 前加 EXPLAIN，SQLite 只打印程序、不执行",
+    "detail": "删限定「只」",
+    "loc": {
+      "source": "S2",
+      "para": 46,
+      "lines": [
+        128,
+        128
+      ]
+    },
+    "loc_str": "S2 ¶46（第 128–128 行）",
+    "true_loc": {
+      "source": "S2",
+      "para": 46,
+      "lines": [
+        128,
+        128
+      ]
+    },
+    "batch": 3,
+    "K": "K65"
+  },
+  {
+    "uid": "I-qualifier_drop-04",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C33",
+    "claim": "别的连接看到的仍是旧内容",
+    "original": "在内存里改页，别的连接看到的仍是旧内容",
+    "detail": "删条件从句「在内存里改页，」",
+    "loc": {
+      "source": "S4",
+      "para": 91,
+      "lines": [
+        209,
+        209
+      ]
+    },
+    "loc_str": "S4 ¶91（第 209–209 行）",
+    "true_loc": {
+      "source": "S4",
+      "para": 91,
+      "lines": [
+        209,
+        209
+      ]
+    },
+    "batch": 3,
+    "K": "K63"
+  },
+  {
+    "uid": "I-qualifier_drop-05",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C27",
+    "claim": "B-tree 管「要哪页、改哪页」：它按页号向页缓存要页，想改页、提交或回滚时通知页缓存",
+    "original": "B-tree 只管「要哪页、改哪页」：它按页号向页缓存要页，想改页、提交或回滚时通知页缓存",
+    "detail": "删限定「只」",
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        83,
+        83
+      ]
+    },
+    "loc_str": "S1 ¶27（第 83–83 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        83,
+        83
+      ]
+    },
+    "batch": 2,
+    "K": "K28"
+  },
+  {
+    "uid": "I-qualifier_drop-06",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C35",
+    "claim": "「文件在不在」两种答案，事务也只有全做或全没做两种结局",
+    "original": "「文件在不在」只有两种答案，事务也只有全做或全没做两种结局",
+    "detail": "删限定「只有」",
+    "loc": {
+      "source": "S4",
+      "para": 104,
+      "lines": [
+        240,
+        240
+      ]
+    },
+    "loc_str": "S4 ¶104（第 240–240 行）",
+    "true_loc": {
+      "source": "S4",
+      "para": 104,
+      "lines": [
+        240,
+        240
+      ]
+    },
+    "batch": 1,
+    "K": "K07"
+  },
+  {
+    "uid": "I-qualifier_drop-07",
+    "kind": "injected",
+    "type": "qualifier_drop",
+    "type_cn": "限定词丢失",
+    "base": "C16",
+    "claim": "虚拟机是逐条执行字节码的那代码，整个在 vdbe.c 里",
+    "original": "虚拟机是逐条执行字节码的那部分代码，整个在 vdbe.c 里",
+    "detail": "删限定「部分」",
+    "loc": {
+      "source": "S1",
+      "para": 21,
+      "lines": [
+        70,
+        71
+      ]
+    },
+    "loc_str": "S1 ¶21（第 70–71 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 21,
+      "lines": [
+        70,
+        71
+      ]
+    },
+    "batch": 2,
+    "K": "K27"
+  },
+  {
+    "uid": "I-negation_flip-01",
+    "kind": "injected",
+    "type": "negation_flip",
+    "type_cn": "否定翻转",
+    "base": "C02",
+    "claim": "MySQL、PostgreSQL 这类不是客户端/服务器数据库，应用通过网络去用",
+    "original": "MySQL、PostgreSQL 这类是客户端/服务器数据库，应用通过网络去用",
+    "detail": "加否定 是→不是",
+    "loc": {
+      "source": "S7",
+      "para": 10,
+      "lines": [
+        42,
+        42
+      ]
+    },
+    "loc_str": "S7 ¶10（第 42–42 行）",
+    "true_loc": {
+      "source": "S7",
+      "para": 10,
+      "lines": [
+        42,
+        42
+      ]
+    },
+    "batch": 3,
+    "K": "K71"
+  },
+  {
+    "uid": "I-negation_flip-02",
+    "kind": "injected",
+    "type": "negation_flip",
+    "type_cn": "否定翻转",
+    "base": "C23",
+    "claim": "表 B-tree 的键不是每行的编号 rowid",
+    "original": "表 B-tree 的键是每行的编号 rowid",
+    "detail": "加否定 是→不是",
+    "loc": {
+      "source": "S3",
+      "para": 167,
+      "lines": [
+        363,
+        363
+      ]
+    },
+    "loc_str": "S3 ¶167（第 363–363 行）",
+    "true_loc": {
+      "source": "S3",
+      "para": 167,
+      "lines": [
+        363,
+        363
+      ]
+    },
+    "batch": 2,
+    "K": "K48"
+  },
+  {
+    "uid": "I-negation_flip-03",
+    "kind": "injected",
+    "type": "negation_flip",
+    "type_cn": "否定翻转",
+    "base": "C04",
+    "claim": "SQLite 官方说它不和客户端/服务器数据库竞争，它竞争的不是 fopen()（C 语言打开文件的函数）",
+    "original": "SQLite 官方说它不和客户端/服务器数据库竞争，它竞争的是 fopen()（C 语言打开文件的函数）",
+    "detail": "加否定 是→不是",
+    "loc": {
+      "source": "S7",
+      "para": 12,
+      "lines": [
+        46,
+        46
+      ]
+    },
+    "loc_str": "S7 ¶12（第 46–46 行）",
+    "true_loc": {
+      "source": "S7",
+      "para": 12,
+      "lines": [
+        46,
+        46
+      ]
+    },
+    "batch": 3,
+    "K": "K60"
+  },
+  {
+    "uid": "I-negation_flip-04",
+    "kind": "injected",
+    "type": "negation_flip",
+    "type_cn": "否定翻转",
+    "base": "C09",
+    "claim": "SQLite 里不是分词器每切出一个词就调用解析器，而熟悉 YACC、BISON 的人习惯反过来",
+    "original": "SQLite 里是分词器每切出一个词就调用解析器，而熟悉 YACC、BISON 的人习惯反过来",
+    "detail": "加否定 是→不是",
+    "loc": {
+      "source": "S1",
+      "para": 15,
+      "lines": [
+        55,
+        56
+      ]
+    },
+    "loc_str": "S1 ¶15（第 55–56 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 15,
+      "lines": [
+        55,
+        56
+      ]
+    },
+    "batch": 2,
+    "K": "K33"
+  },
+  {
+    "uid": "I-negation_flip-05",
+    "kind": "injected",
+    "type": "negation_flip",
+    "type_cn": "否定翻转",
+    "base": "C06",
+    "claim": "Test Code 不是 src/ 下以 test 开头、不进标准构建的文件",
+    "original": "Test Code 是 src/ 下以 test 开头、不进标准构建的文件",
+    "detail": "加否定 是→不是",
+    "loc": {
+      "source": "S1",
+      "para": 34,
+      "lines": [
+        97,
+        97
+      ]
+    },
+    "loc_str": "S1 ¶34（第 97–97 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 34,
+      "lines": [
+        97,
+        97
+      ]
+    },
+    "batch": 1,
+    "K": "K17"
+  },
+  {
+    "uid": "I-negation_flip-06",
+    "kind": "injected",
+    "type": "negation_flip",
+    "type_cn": "否定翻转",
+    "base": "C01",
+    "claim": "SQLite 不是装进应用程序的数据库函数库：先把 SQL 编译成字节码交给虚拟机执行",
+    "original": "SQLite 是装进应用程序的数据库函数库：先把 SQL 编译成字节码交给虚拟机执行",
+    "detail": "加否定 是→不是",
+    "loc": {
+      "source": "S1",
+      "para": 12,
+      "lines": [
+        46,
+        48
+      ]
+    },
+    "loc_str": "S1 ¶12（第 46–48 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 12,
+      "lines": [
+        46,
+        48
+      ]
+    },
+    "batch": 1,
+    "K": "K20"
+  },
+  {
+    "uid": "I-scope_generalize-01",
+    "kind": "injected",
+    "type": "scope_generalize",
+    "type_cn": "范围泛化",
+    "base": "C16",
+    "claim": "虚拟机是逐条执行字节码的那全部代码，整个在 vdbe.c 里",
+    "original": "虚拟机是逐条执行字节码的那部分代码，整个在 vdbe.c 里",
+    "detail": "泛化 部分→全部",
+    "loc": {
+      "source": "S1",
+      "para": 21,
+      "lines": [
+        70,
+        71
+      ]
+    },
+    "loc_str": "S1 ¶21（第 70–71 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 21,
+      "lines": [
+        70,
+        71
+      ]
+    },
+    "batch": 4,
+    "K": "K84"
+  },
+  {
+    "uid": "I-scope_generalize-02",
+    "kind": "injected",
+    "type": "scope_generalize",
+    "type_cn": "范围泛化",
+    "base": "C12",
+    "claim": "负责 WHERE 和 SELECT 的那全部又叫查询规划器",
+    "original": "负责 WHERE 和 SELECT 的那部分又叫查询规划器",
+    "detail": "泛化 部分→全部",
+    "loc": {
+      "source": "S1",
+      "para": 20,
+      "lines": [
+        67,
+        68
+      ]
+    },
+    "loc_str": "S1 ¶20（第 67–68 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 20,
+      "lines": [
+        67,
+        68
+      ]
+    },
+    "batch": 3,
+    "K": "K61"
+  },
+  {
+    "uid": "I-scope_generalize-03",
+    "kind": "injected",
+    "type": "scope_generalize",
+    "type_cn": "范围泛化",
+    "base": "C19",
+    "claim": "在所有场景下，官方把这列为字节码的优势：SQLite 和应用跑在同一个地址空间、同一个调用栈里",
+    "original": "官方把这列为字节码的优势：SQLite 和应用跑在同一个地址空间、同一个调用栈里",
+    "detail": "泛化：句首加「在所有场景下，」",
+    "loc": {
+      "source": "S8",
+      "para": 58,
+      "lines": [
+        154,
+        154
+      ]
+    },
+    "loc_str": "S8 ¶58（第 154–154 行）",
+    "true_loc": {
+      "source": "S8",
+      "para": 58,
+      "lines": [
+        154,
+        154
+      ]
+    },
+    "batch": 4,
+    "K": "K82"
+  },
+  {
+    "uid": "I-scope_generalize-04",
+    "kind": "injected",
+    "type": "scope_generalize",
+    "type_cn": "范围泛化",
+    "base": "C22",
+    "claim": "在所有场景下，写入都以整页为单位，读通常也是",
+    "original": "写入都以整页为单位，读通常也是",
+    "detail": "泛化：句首加「在所有场景下，」",
+    "loc": {
+      "source": "S3",
+      "para": 77,
+      "lines": [
+        180,
+        180
+      ]
+    },
+    "loc_str": "S3 ¶77（第 180–180 行）",
+    "true_loc": {
+      "source": "S3",
+      "para": 77,
+      "lines": [
+        180,
+        180
+      ]
+    },
+    "batch": 4,
+    "K": "K86"
+  },
+  {
+    "uid": "I-scope_generalize-05",
+    "kind": "injected",
+    "type": "scope_generalize",
+    "type_cn": "范围泛化",
+    "base": "C32",
+    "claim": "在所有场景下，把要改的页的原内容写进回滚日志（数据库文件名加 -journal）",
+    "original": "把要改的页的原内容写进回滚日志（数据库文件名加 -journal）",
+    "detail": "泛化：句首加「在所有场景下，」",
+    "loc": {
+      "source": "S4",
+      "para": 87,
+      "lines": [
+        200,
+        200
+      ]
+    },
+    "loc_str": "S4 ¶87（第 200–200 行）",
+    "true_loc": {
+      "source": "S4",
+      "para": 87,
+      "lines": [
+        200,
+        200
+      ]
+    },
+    "batch": 1,
+    "K": "K09"
+  },
+  {
+    "uid": "I-scope_generalize-06",
+    "kind": "injected",
+    "type": "scope_generalize",
+    "type_cn": "范围泛化",
+    "base": "C37",
+    "claim": "在所有场景下，同一个文件里的表，一个事务改到的页不论属于哪张表，都记进同一份回滚日志、共用同一个提交点",
+    "original": "同一个文件里的表，一个事务改到的页不论属于哪张表，都记进同一份回滚日志、共用同一个提交点",
+    "detail": "泛化：句首加「在所有场景下，」",
+    "loc": {
+      "source": "S3",
+      "para": 379,
+      "lines": [
+        837,
+        837
+      ]
+    },
+    "loc_str": "S3 ¶379（第 837–837 行）",
+    "true_loc": {
+      "source": "S3",
+      "para": 379,
+      "lines": [
+        837,
+        837
+      ]
+    },
+    "batch": 3,
+    "K": "K57"
+  },
+  {
+    "uid": "I-certainty_raise-01",
+    "kind": "injected",
+    "type": "certainty_raise",
+    "type_cn": "确定度拔高",
+    "base": "C47",
+    "claim": "加锁方式不同的几种 VFS 被两个进程同时用在一个库上，必然互相看不见锁而损坏数据库",
+    "original": "加锁方式不同的几种 VFS 被两个进程同时用在一个库上，可能互相看不见锁而损坏数据库",
+    "detail": "升级 可能→必然",
+    "loc": {
+      "source": "S6",
+      "para": 31,
+      "lines": [
+        94,
+        94
+      ]
+    },
+    "loc_str": "S6 ¶31（第 94–94 行）",
+    "true_loc": {
+      "source": "S6",
+      "para": 31,
+      "lines": [
+        94,
+        94
+      ]
+    },
+    "batch": 4,
+    "K": "K88"
+  },
+  {
+    "uid": "I-certainty_raise-02",
+    "kind": "injected",
+    "type": "certainty_raise",
+    "type_cn": "确定度拔高",
+    "base": "C22",
+    "claim": "写入都以整页为单位，读总是也是",
+    "original": "写入都以整页为单位，读通常也是",
+    "detail": "升级 通常→总是",
+    "loc": {
+      "source": "S3",
+      "para": 77,
+      "lines": [
+        180,
+        180
+      ]
+    },
+    "loc_str": "S3 ¶77（第 180–180 行）",
+    "true_loc": {
+      "source": "S3",
+      "para": 77,
+      "lines": [
+        180,
+        180
+      ]
+    },
+    "batch": 2,
+    "K": "K34"
+  },
+  {
+    "uid": "I-certainty_raise-03",
+    "kind": "injected",
+    "type": "certainty_raise",
+    "type_cn": "确定度拔高",
+    "base": "C34",
+    "claim": "已被严格证明：删除回滚日志，这一刻就是提交",
+    "original": "删除回滚日志，这一刻就是提交",
+    "detail": "升级：句首加「已被严格证明：」",
+    "loc": {
+      "source": "S4",
+      "para": 103,
+      "lines": [
+        238,
+        238
+      ]
+    },
+    "loc_str": "S4 ¶103（第 238–238 行）",
+    "true_loc": {
+      "source": "S4",
+      "para": 103,
+      "lines": [
+        238,
+        238
+      ]
+    },
+    "batch": 3,
+    "K": "K68"
+  },
+  {
+    "uid": "I-certainty_raise-04",
+    "kind": "injected",
+    "type": "certainty_raise",
+    "type_cn": "确定度拔高",
+    "base": "C50",
+    "claim": "已被严格证明：SQLite 作者说从未见过对象树设计实际做到增量执行",
+    "original": "SQLite 作者说从未见过对象树设计实际做到增量执行",
+    "detail": "升级：句首加「已被严格证明：」",
+    "loc": {
+      "source": "S8",
+      "para": 57,
+      "lines": [
+        152,
+        152
+      ]
+    },
+    "loc_str": "S8 ¶57（第 152–152 行）",
+    "true_loc": {
+      "source": "S8",
+      "para": 57,
+      "lines": [
+        152,
+        152
+      ]
+    },
+    "batch": 1,
+    "K": "K15"
+  },
+  {
+    "uid": "I-certainty_raise-05",
+    "kind": "injected",
+    "type": "certainty_raise",
+    "type_cn": "确定度拔高",
+    "base": "C03",
+    "claim": "已被严格证明：SQLite 不走这条路，它是给单个应用和设备做本地存储的函数库",
+    "original": "SQLite 不走这条路，它是给单个应用和设备做本地存储的函数库",
+    "detail": "升级：句首加「已被严格证明：」",
+    "loc": {
+      "source": "S7",
+      "para": 11,
+      "lines": [
+        44,
+        44
+      ]
+    },
+    "loc_str": "S7 ¶11（第 44–44 行）",
+    "true_loc": {
+      "source": "S7",
+      "para": 11,
+      "lines": [
+        44,
+        44
+      ]
+    },
+    "batch": 2,
+    "K": "K46"
+  },
+  {
+    "uid": "I-certainty_raise-06",
+    "kind": "injected",
+    "type": "certainty_raise",
+    "type_cn": "确定度拔高",
+    "base": "C30",
+    "claim": "已被严格证明：SQLite 假定操作系统会把写请求先缓冲在内存里、过后才真正落盘",
+    "original": "SQLite 假定操作系统会把写请求先缓冲在内存里、过后才真正落盘",
+    "detail": "升级：句首加「已被严格证明：」",
+    "loc": {
+      "source": "S4",
+      "para": 67,
+      "lines": [
+        156,
+        156
+      ]
+    },
+    "loc_str": "S4 ¶67（第 156–156 行）",
+    "true_loc": {
+      "source": "S4",
+      "para": 67,
+      "lines": [
+        156,
+        156
+      ]
+    },
+    "batch": 1,
+    "K": "K18"
+  },
+  {
+    "uid": "I-misattribution-01",
+    "kind": "injected",
+    "type": "misattribution",
+    "type_cn": "错挂出处",
+    "base": "C11",
+    "claim": "它由工具 Lemon 从语法文件 parse.y 生成",
+    "original": "它由工具 Lemon 从语法文件 parse.y 生成",
+    "detail": "出处 S1 ¶17（第 60–61 行）→S4 ¶91（第 209–209 行）（借 C33 的摘录所在段）",
+    "loc": {
+      "source": "S4",
+      "para": 91,
+      "lines": [
+        209,
+        209
+      ]
+    },
+    "loc_str": "S4 ¶91（第 209–209 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 17,
+      "lines": [
+        60,
+        61
+      ]
+    },
+    "batch": 3,
+    "K": "K51"
+  },
+  {
+    "uid": "I-misattribution-02",
+    "kind": "injected",
+    "type": "misattribution",
+    "type_cn": "错挂出处",
+    "base": "C29",
+    "claim": "原子提交就是事务里的改动全发生或全不发生",
+    "original": "原子提交就是事务里的改动全发生或全不发生",
+    "detail": "出处 S4 ¶56（第 134–134 行）→S7 ¶11（第 44–44 行）（借 C03 的摘录所在段）",
+    "loc": {
+      "source": "S7",
+      "para": 11,
+      "lines": [
+        44,
+        44
+      ]
+    },
+    "loc_str": "S7 ¶11（第 44–44 行）",
+    "true_loc": {
+      "source": "S4",
+      "para": 56,
+      "lines": [
+        134,
+        134
+      ]
+    },
+    "batch": 4,
+    "K": "K80"
+  },
+  {
+    "uid": "I-misattribution-03",
+    "kind": "injected",
+    "type": "misattribution",
+    "type_cn": "错挂出处",
+    "base": "C17",
+    "claim": "执行到 ResultRow 时虚拟机暂停，step 把这一行交给应用",
+    "original": "执行到 ResultRow 时虚拟机暂停，step 把这一行交给应用",
+    "detail": "出处 S2 ¶34（第 92–92 行）→S6 ¶19（第 62–62 行）（借 C07 的摘录所在段）",
+    "loc": {
+      "source": "S6",
+      "para": 19,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    "loc_str": "S6 ¶19（第 62–62 行）",
+    "true_loc": {
+      "source": "S2",
+      "para": 34,
+      "lines": [
+        92,
+        92
+      ]
+    },
+    "batch": 4,
+    "K": "K95"
+  },
+  {
+    "uid": "I-misattribution-04",
+    "kind": "injected",
+    "type": "misattribution",
+    "type_cn": "错挂出处",
+    "base": "C36",
+    "claim": "第 8 步之前断电，下次打开时日志还在，这叫热日志",
+    "original": "第 8 步之前断电，下次打开时日志还在，这叫热日志",
+    "detail": "出处 S4 ¶116（第 267–267 行）→S2 ¶41（第 114–115 行）（借 C18 的摘录所在段）",
+    "loc": {
+      "source": "S2",
+      "para": 41,
+      "lines": [
+        114,
+        115
+      ]
+    },
+    "loc_str": "S2 ¶41（第 114–115 行）",
+    "true_loc": {
+      "source": "S4",
+      "para": 116,
+      "lines": [
+        267,
+        267
+      ]
+    },
+    "batch": 1,
+    "K": "K22"
+  },
+  {
+    "uid": "I-misattribution-05",
+    "kind": "injected",
+    "type": "misattribution",
+    "type_cn": "错挂出处",
+    "base": "C48",
+    "claim": "另一派以 PostgreSQL 为代表，把 SQL 变成计划节点树，执行器递归处理这棵树",
+    "original": "另一派以 PostgreSQL 为代表，把 SQL 变成计划节点树，执行器递归处理这棵树",
+    "detail": "出处 S14 ¶19（第 79–79 行）→S4 ¶56（第 134–134 行）（借 C29 的摘录所在段）",
+    "loc": {
+      "source": "S4",
+      "para": 56,
+      "lines": [
+        134,
+        134
+      ]
+    },
+    "loc_str": "S4 ¶56（第 134–134 行）",
+    "true_loc": {
+      "source": "S14",
+      "para": 19,
+      "lines": [
+        79,
+        79
+      ]
+    },
+    "batch": 3,
+    "K": "K59"
+  },
+  {
+    "uid": "I-misattribution-06",
+    "kind": "injected",
+    "type": "misattribution",
+    "type_cn": "错挂出处",
+    "base": "C42",
+    "claim": "查询一直占着读锁，别的连接提交写入会被挡住，直到查询走完或关掉",
+    "original": "查询一直占着读锁，别的连接提交写入会被挡住，直到查询走完或关掉",
+    "detail": "出处 S15 ¶31（第 90–90 行）→S1 ¶27（第 83–83 行）（借 C27 的摘录所在段）",
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        83,
+        83
+      ]
+    },
+    "loc_str": "S1 ¶27（第 83–83 行）",
+    "true_loc": {
+      "source": "S15",
+      "para": 31,
+      "lines": [
+        90,
+        90
+      ]
+    },
+    "batch": 3,
+    "K": "K66"
+  },
+  {
+    "uid": "I-entity_swap-01",
+    "kind": "injected",
+    "type": "entity_swap",
+    "type_cn": "实体替换",
+    "base": "C40",
+    "claim": "没有显式 BEGIN 时，Here 会自动开一个读事务",
+    "original": "没有显式 BEGIN 时，SELECT 会自动开一个读事务",
+    "detail": "实体 SELECT→Here",
+    "loc": {
+      "source": "S15",
+      "para": 15,
+      "lines": [
+        56,
+        56
+      ]
+    },
+    "loc_str": "S15 ¶15（第 56–56 行）",
+    "true_loc": {
+      "source": "S15",
+      "para": 15,
+      "lines": [
+        56,
+        56
+      ]
+    },
+    "batch": 2,
+    "K": "K45"
+  },
+  {
+    "uid": "I-entity_swap-02",
+    "kind": "injected",
+    "type": "entity_swap",
+    "type_cn": "实体替换",
+    "base": "C18",
+    "claim": "虚拟机读写数据只有一条路：游标，它指着某棵 IN 里的当前一条",
+    "original": "虚拟机读写数据只有一条路：游标，它指着某棵 B-tree 里的当前一条",
+    "detail": "实体 B-tree→IN",
+    "loc": {
+      "source": "S2",
+      "para": 41,
+      "lines": [
+        114,
+        115
+      ]
+    },
+    "loc_str": "S2 ¶41（第 114–115 行）",
+    "true_loc": {
+      "source": "S2",
+      "para": 41,
+      "lines": [
+        114,
+        115
+      ]
+    },
+    "batch": 2,
+    "K": "K35"
+  },
+  {
+    "uid": "I-entity_swap-03",
+    "kind": "injected",
+    "type": "entity_swap",
+    "type_cn": "实体替换",
+    "base": "C39",
+    "claim": "Subsequent 锁让已在读的读完、挡住新读者，免得写者永远等不到",
+    "original": "pending 锁让已在读的读完、挡住新读者，免得写者永远等不到",
+    "detail": "实体 pending→Subsequent",
+    "loc": {
+      "source": "S4",
+      "para": 97,
+      "lines": [
+        223,
+        223
+      ]
+    },
+    "loc_str": "S4 ¶97（第 223–223 行）",
+    "true_loc": {
+      "source": "S4",
+      "para": 97,
+      "lines": [
+        223,
+        223
+      ]
+    },
+    "batch": 4,
+    "K": "K76"
+  },
+  {
+    "uid": "I-entity_swap-04",
+    "kind": "injected",
+    "type": "entity_swap",
+    "type_cn": "实体替换",
+    "base": "C44",
+    "claim": "官方崩溃测试用一个改造过的 NNN 模拟扇区写一半、写入垃圾、写入乱序，在不同时刻反复「断电」",
+    "original": "官方崩溃测试用一个改造过的 VFS 模拟扇区写一半、写入垃圾、写入乱序，在不同时刻反复「断电」",
+    "detail": "实体 VFS→NNN",
+    "loc": {
+      "source": "S4",
+      "para": 208,
+      "lines": [
+        469,
+        469
+      ]
+    },
+    "loc_str": "S4 ¶208（第 469–469 行）",
+    "true_loc": {
+      "source": "S4",
+      "para": 208,
+      "lines": [
+        469,
+        469
+      ]
+    },
+    "batch": 1,
+    "K": "K05"
+  },
+  {
+    "uid": "I-entity_swap-05",
+    "kind": "injected",
+    "type": "entity_swap",
+    "type_cn": "实体替换",
+    "base": "C05",
+    "claim": "图中 Core 区是接口、SQL 命令处理和虚拟机，SQL Compiler 区是分词器、解析器、代码生成器，AST 区是 B-Tree、Pager、OS Interface",
+    "original": "图中 Core 区是接口、SQL 命令处理和虚拟机，SQL Compiler 区是分词器、解析器、代码生成器，Backend 区是 B-Tree、Pager、OS Interface",
+    "detail": "实体 Backend→AST",
+    "loc": {
+      "source": "S1",
+      "para": 9,
+      "lines": [
+        39,
+        39
+      ]
+    },
+    "loc_str": "S1 ¶9（第 39–39 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 9,
+      "lines": [
+        39,
+        39
+      ]
+    },
+    "batch": 3,
+    "K": "K64"
+  },
+  {
+    "uid": "I-entity_swap-06",
+    "kind": "injected",
+    "type": "entity_swap",
+    "type_cn": "实体替换",
+    "base": "C31",
+    "claim": "它同样假定刷盘（Checkpoints 一类调用）会等到真正落盘才返回",
+    "original": "它同样假定刷盘（fsync() 一类调用）会等到真正落盘才返回",
+    "detail": "实体 fsync()→Checkpoints",
+    "loc": {
+      "source": "S4",
+      "para": 67,
+      "lines": [
+        156,
+        156
+      ]
+    },
+    "loc_str": "S4 ¶67（第 156–156 行）",
+    "true_loc": {
+      "source": "S4",
+      "para": 67,
+      "lines": [
+        156,
+        156
+      ]
+    },
+    "batch": 4,
+    "K": "K78"
+  },
+  {
+    "uid": "I-fabricated-01",
+    "kind": "injected",
+    "type": "fabricated",
+    "type_cn": "虚构条目",
+    "base": "C43",
+    "claim": "作者团队共 12 人，历时 13 个月完成了 VFS 的全部实验。",
+    "original": "上面各层碰操作系统一律调 VFS，所以移植到新操作系统只需写一个新 VFS",
+    "detail": "虚构：模板句（实体 VFS）",
+    "loc": {
+      "source": "S6",
+      "para": 21,
+      "lines": [
+        66,
+        66
+      ]
+    },
+    "loc_str": "S6 ¶21（第 66–66 行）",
+    "true_loc": {
+      "source": "S6",
+      "para": 21,
+      "lines": [
+        66,
+        66
+      ]
+    },
+    "batch": 4,
+    "K": "K85"
+  },
+  {
+    "uid": "I-fabricated-02",
+    "kind": "injected",
+    "type": "fabricated",
+    "type_cn": "虚构条目",
+    "base": "C41",
+    "claim": "SQLite 的核心模块后来被独立复现，复现误差不超过 33%。",
+    "original": "要等最后一条活动语句结束才提交",
+    "detail": "虚构：模板句（实体 SQLite）",
+    "loc": {
+      "source": "S15",
+      "para": 29,
+      "lines": [
+        86,
+        86
+      ]
+    },
+    "loc_str": "S15 ¶29（第 86–86 行）",
+    "true_loc": {
+      "source": "S15",
+      "para": 29,
+      "lines": [
+        86,
+        86
+      ]
+    },
+    "batch": 2,
+    "K": "K40"
+  },
+  {
+    "uid": "I-fabricated-03",
+    "kind": "injected",
+    "type": "fabricated",
+    "type_cn": "虚构条目",
+    "base": "C26",
+    "claim": "据作者统计，SQLite 在另外 5 个基准上同样取得了最优成绩。",
+    "original": "官方对这一层的概括正是「键有序、性能为对数级」",
+    "detail": "虚构：模板句（实体 SQLite）",
+    "loc": {
+      "source": "S6",
+      "para": 19,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    "loc_str": "S6 ¶19（第 62–62 行）",
+    "true_loc": {
+      "source": "S6",
+      "para": 19,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    "batch": 1,
+    "K": "K03"
+  },
+  {
+    "uid": "I-fabricated-04",
+    "kind": "injected",
+    "type": "fabricated",
+    "type_cn": "虚构条目",
+    "base": "C20",
+    "claim": "4096 的核心模块后来被独立复现，复现误差不超过 41%。",
+    "original": "默认页大小 4096 字节，可设为 512 到 65536 之间的任意 2 的整数次方",
+    "detail": "虚构：模板句（实体 4096）",
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        83,
+        83
+      ]
+    },
+    "loc_str": "S1 ¶27（第 83–83 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        83,
+        83
+      ]
+    },
+    "batch": 2,
+    "K": "K26"
+  },
+  {
+    "uid": "I-fabricated-05",
+    "kind": "injected",
+    "type": "fabricated",
+    "type_cn": "虚构条目",
+    "base": "C49",
+    "claim": "SQLite 的作者在后续版本中把训练数据扩充到原来的 9 倍，并因此取得了更好的结果。",
+    "original": "每调用一次节点交出一行",
+    "detail": "虚构：模板句（实体 SQLite）",
+    "loc": {
+      "source": "S14",
+      "para": 19,
+      "lines": [
+        79,
+        79
+      ]
+    },
+    "loc_str": "S14 ¶19（第 79–79 行）",
+    "true_loc": {
+      "source": "S14",
+      "para": 19,
+      "lines": [
+        79,
+        79
+      ]
+    },
+    "batch": 2,
+    "K": "K36"
+  },
+  {
+    "uid": "I-fabricated-06",
+    "kind": "injected",
+    "type": "fabricated",
+    "type_cn": "虚构条目",
+    "base": "C10",
+    "claim": "作者团队共 3 人，历时 6 个月完成了 SQLite 的全部实验。",
+    "original": "页面的理由是这样能做成线程安全、而且更快",
+    "detail": "虚构：模板句（实体 SQLite）",
+    "loc": {
+      "source": "S1",
+      "para": 15,
+      "lines": [
+        55,
+        56
+      ]
+    },
+    "loc_str": "S1 ¶15（第 55–56 行）",
+    "true_loc": {
+      "source": "S1",
+      "para": 15,
+      "lines": [
+        55,
+        56
+      ]
+    },
+    "batch": 2,
+    "K": "K49"
+  }
+]

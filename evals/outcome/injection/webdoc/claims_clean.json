@@ -1,0 +1,1045 @@
+[
+  {
+    "claim": "SQLite 是装进应用程序的数据库函数库：先把 SQL 编译成字节码交给虚拟机执行",
+    "doc_line": 5,
+    "excerpt": "SQLite works by compiling SQL text into bytecode, then running that bytecode using a virtual machine.",
+    "entities": [
+      "SQLite",
+      "SQL"
+    ],
+    "loc": {
+      "source": "S1",
+      "para": 12,
+      "lines": [
+        46,
+        48
+      ]
+    },
+    "source_claimed": "S1",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C01"
+  },
+  {
+    "claim": "MySQL、PostgreSQL 这类是客户端/服务器数据库，应用通过网络去用",
+    "doc_line": 7,
+    "excerpt": "SQLite is not directly comparable to client/server SQL database engines such as MySQL, Oracle, PostgreSQL, or SQL Server since SQLite is trying to solve a different problem.",
+    "entities": [
+      "MySQL",
+      "PostgreSQL"
+    ],
+    "loc": {
+      "source": "S7",
+      "para": 10,
+      "lines": [
+        42,
+        42
+      ]
+    },
+    "source_claimed": "S7",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C02"
+  },
+  {
+    "claim": "SQLite 不走这条路，它是给单个应用和设备做本地存储的函数库",
+    "doc_line": 7,
+    "excerpt": "SQLite strives to provide local data storage for individual applications and devices.",
+    "entities": [
+      "SQLite"
+    ],
+    "loc": {
+      "source": "S7",
+      "para": 11,
+      "lines": [
+        44,
+        44
+      ]
+    },
+    "source_claimed": "S7",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C03"
+  },
+  {
+    "claim": "SQLite 官方说它不和客户端/服务器数据库竞争，它竞争的是 fopen()（C 语言打开文件的函数）",
+    "doc_line": 14,
+    "excerpt": "SQLite does not compete with client/server databases. SQLite competes with fopen().",
+    "entities": [
+      "SQLite",
+      "fopen()"
+    ],
+    "loc": {
+      "source": "S7",
+      "para": 12,
+      "lines": [
+        46,
+        46
+      ]
+    },
+    "source_claimed": "S7",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C04"
+  },
+  {
+    "claim": "图中 Core 区是接口、SQL 命令处理和虚拟机，SQL Compiler 区是分词器、解析器、代码生成器，Backend 区是 B-Tree、Pager、OS Interface",
+    "doc_line": 32,
+    "excerpt": "Interface    SQL Command Processor    Virtual Machine    B-Tree    Pager    OS Interface  Tokenizer    Parser    Code Generator  Utilities  Test Code     Core Backend SQL Compiler Accessories",
+    "entities": [
+      "Core",
+      "SQL Compiler",
+      "Backend"
+    ],
+    "loc": {
+      "source": "S1",
+      "para": 9,
+      "lines": [
+        39,
+        39
+      ]
+    },
+    "source_claimed": "S1",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C05"
+  },
+  {
+    "claim": "Test Code 是 src/ 下以 test 开头、不进标准构建的文件",
+    "doc_line": 32,
+    "excerpt": "Files in the \"src/\" folder of the source tree whose names begin with test are for testing only and are not included in a standard build of the library.",
+    "entities": [
+      "Test Code",
+      "src/"
+    ],
+    "loc": {
+      "source": "S1",
+      "para": 34,
+      "lines": [
+        97,
+        97
+      ]
+    },
+    "source_claimed": "S1",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C06"
+  },
+  {
+    "claim": "官方 VFS 文档的概括是：上面三层大致实现 sqlite3_prepare_v2()（编译）",
+    "doc_line": 34,
+    "excerpt": "Roughly speaking, these top three layers implement sqlite3_prepare_v2().",
+    "entities": [
+      "VFS",
+      "sqlite3_prepare_v2()"
+    ],
+    "loc": {
+      "source": "S6",
+      "para": 19,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    "source_claimed": "S6",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C07"
+  },
+  {
+    "claim": "下面四层大致实现 sqlite3_step()（执行）",
+    "doc_line": 34,
+    "excerpt": "Roughly speaking, the bottom four layers implement sqlite3_step().",
+    "entities": [
+      "sqlite3_step()"
+    ],
+    "loc": {
+      "source": "S6",
+      "para": 19,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    "source_claimed": "S6",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C08"
+  },
+  {
+    "claim": "SQLite 里是分词器每切出一个词就调用解析器，而熟悉 YACC、BISON 的人习惯反过来",
+    "doc_line": 40,
+    "excerpt": "Note that in this design, the tokenizer calls the parser. People who are familiar with YACC and BISON may be accustomed to doing things the other way around",
+    "entities": [
+      "SQLite",
+      "YACC",
+      "BISON"
+    ],
+    "loc": {
+      "source": "S1",
+      "para": 15,
+      "lines": [
+        55,
+        56
+      ]
+    },
+    "source_claimed": "S1",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C09"
+  },
+  {
+    "claim": "页面的理由是这样能做成线程安全、而且更快",
+    "doc_line": 40,
+    "excerpt": "Having the tokenizer call the parser is better, though, because it can be made threadsafe and it runs faster.",
+    "entities": [],
+    "loc": {
+      "source": "S1",
+      "para": 15,
+      "lines": [
+        55,
+        56
+      ]
+    },
+    "source_claimed": "S1",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C10"
+  },
+  {
+    "claim": "它由工具 Lemon 从语法文件 parse.y 生成",
+    "doc_line": 40,
+    "excerpt": "The grammar file that drives Lemon and that defines the SQL language that SQLite understands is found in parse.y.",
+    "entities": [
+      "Lemon",
+      "parse.y"
+    ],
+    "loc": {
+      "source": "S1",
+      "para": 17,
+      "lines": [
+        60,
+        61
+      ]
+    },
+    "source_claimed": "S1",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C11"
+  },
+  {
+    "claim": "负责 WHERE 和 SELECT 的那部分又叫查询规划器",
+    "doc_line": 40,
+    "excerpt": "The code generator, and especially the logic in where*.c and in select.c, is sometimes called the query planner.",
+    "entities": [
+      "WHERE",
+      "SELECT"
+    ],
+    "loc": {
+      "source": "S1",
+      "para": 20,
+      "lines": [
+        67,
+        68
+      ]
+    },
+    "source_claimed": "S1",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C12"
+  },
+  {
+    "claim": "应用交出 SQL 的第一步叫 prepare（接口 sqlite3_prepare_v2()），只翻译、不执行",
+    "doc_line": 40,
+    "excerpt": "The sqlite3_prepare_v2() interface is a compiler that translates SQL into bytecode.",
+    "entities": [
+      "SQL",
+      "prepare",
+      "sqlite3_prepare_v2()"
+    ],
+    "loc": {
+      "source": "S2",
+      "para": 23,
+      "lines": [
+        68,
+        68
+      ]
+    },
+    "source_claimed": "S2",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C13"
+  },
+  {
+    "claim": "在 SQL 前加 EXPLAIN，SQLite 只打印程序、不执行",
+    "doc_line": 42,
+    "excerpt": "But if the SQL statement begins with the keyword EXPLAIN the virtual machine will not execute the program.",
+    "entities": [
+      "SQL",
+      "EXPLAIN",
+      "SQLite"
+    ],
+    "loc": {
+      "source": "S2",
+      "para": 46,
+      "lines": [
+        128,
+        128
+      ]
+    },
+    "source_claimed": "S2",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C14"
+  },
+  {
+    "claim": "执行靠 sqlite3_step()：它把字节码交给虚拟机",
+    "doc_line": 67,
+    "excerpt": "The sqlite3_step() interface is the virtual machine that runs the bytecode contained within the prepared statement.",
+    "entities": [
+      "sqlite3_step()"
+    ],
+    "loc": {
+      "source": "S2",
+      "para": 23,
+      "lines": [
+        68,
+        68
+      ]
+    },
+    "source_claimed": "S2",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C15"
+  },
+  {
+    "claim": "虚拟机是逐条执行字节码的那部分代码，整个在 vdbe.c 里",
+    "doc_line": 67,
+    "excerpt": "The virtual machine itself is entirely contained in a single source file vdbe.c.",
+    "entities": [
+      "vdbe.c"
+    ],
+    "loc": {
+      "source": "S1",
+      "para": 21,
+      "lines": [
+        70,
+        71
+      ]
+    },
+    "source_claimed": "S1",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C16"
+  },
+  {
+    "claim": "执行到 ResultRow 时虚拟机暂停，step 把这一行交给应用",
+    "doc_line": 69,
+    "excerpt": "The ResultRow opcode causes the bytecode engine to pause and the corresponding sqlite3_step() call to return SQLITE_ROW.",
+    "entities": [
+      "ResultRow",
+      "step"
+    ],
+    "loc": {
+      "source": "S2",
+      "para": 34,
+      "lines": [
+        92,
+        92
+      ]
+    },
+    "source_claimed": "S2",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C17"
+  },
+  {
+    "claim": "虚拟机读写数据只有一条路：游标，它指着某棵 B-tree 里的当前一条",
+    "doc_line": 83,
+    "excerpt": "The only way for the virtual machine to interact with a database file is through a cursor.",
+    "entities": [
+      "游标",
+      "B-tree"
+    ],
+    "loc": {
+      "source": "S2",
+      "para": 41,
+      "lines": [
+        114,
+        115
+      ]
+    },
+    "source_claimed": "S2",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C18"
+  },
+  {
+    "claim": "官方把这列为字节码的优势：SQLite 和应用跑在同一个地址空间、同一个调用栈里",
+    "doc_line": 83,
+    "excerpt": "But SQLite is not client/server. SQLite is a library that runs in the same address space and using the same stack as the application.",
+    "entities": [
+      "SQLite"
+    ],
+    "loc": {
+      "source": "S8",
+      "para": 58,
+      "lines": [
+        154,
+        154
+      ]
+    },
+    "source_claimed": "S8",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C19"
+  },
+  {
+    "claim": "默认页大小 4096 字节，可设为 512 到 65536 之间的任意 2 的整数次方",
+    "doc_line": 87,
+    "excerpt": "The default page_size is 4096 bytes but can be any power of two between 512 and 65536 bytes.",
+    "entities": [
+      "4096",
+      "512",
+      "65536"
+    ],
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        83,
+        83
+      ]
+    },
+    "source_claimed": "S1",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C20"
+  },
+  {
+    "claim": "数据库文件被切成大小相同的块",
+    "doc_line": 87,
+    "excerpt": "All pages within the same database are the same size.",
+    "entities": [],
+    "loc": {
+      "source": "S3",
+      "para": 64,
+      "lines": [
+        150,
+        150
+      ]
+    },
+    "source_claimed": "S3",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C21"
+  },
+  {
+    "claim": "写入都以整页为单位，读通常也是",
+    "doc_line": 87,
+    "excerpt": "All reads from and writes to the main database file begin at a page boundary and all writes are an integer number of pages in size. Reads are also usually an integer number of pages in size",
+    "entities": [],
+    "loc": {
+      "source": "S3",
+      "para": 77,
+      "lines": [
+        180,
+        180
+      ]
+    },
+    "source_claimed": "S3",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C22"
+  },
+  {
+    "claim": "表 B-tree 的键是每行的编号 rowid",
+    "doc_line": 89,
+    "excerpt": "(The key of a table b-tree corresponds to the rowid of the SQL table that the b-tree implements.)",
+    "entities": [
+      "B-tree",
+      "rowid"
+    ],
+    "loc": {
+      "source": "S3",
+      "para": 167,
+      "lines": [
+        363,
+        363
+      ]
+    },
+    "source_claimed": "S3",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C23"
+  },
+  {
+    "claim": "数据只放在最底层的叶页，上层内页只存键和下一层的页号",
+    "doc_line": 89,
+    "excerpt": "Interior table b-trees hold only keys and pointers to children. All data is contained in the table b-tree leaves.",
+    "entities": [],
+    "loc": {
+      "source": "S3",
+      "para": 167,
+      "lines": [
+        363,
+        363
+      ]
+    },
+    "source_claimed": "S3",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C24"
+  },
+  {
+    "claim": "第 1 页是特殊表 sqlite_schema 的根",
+    "doc_line": 89,
+    "excerpt": "The b-tree corresponding to the sqlite_schema table is always a table b-tree and always has a root page of 1.",
+    "entities": [
+      "sqlite_schema"
+    ],
+    "loc": {
+      "source": "S3",
+      "para": 166,
+      "lines": [
+        361,
+        361
+      ]
+    },
+    "source_claimed": "S3",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C25"
+  },
+  {
+    "claim": "官方对这一层的概括正是「键有序、性能为对数级」",
+    "doc_line": 91,
+    "excerpt": "The B-Tree module organizes a database file into multiple key/value stores with ordered keys and logarithmic performance.",
+    "entities": [],
+    "loc": {
+      "source": "S6",
+      "para": 19,
+      "lines": [
+        62,
+        62
+      ]
+    },
+    "source_claimed": "S6",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C26"
+  },
+  {
+    "claim": "B-tree 只管「要哪页、改哪页」：它按页号向页缓存要页，想改页、提交或回滚时通知页缓存",
+    "doc_line": 93,
+    "excerpt": "The B-tree driver requests particular pages from the page cache and notifies the page cache when it wants to modify pages or commit or rollback changes.",
+    "entities": [
+      "B-tree"
+    ],
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        83,
+        83
+      ]
+    },
+    "source_claimed": "S1",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C27"
+  },
+  {
+    "claim": "页缓存负责读、写、缓存页，提供回滚与原子提交，负责给数据库文件加锁",
+    "doc_line": 97,
+    "excerpt": "The page cache is responsible for reading, writing, and caching these pages. The page cache also provides the rollback and atomic commit abstraction and takes care of locking of the database file.",
+    "entities": [],
+    "loc": {
+      "source": "S1",
+      "para": 27,
+      "lines": [
+        83,
+        83
+      ]
+    },
+    "source_claimed": "S1",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C28"
+  },
+  {
+    "claim": "原子提交就是事务里的改动全发生或全不发生",
+    "doc_line": 99,
+    "excerpt": "Atomic commit means that either all database changes within a single transaction occur or none of them occur.",
+    "entities": [],
+    "loc": {
+      "source": "S4",
+      "para": 56,
+      "lines": [
+        134,
+        134
+      ]
+    },
+    "source_claimed": "S4",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C29"
+  },
+  {
+    "claim": "SQLite 假定操作系统会把写请求先缓冲在内存里、过后才真正落盘",
+    "doc_line": 99,
+    "excerpt": "SQLite assumes that the operating system will buffer writes and that a write request will return before data has actually been stored in the mass storage device.",
+    "entities": [
+      "SQLite"
+    ],
+    "loc": {
+      "source": "S4",
+      "para": 67,
+      "lines": [
+        156,
+        156
+      ]
+    },
+    "source_claimed": "S4",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C30"
+  },
+  {
+    "claim": "它同样假定刷盘（fsync() 一类调用）会等到真正落盘才返回",
+    "doc_line": 99,
+    "excerpt": "SQLite assumes that the flush or fsync will not return until all pending write operations for the file that is being flushed have completed.",
+    "entities": [
+      "fsync()"
+    ],
+    "loc": {
+      "source": "S4",
+      "para": 67,
+      "lines": [
+        156,
+        156
+      ]
+    },
+    "source_claimed": "S4",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C31"
+  },
+  {
+    "claim": "把要改的页的原内容写进回滚日志（数据库文件名加 -journal）",
+    "doc_line": 105,
+    "excerpt": "SQLite first creates a separate rollback journal file and writes into the rollback journal the original content of the database pages that are to be altered.",
+    "entities": [
+      "-journal"
+    ],
+    "loc": {
+      "source": "S4",
+      "para": 87,
+      "lines": [
+        200,
+        200
+      ]
+    },
+    "source_claimed": "S4",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C32"
+  },
+  {
+    "claim": "在内存里改页，别的连接看到的仍是旧内容",
+    "doc_line": 106,
+    "excerpt": "Each database connection has its own private copy of user space, so the changes that are made in user space are only visible to the database connection that is making the changes.",
+    "entities": [],
+    "loc": {
+      "source": "S4",
+      "para": 91,
+      "lines": [
+        209,
+        209
+      ]
+    },
+    "source_claimed": "S4",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C33"
+  },
+  {
+    "claim": "删除回滚日志，这一刻就是提交",
+    "doc_line": 110,
+    "excerpt": "After the database changes are all safely on the mass storage device, the rollback journal file is deleted. This is the instant where the transaction commits.",
+    "entities": [],
+    "loc": {
+      "source": "S4",
+      "para": 103,
+      "lines": [
+        238,
+        238
+      ]
+    },
+    "source_claimed": "S4",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C34"
+  },
+  {
+    "claim": "「文件在不在」只有两种答案，事务也只有全做或全没做两种结局",
+    "doc_line": 113,
+    "excerpt": "If the answer is \"yes\" then the transaction is incomplete and is rolled back. If the answer is \"no\" then it means the transaction did commit.",
+    "entities": [],
+    "loc": {
+      "source": "S4",
+      "para": 104,
+      "lines": [
+        240,
+        240
+      ]
+    },
+    "source_claimed": "S4",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C35"
+  },
+  {
+    "claim": "第 8 步之前断电，下次打开时日志还在，这叫热日志",
+    "doc_line": 113,
+    "excerpt": "A hot journal is a rollback journal that needs to be played back in order to restore the database to a sane state.",
+    "entities": [
+      "热日志"
+    ],
+    "loc": {
+      "source": "S4",
+      "para": 116,
+      "lines": [
+        267,
+        267
+      ]
+    },
+    "source_claimed": "S4",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C36"
+  },
+  {
+    "claim": "同一个文件里的表，一个事务改到的页不论属于哪张表，都记进同一份回滚日志、共用同一个提交点",
+    "doc_line": 113,
+    "excerpt": "There can only be a single rollback journal associated with a give database and hence there can only be one write transaction open against a single database at one time.",
+    "entities": [],
+    "loc": {
+      "source": "S3",
+      "para": 379,
+      "lines": [
+        837,
+        837
+      ]
+    },
+    "source_claimed": "S3",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C37"
+  },
+  {
+    "claim": "官方说这次刷盘是为了在动数据库文件之前，确保整个回滚日志已经安全落到断电不丢的存储上",
+    "doc_line": 115,
+    "excerpt": "The reason for the flush operation in step 3.7 is to make absolutely sure that all of the rollback journal is safely on nonvolatile storage prior to making any changes to the database file itself.",
+    "entities": [],
+    "loc": {
+      "source": "S4",
+      "para": 114,
+      "lines": [
+        262,
+        262
+      ]
+    },
+    "source_claimed": "S4",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C38"
+  },
+  {
+    "claim": "pending 锁让已在读的读完、挡住新读者，免得写者永远等不到",
+    "doc_line": 125,
+    "excerpt": "A pending lock allows other processes that already have a shared lock to continue reading the database file. But it prevents new shared locks from being established.",
+    "entities": [
+      "pending"
+    ],
+    "loc": {
+      "source": "S4",
+      "para": 97,
+      "lines": [
+        223,
+        223
+      ]
+    },
+    "source_claimed": "S4",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C39"
+  },
+  {
+    "claim": "没有显式 BEGIN 时，SELECT 会自动开一个读事务",
+    "doc_line": 130,
+    "excerpt": "Any command that accesses the database (basically, any SQL command, except a few PRAGMA statements) will automatically start a transaction if one is not already in effect.",
+    "entities": [
+      "BEGIN",
+      "SELECT"
+    ],
+    "loc": {
+      "source": "S15",
+      "para": 15,
+      "lines": [
+        56,
+        56
+      ]
+    },
+    "source_claimed": "S14",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C40"
+  },
+  {
+    "claim": "要等最后一条活动语句结束才提交",
+    "doc_line": 130,
+    "excerpt": "An implicit transaction (a transaction that is started automatically, not a transaction started by BEGIN) is committed automatically when the last active statement finishes.",
+    "entities": [],
+    "loc": {
+      "source": "S15",
+      "para": 29,
+      "lines": [
+        86,
+        86
+      ]
+    },
+    "source_claimed": "S14",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C41"
+  },
+  {
+    "claim": "查询一直占着读锁，别的连接提交写入会被挡住，直到查询走完或关掉",
+    "doc_line": 130,
+    "excerpt": "An attempt to execute COMMIT might also result in an SQLITE_BUSY return code if another thread or process has an open read connection.",
+    "entities": [],
+    "loc": {
+      "source": "S15",
+      "para": 31,
+      "lines": [
+        90,
+        90
+      ]
+    },
+    "source_claimed": "S14",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C42"
+  },
+  {
+    "claim": "上面各层碰操作系统一律调 VFS，所以移植到新操作系统只需写一个新 VFS",
+    "doc_line": 134,
+    "excerpt": "Hence, porting SQLite to a new operating system is simply a matter of writing a new OS interface layer or \"VFS\".",
+    "entities": [
+      "VFS"
+    ],
+    "loc": {
+      "source": "S6",
+      "para": 21,
+      "lines": [
+        66,
+        66
+      ]
+    },
+    "source_claimed": "S6",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C43"
+  },
+  {
+    "claim": "官方崩溃测试用一个改造过的 VFS 模拟扇区写一半、写入垃圾、写入乱序，在不同时刻反复「断电」",
+    "doc_line": 136,
+    "excerpt": "The crash-test VFS can simulate incomplete sector writes, pages filled with garbage data because a write has not completed, and out of order writes, all occurring at varying points",
+    "entities": [
+      "VFS"
+    ],
+    "loc": {
+      "source": "S4",
+      "para": 208,
+      "lines": [
+        469,
+        469
+      ]
+    },
+    "source_claimed": "S4",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C44"
+  },
+  {
+    "claim": "test_multiplex.c 在 VFS 层把一个大库拆成多个小文件存放，上面六层看到的仍是一个大文件",
+    "doc_line": 138,
+    "excerpt": "This shim presents an interface to the upper six layers of SQLite that makes it look like very large files are being used",
+    "entities": [
+      "test_multiplex.c",
+      "VFS"
+    ],
+    "loc": {
+      "source": "S6",
+      "para": 55,
+      "lines": [
+        155,
+        155
+      ]
+    },
+    "source_claimed": "S6",
+    "in_doc": false,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C45"
+  },
+  {
+    "claim": "曾用于 FAT16 文件系统上超过 2 GiB 的库",
+    "doc_line": 138,
+    "excerpt": "This shim has been used, for example, to allow databases to grow larger than 2 gibibytes on FAT16 filesystems.",
+    "entities": [
+      "FAT16"
+    ],
+    "loc": {
+      "source": "S6",
+      "para": 55,
+      "lines": [
+        155,
+        155
+      ]
+    },
+    "source_claimed": "S6",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C46"
+  },
+  {
+    "claim": "加锁方式不同的几种 VFS 被两个进程同时用在一个库上，可能互相看不见锁而损坏数据库",
+    "doc_line": 138,
+    "excerpt": "If two processes are accessing the same SQLite database using different unix VFSes, they may not see each others locks and may end up interfering with one another, resulting in database corruption.",
+    "entities": [
+      "VFS"
+    ],
+    "loc": {
+      "source": "S6",
+      "para": 31,
+      "lines": [
+        94,
+        94
+      ]
+    },
+    "source_claimed": "S6",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C47"
+  },
+  {
+    "claim": "另一派以 PostgreSQL 为代表，把 SQL 变成计划节点树，执行器递归处理这棵树",
+    "doc_line": 202,
+    "excerpt": "The executor takes the plan created by the planner/optimizer and recursively processes it to extract the required set of rows.",
+    "entities": [
+      "PostgreSQL",
+      "SQL"
+    ],
+    "loc": {
+      "source": "S14",
+      "para": 19,
+      "lines": [
+        79,
+        79
+      ]
+    },
+    "source_claimed": "S15",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C48"
+  },
+  {
+    "claim": "每调用一次节点交出一行",
+    "doc_line": 202,
+    "excerpt": "Each time a plan node is called, it must deliver one more row, or report that it is done delivering rows.",
+    "entities": [],
+    "loc": {
+      "source": "S14",
+      "para": 19,
+      "lines": [
+        79,
+        79
+      ]
+    },
+    "source_claimed": "S15",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C49"
+  },
+  {
+    "claim": "SQLite 作者说从未见过对象树设计实际做到增量执行",
+    "doc_line": 202,
+    "excerpt": "This is not impossible to do, but is sufficiently difficult that I have never seen it actually done.",
+    "entities": [
+      "SQLite"
+    ],
+    "loc": {
+      "source": "S8",
+      "para": 57,
+      "lines": [
+        152,
+        152
+      ]
+    },
+    "source_claimed": "S8",
+    "in_doc": true,
+    "round": 1,
+    "excerpt_raw_hit": true,
+    "id": "C50"
+  }
+]
