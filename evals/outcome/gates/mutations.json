@@ -7107,6 +7107,359 @@
   "evidence": []
  },
  {
+  "id": "FP04-M117",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "读法句的固定引导语「读法是：」进正文（W 新增串）：应报违规词",
+  "covers": "第四轮门禁配套：W 加串",
+  "form": "行话词",
+  "expect": "flag",
+  "signal": "^FORBIDDEN WORDS DETECTED: 1 处违规",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "读法是：重复的段落只存一份。它不是新的索引服务"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": [
+   {
+    "file_has": [
+     "lab/polish/013-tinycache/forbidden.hits",
+     "[违规词] 读法是："
+    ]
+   }
+  ]
+ },
+ {
+  "id": "FP04-M118",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "读法句的固定引导语「这张图要说明的是」进正文（W 新增串）：应报违规词",
+  "covers": "第四轮门禁配套：W 加串",
+  "form": "行话词",
+  "expect": "flag",
+  "signal": "^FORBIDDEN WORDS DETECTED: 1 处违规",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "这张图要说明的是命中率随查询数上升。它不是新的索引服务"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": [
+   {
+    "file_has": [
+     "lab/polish/013-tinycache/forbidden.hits",
+     "[违规词] 这张图要说明的是"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "FP04-M119",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "读法句的固定引导语「图的结论：」进正文（W 新增串）：应报违规词",
+  "covers": "第四轮门禁配套：W 加串",
+  "form": "行话词",
+  "expect": "flag",
+  "signal": "^FORBIDDEN WORDS DETECTED: 1 处违规",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "图的结论：命中率随查询数上升。它不是新的索引服务"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": [
+   {
+    "file_has": [
+     "lab/polish/013-tinycache/forbidden.hits",
+     "[违规词] 图的结论："
+    ]
+   }
+  ]
+ },
+ {
+  "id": "FP04-M120",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "领域句与新增串撞形不撞串（「这张图要说明两件事」「读法因人而异」「图的结论离不开」都缺全角冒号或「的是」）：不报",
+  "covers": "第四轮门禁配套：W 加串：近形不报",
+  "form": "行话词",
+  "expect": "flag",
+  "signal": "^FORBIDDEN WORDS DETECTED",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "这张图要说明两件事，读法因人而异，图的结论离不开横轴与纵轴。它不是新的索引服务"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "^CLEAN PROSE OK$"
+   },
+   {
+    "file_lacks": [
+     "lab/polish/013-tinycache/forbidden.hits",
+     "[违规词]"
+    ]
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M121",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "基线的整行图注带星号与固定引导语（*图注：图 1 · …*）、成稿删掉引导语：比对前剥掉星号与前缀，不报 FIG DIFF",
+  "covers": "第四轮 A5：figs() 剥前缀：整行图注",
+  "form": "",
+  "expect": "flag",
+  "signal": "^FIG DIFF",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n",
+    "new": "*图注：图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 1080c7bf6592c379933f241ad37c075eac43e0634f0244c66219bbf3facb58e8\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "^FIG OK（基线原图 1 张、署名 1 条）$"
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M122",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "基线的图后结论句带固定引导语（图的结论：…）、成稿删掉引导语：剥前缀后逐字相同，不报 FIG DIFF",
+  "covers": "第四轮 A5：figs() 剥前缀：图后结论句",
+  "form": "",
+  "expect": "flag",
+  "signal": "^FIG DIFF",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n",
+    "new": "*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n图的结论：命中率随查询数上升。\n"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n",
+    "new": "*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n命中率随查询数上升。\n"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 03f9dc2d052611475c260e78f7a71cad9433764cb413c91fe9f828a9135c3752\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "^FIG OK（基线原图 1 张、署名 1 条）$"
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M123",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "DENSITY 提示行照常出：干净夹具没有超过 60 个表意文字的句、没有 TIP 块，开篇 33 字；只提示，不计入放行",
+  "covers": "第四轮 B3：DENSITY 只提示",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "^DENSITY: 长句 0/\\d+（0\\.0%）开篇 \\d+ 句 33 字 TIP 块 0 字$"
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M124",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "DENSITY 口径：正文里 61 个表意文字的句算长句、60 个的不算（超过 60 才算），表格行、折叠块与代码块里各一句 70 字的长句都不计，字只数表意文字；首个 TIP 块 27 字；只提示，不计入放行",
+  "covers": "第四轮 B3：DENSITY 只提示：句的切分、排除项与 60 字界",
+  "form": "",
+  "expect": "flag",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "## 2. 缓存怎么做：重复段落只存一份，三步走完",
+    "new": "缓存把反复出现的段落只存一份，模型要用的时候再去取，提示词里重复的部分因此变少，查询越多省下的越明显，段落越相似省下的空间就越可观。缓存把反复出现的段落只存一份，模型要用的时候再去取，提示词里重复的部分因此变少，查询越多省下的越明显，段落越相似省下的空间越可观。\n\n## 2. 缓存怎么做：重复段落只存一份，三步走完"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "## 2. 缓存怎么做：重复段落只存一份，三步走完",
+    "new": "缓存把反复出现的段落只存一份，模型要用的时候再去取，提示词里重复的部分因此变少，查询越多省下的越明显，段落越相似省下的空间就越可观。缓存把反复出现的段落只存一份，模型要用的时候再去取，提示词里重复的部分因此变少，查询越多省下的越明显，段落越相似省下的空间越可观。\n\n## 2. 缓存怎么做：重复段落只存一份，三步走完"
+   },
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "| 开启缓存 | 62% | 83 毫秒 |\n",
+    "new": "| 开启缓存 | 62% | 83 毫秒 |\n| 缓存把反复出现的段落只存一份，模型要用的时候再去取，提示词里重复的部分因此变少，查询越多省下的越明显，段落越相似省下的空间就越可观，表格行里的长句不计入密度统计 | 配置说明 | 备注 |\n"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "| 开启缓存 | 62% | 83 毫秒 |\n",
+    "new": "| 开启缓存 | 62% | 83 毫秒 |\n| 缓存把反复出现的段落只存一份，模型要用的时候再去取，提示词里重复的部分因此变少，查询越多省下的越明显，段落越相似省下的空间就越可观，表格行里的长句不计入密度统计 | 配置说明 | 备注 |\n"
+   },
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "增长先快后慢。",
+    "new": "增长先快后慢。缓存把反复出现的段落只存一份，模型要用的时候再去取，提示词里重复的部分因此变少，查询越多省下的越明显，段落越相似省下的空间就越可观，折叠块里的长句不计入密度统计。"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "增长先快后慢。",
+    "new": "增长先快后慢。缓存把反复出现的段落只存一份，模型要用的时候再去取，提示词里重复的部分因此变少，查询越多省下的越明显，段落越相似省下的空间就越可观，折叠块里的长句不计入密度统计。"
+   },
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "    CACHE[key] = value\n",
+    "new": "    CACHE[key] = value\n    # 缓存把反复出现的段落只存一份，模型要用的时候再去取，提示词里重复的部分因此变少，查询越多省下的越明显，段落越相似省下的空间就越可观，代码块里的注释不计入密度统计\n"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "    CACHE[key] = value\n",
+    "new": "    CACHE[key] = value\n    # 缓存把反复出现的段落只存一份，模型要用的时候再去取，提示词里重复的部分因此变少，查询越多省下的越明显，段落越相似省下的空间就越可观，代码块里的注释不计入密度统计\n"
+   },
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "## 1. 提示词越来越长，重复段落占了大头\n\n",
+    "new": "## 1. 提示词越来越长，重复段落占了大头\n\n> [!TIP]\n> 提示词越来越长的时候，重复的段落只存一份就能省下不少空间\n\n"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 f7883d7983c30d2ecfc528ffa951793bf03e267ce5735ee2379068af1e297e23\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "^DENSITY: 长句 1/\\d+（\\d+\\.\\d%）开篇 \\d+ 句 33 字 TIP 块 27 字$"
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M125",
+  "script": "FP-04",
+  "class": "benign",
+  "desc": "跨章去重的放行形态：基线在 §1、§4 各有一句带「可能」的同句，成稿删去 §1 那份、§4 的保留：只出「可能」的总数行（2 -> 1，纪要登记保留位置后放行），没有句级的限定词丢失，INV 照常通过",
+  "covers": "第四轮登记例外：套话删除与跨章去重：被删句的限定词仍在保留处",
+  "form": "",
+  "expect": "assert",
+  "signal": null,
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "再让模型按需取用。",
+    "new": "再让模型按需取用。这种设计在段落几乎不重复的场景里可能没有收益。"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 b8bf2db2d6c308721ad0a4c1e5038dd2ec7b8f6a2469c9254ffbcc196679b4ed\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [
+   {
+    "stdout_has": "^HEDGE DROP: 可能 2 -> 1$"
+   },
+   {
+    "stdout_lacks": "^HEDGE DROP: 句「"
+   },
+   {
+    "stdout_has": "^INV PASS（丢失 0 / 新增 0）$"
+   }
+  ],
+  "evidence": []
+ },
+ {
+  "id": "FP04-M126",
+  "script": "FP-04",
+  "class": "basic",
+  "desc": "套话删除的护栏：被删原文含数字 token（基线多一句「持续了 3 天」）：不走套话删除，照常报 INV FAIL，登记了也不放行",
+  "covers": "第四轮登记例外：套话删除与跨章去重：含数字 token 的句子不走套话删除",
+  "form": "",
+  "expect": "flag",
+  "signal": "^INV FAIL（丢失 1 / 新增 0）$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "lab/draft/013-tinycache.md",
+    "old": "复现实验在 2 块 GPU 上得到了一致的趋势。",
+    "new": "复现实验在 2 块 GPU 上得到了一致的趋势。复现实验前后持续了 3 天。"
+   },
+   {
+    "op": "write",
+    "file": "lab/progress.md",
+    "content": "# 进度清单\n\n- [x] Phase 4 快照 draft/013-tinycache.md sha256 0b2eb299b9acc6f08b7d2d87d78726dc4a0ed410d87eefb3173294020d631e0a\n"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": [
+   {
+    "stdout_has": "^3天$"
+   }
+  ]
+ },
+ {
   "id": "FP05-M01",
   "script": "FP-05",
   "class": "basic",
@@ -10307,6 +10660,72 @@
     "file": "doc/013-tinycache.md",
     "old": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。",
     "new": "先照常检索，拿到候选段落。这一步没有改动，关键在后面：段落送进提示词之前，先问一句「这段是不是刚见过」。\n\n有人问：“缓存会不会越存越多…”答案是不会，旧记录先换出！"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M55",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "J 新增串「材料称」进正文（流程行话）：报整词",
+  "covers": "第四轮门禁配套：J 加串",
+  "form": "行话词",
+  "expect": "flag",
+  "signal": "^JARGON: 行 \\d+: 材料称$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "材料称缓存条目上限为五条。它不是新的索引服务"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M56",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "J 新增串「不给出没有实测过」进正文（写作规约原文）：报整词",
+  "covers": "第四轮门禁配套：J 加串",
+  "form": "行话词",
+  "expect": "flag",
+  "signal": "^JARGON: 行 \\d+: 不给出没有实测过$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "成稿不给出没有实测过的倍数。它不是新的索引服务"
+   }
+  ],
+  "env": {},
+  "pre": [],
+  "asserts": [],
+  "evidence": []
+ },
+ {
+  "id": "FP09-M57",
+  "script": "FP-09",
+  "class": "basic",
+  "desc": "J 新增串「读法是：」进正文（模板腔，也是 W 的串）：报整词",
+  "covers": "第四轮门禁配套：J 加串",
+  "form": "行话词",
+  "expect": "flag",
+  "signal": "^JARGON: 行 \\d+: 读法是：$",
+  "ops": [
+   {
+    "op": "replace",
+    "file": "doc/013-tinycache.md",
+    "old": "它不是新的索引服务",
+    "new": "读法是：命中率随查询数上升。它不是新的索引服务"
    }
   ],
   "env": {},

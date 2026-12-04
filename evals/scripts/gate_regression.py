@@ -242,6 +242,8 @@ _FP04_BLOCK_TAGS = tuple((k, t) for k, t in _FP04_PATCH_TAGS if k not in ("patch
 # 成稿结构三类：TEMPLATE HEADING 与 EMPTY SECTION 进放行条件，SECTION THIN 只提示；末行是三类的处数汇总
 _FP04_STRUCT_TAGS = (("template_heading", "TEMPLATE HEADING: "), ("empty_section", "EMPTY SECTION: "), ("section_thin", "SECTION THIN: "))
 _STRUCT_RE = re.compile(r"^== 模板标题 (\d+) 处 · 空节 (\d+) 处 · 过薄节 (\d+) 处 ==$", re.M)
+# 密度提示行：长句（超过 60 个表意文字的句）a 句、全文 b 句、占比保留一位小数；开篇（首个二级标题之前的正文）c 句 d 字；首个 TIP 块 e 字。只提示，不计入放行
+_DENSITY_RE = re.compile(r"^DENSITY: 长句 (\d+)/(\d+)（(\d+\.\d)%）开篇 (\d+) 句 (\d+) 字 TIP 块 (\d+) 字$", re.M)
 
 
 def parse_fp04(out: str) -> dict:
@@ -280,6 +282,15 @@ def parse_fp04(out: str) -> dict:
         sig[key] = [l for l in L if l.startswith(tag)]
     st = _STRUCT_RE.search(out)
     sig["struct"] = [int(x) for x in st.groups()] if st else None  # 汇总行应等于三类明细行数，干净夹具上由提示性信号核对
+    # DENSITY 只提示，不进放行条件；占比须是 a/b 的百分比保留一位小数（差容半个单位，容掉 awk 与 Python 浮点末位的差；b 为 0 时占比记 0.0）
+    dn = _DENSITY_RE.search(out)
+    sig["density"] = None
+    sig["density_consistent"] = False
+    if dn:
+        a, b, pc, c, d, e = dn.groups()
+        a, b = int(a), int(b)
+        sig["density"] = {"long": a, "sent": b, "pct": pc, "open_sent": int(c), "open_chars": int(d), "tip_chars": int(e)}
+        sig["density_consistent"] = abs(float(pc) - (100 * a / b if b else 0)) < 0.05 + 1e-9
     pw = _PATCH_WORDS_RE.search(out)
     sig["patch_words"] = dict(zip(("rows", "frags", "total", "miss"), map(int, pw.groups()))) if pw else None  # 纪要无登记行或 PATCH NONE 时不出
     # 只因补阙超出的照常出闸（final-polish §5.3）：首轮（基线目录 draft）超出不多于 PATCH WORDS 的合计即算补阙超出，合计最多按 PATCH_CAP 计；
@@ -396,6 +407,7 @@ ADVISORY_CLEAN = {"SR-01": lambda p: p["signals"].get("unit_miss_items") == [] a
                   "FP-07": lambda p: p["signals"].get("none_reported") is True,
                   "FP-09": lambda p: p["signals"].get("consistent") is True,
                   "FP-04": lambda p: ((p["signals"].get("freq_lines") or 0) == 0 and p["signals"].get("words") is not None
+                                      and p["signals"].get("density") is not None and p["signals"].get("density_consistent") is True
                                       and not p["signals"].get("patch_thin") and p["signals"].get("struct") == [0, 0, 0]
                                       and (p["signals"].get("patch_words") or {}).get("miss", 0) == len(p["signals"].get("patch_lost", [])))}
 
@@ -575,7 +587,8 @@ def clip(text: str, n: int) -> str:
 KEY_LINES = {
     "SR-01": r"^(?![0-9a-f]{40})(?!==)", "SR-03": r".",
     "SR-04": r"MISS|DRIFT|UNREG|UNANCHORED|UNRESOLVED|COUNTS|COVERAGE|QUAL|LANDING|^WORDS|^ABORT|REFS|REUSE|^MECH|^COV|^TIER|^FIRST",
-    "FP-04": r"BASELINE|NUM MOVED|INV |FENCE|REFS|FIG|HEDGE|FORBIDDEN|CLEAN|^WORDS|^PATCH|== END|ABORT|^TEMPLATE|^EMPTY|^SECTION|== 模板", "FP-05": r"ANCHOR",
+    "FP-04": r"BASELINE|NUM MOVED|INV |FENCE|REFS|FIG|HEDGE|FORBIDDEN|CLEAN|^WORDS|^PATCH|== END|ABORT|^TEMPLATE|^EMPTY|^SECTION|== 模板|^DENSITY",
+    "FP-05": r"ANCHOR",
     "FP-06": r"STALE|INBOUND", "FP-07": r"^open |^WARN|^[0-9]+:|（无）|== END|ABORT",
     "FP-08": r"CHECKED|EMPTY|NO QUOTE|QUOTE MISS|OUTSIDE TERM|VERBATIM|== END|ABORT",
     "FP-09": r"PRE-CHECK|ABBR|JARGON|NO BRIDGE|FOLD KEY|^WARN|== END|^ABORT",
@@ -1406,7 +1419,7 @@ def write_summary(path: Path, results: dict, cmp: dict) -> None:
     L.append("")
     L.append(f"- 干净夹具：{'全部全绿' if T['clean_all_green'] else '未全绿：' + '、'.join(bad)}"
              f"{'' if full else '（只跑了 ' + '、'.join(ran) + '）'}。共 {S['clean_runs']} 次干净运行：{how}。")
-    L.append(f"- 其余计数：变换断言（FP-07 生成器产物、SR01-M10 转换结果与内置断言）{T['transform']} 个，成立 {T['transform_ok']} 个；入参误用 {T['usage']} 个，ABORT 拦住 {T['abort']} 个、"
+    L.append(f"- 其余计数：变换断言（FP-07 生成器产物、SR01-M10 转换结果、FP-04 登记例外与内置断言）{T['transform']} 个，成立 {T['transform_ok']} 个；入参误用 {T['usage']} 个，ABORT 拦住 {T['abort']} 个、"
              f"静默通过 {T['usage'] - T['abort'] - T['misjudge']} 个、误判 {T['misjudge']} 个；夹具或脚本错误 {T['errors']} 个。")
     if S["invariants"]["total"]:
         L.append(f"- 内置断言（SR-04 与 FP-04 抽取产物的字数口径）：{S['invariants']['ok']}/{S['invariants']['total']} 成立，"
@@ -1526,10 +1539,11 @@ def write_summary(path: Path, results: dict, cmp: dict) -> None:
              "另有 FIRST MISSING 与 TIER MISMATCH 计入 Phase 4 出口放行；MECH SHRUNK、COV NOFREEZE 只提示；"
              "FP-04 要求 BASELINE 行带基线所在目录、无 NUM MOVED、INV PASS、FENCE OK、REFS OK、FIG OK、无 HEDGE DROP、CLEAN PROSE OK、"
              "无 PATCH LOST、PATCH NOT NEW、PATCH NONE、TEMPLATE HEADING、EMPTY SECTION，无 WORDS OVER 或首轮（基线目录 draft）超出不多于 PATCH WORDS 的合计（合计最多按 800 计，PATCH OVER 只提示额度已封顶；只因补阙超出的照常出闸；回 Phase 4 重跑的基线目录是 draft-r<n>，报出即 FAIL），"
-             "且有 `== END ==`；FP-05 看 ANCHOR MISS COUNT；"
+             "且有 `== END ==`（`DENSITY` 行只提示长句、开篇与首个 TIP 块的句数字数，不计入放行）；FP-05 看 ANCHOR MISS COUNT；"
              "FP-06 看有无 STALE INBOUND 行；FP-07 是生成器，跑到 `== END ==` 且无 WARN 行算完成，内容由 mutation 自带的断言判；FP-08 三节全空为过（EMPTY INPUT、NO QUOTE 落在摘引一节）；"
              "FP-09 要求有 `== END ==`、PRE-CHECK 汇总行候选合计为 0、四节无候选行且无 WARN 行，带 asserts 的不应报变体另须断言成立。"
-             "REUSE HITS、QUAL WARN、PATCH THIN、PATCH OVER、SECTION THIN、MECH SHRUNK、COV NOFREEZE、MECH NONE 与视觉依赖候选是提示性输出，只在带 signal 的 mutation 里当检出依据；MECH NONE 只在非论文类且识别不到机制小节时出。SR-06 不执行，只用合成进程表单测其选进程的 awk 程序。")
+             "REUSE HITS、QUAL WARN、PATCH THIN、PATCH OVER、SECTION THIN、DENSITY、MECH SHRUNK、COV NOFREEZE、MECH NONE 与视觉依赖候选是提示性输出，只在带 signal 的 mutation 里当检出依据；MECH NONE 只在非论文类且识别不到机制小节时出；"
+             "DENSITY 行在干净夹具上核对它照常出、占比与长句数自洽，口径（超过 60 个表意文字的句算长句，表格行、折叠块、标题、代码围栏与参考条目不计）由带 asserts 的 mutation 把关。SR-06 不执行，只用合成进程表单测其选进程的 awk 程序。")
     L.append("- 不在范围内：SR-01 的 repo、tex 分支，SR-05、SR-06 的真实执行，Linux 宿主（mawk、gawk 已用 brew 构建实测，Debian 构建的 mawk、GNU grep 与 bash 5 仍未验证），真实 lab 数据上的误报率。")
 
     sec += 1

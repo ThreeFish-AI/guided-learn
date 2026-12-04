@@ -13,7 +13,7 @@
 mutation 字段：
     id、script、class（basic 脚本声称要拦的基础错误 / silent 静默通过形态 / benign 不应报的干净变体 / usage 入参误用）、
     desc、covers（对应的 u8 发现号或 u10 编号）、form（任务点名的形态标签，可多个，用 / 分隔）、
-    expect（flag 应报出 / assert 按 asserts 判：FP-07 生成器的产物断言与 SR01-M10 的转换结果断言）、signal（期望出现的 stdout 正则，可选）、
+    expect（flag 应报出 / assert 按 asserts 判：FP-07 生成器的产物断言、SR01-M10 的转换结果断言与 FP-04 登记例外的输出形态）、signal（期望出现的 stdout 正则，可选）、
     ops（replace / append / write / delete / delete_dir / truncate_at / copy / crlf / script_replace）、env（GL_* 覆盖，{WS} 为运行副本根；
     SR-04 可覆盖 GL_WL、GL_WLS、GL_INC，FP-04 可覆盖 GL_WL、GL_R）、
     pre（先跑的脚本）、asserts（expect=assert 时的判定；benign 带 asserts 时须同时成立，否则记误报）、evidence（只记录不判定，用来证明改动确实造成了描述的现象）。
@@ -147,6 +147,11 @@ def sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def ideographs(text: str) -> int:
+    """表意文字数，口径同 FP-04 结构 awk 里的 wcjk：CJK 统一表意文字（U+4E00 起）、扩展区（按字节区间落在 U+3380 到 U+37FF）与兼容表意文字（U+F900 起）。"""
+    return sum(1 for ch in text if 0x4E00 <= ord(ch) <= 0x9FFF or 0x3380 <= ord(ch) <= 0x37FF or 0xF900 <= ord(ch) <= 0xFAFF)
+
+
 def reg(s: "Sim", *rels) -> dict:
     """重写进度清单，登记改动后草稿（或指定基线文件）的 sha256：FP-04 要求基线已登记，改了草稿的 mutation 末尾都要补这一步。"""
     rels = rels or (DRAFT,)
@@ -175,8 +180,11 @@ def define_all(clean: Path) -> list:
     def add(mid, script, cls, desc, ops, covers="", form="", expect="flag", signal=None, env=None, pre=None, asserts=None,
             evidence=None):
         s = Sim(mid, clean)
+        ops = ops(s)
+        if any(not isinstance(op, dict) for op in ops):
+            raise SystemExit(f"[{mid}] ops 里有不是 op 的元素（both() 一类助手返回列表，多个要用 + 接起来，不能再套一层列表）")
         muts.append({"id": mid, "script": script, "class": cls, "desc": desc, "covers": covers, "form": form,
-                     "expect": expect, "signal": signal, "ops": ops(s), "env": env or {}, "pre": pre or [],
+                     "expect": expect, "signal": signal, "ops": ops, "env": env or {}, "pre": pre or [],
                      "asserts": asserts or [], "evidence": evidence or []})
 
     # ====================================================================== SR-01 通读门禁
@@ -918,6 +926,46 @@ def define_all(clean: Path) -> list:
         lambda s: [s.rep(NOTE, "## 4. 局限：长对话没验证，段落少重复时没收益\n\n", "## 4. 局限：长对话没验证，段落少重复时没收益\n\n### 7.1. 成立条件\n\n段落反复出现时才值得缓存。\n\n")], signal=r"^FORBIDDEN WORDS DETECTED",
         covers=A14 + "：带编号的模板标题不算", form="裸露字段标签")
 
+    # ---- 第四轮：W 加 3 串（读法句的固定引导语）、figs() 剥图注与结论句句首的固定引导语、DENSITY 提示行、两类登记例外（套话删除、跨章去重）的机械面
+    W4, A5, K4, K6 = "第四轮门禁配套：W 加串", "第四轮 A5：figs() 剥前缀", "第四轮 B3：DENSITY 只提示", "第四轮登记例外：套话删除与跨章去重"
+    lead_in = lambda text: lambda s: [s.rep(NOTE, "它不是新的索引服务", text + "它不是新的索引服务")]  # noqa: E731  成稿 §1 加一句，草稿不动
+    for mid, word, sent in (("FP04-M117", "读法是：", "读法是：重复的段落只存一份。"), ("FP04-M118", "这张图要说明的是", "这张图要说明的是命中率随查询数上升。"),
+                            ("FP04-M119", "图的结论：", "图的结论：命中率随查询数上升。")):
+        add(mid, "FP-04", "basic", f"读法句的固定引导语「{word}」进正文（W 新增串）：应报违规词", lead_in(sent), signal=HIT, covers=W4, form="行话词",
+            evidence=[fh(FORB, "[违规词] " + word)])
+    add("FP04-M120", "FP-04", "benign", "领域句与新增串撞形不撞串（「这张图要说明两件事」「读法因人而异」「图的结论离不开」都缺全角冒号或「的是」）：不报",
+        lead_in("这张图要说明两件事，读法因人而异，图的结论离不开横轴与纵轴。"), signal=r"^FORBIDDEN WORDS DETECTED", covers=W4 + "：近形不报", form="行话词",
+        asserts=[{"stdout_has": r"^CLEAN PROSE OK$"}, fl(FORB, "[违规词]")])
+    CAP = "*图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n"
+    FIGOK = {"stdout_has": r"^FIG OK（基线原图 1 张、署名 1 条）$"}
+    add("FP04-M121", "FP-04", "benign", "基线的整行图注带星号与固定引导语（*图注：图 1 · …*）、成稿删掉引导语：比对前剥掉星号与前缀，不报 FIG DIFF",
+        lambda s: [s.rep(DRAFT, CAP, "*图注：图 1 · 原文图 2 展示了缓存命中率随查询数增长的走势*\n"), reg(s)], signal=r"^FIG DIFF", covers=A5 + "：整行图注",
+        asserts=[FIGOK])
+    add("FP04-M122", "FP-04", "benign", "基线的图后结论句带固定引导语（图的结论：…）、成稿删掉引导语：剥前缀后逐字相同，不报 FIG DIFF",
+        lambda s: [s.rep(DRAFT, CAP, CAP + "图的结论：命中率随查询数上升。\n"), s.rep(NOTE, CAP, CAP + "命中率随查询数上升。\n"), reg(s)],
+        signal=r"^FIG DIFF", covers=A5 + "：图后结论句", asserts=[FIGOK])
+    D61 = "缓存把反复出现的段落只存一份，模型要用的时候再去取，提示词里重复的部分因此变少，查询越多省下的越明显，段落越相似省下的空间就越可观"
+    D60 = "缓存把反复出现的段落只存一份，模型要用的时候再去取，提示词里重复的部分因此变少，查询越多省下的越明显，段落越相似省下的空间越可观"
+    TIP = "提示词越来越长的时候，重复的段落只存一份就能省下不少空间"
+    if (ideographs(D61), ideographs(D60), ideographs(TIP)) != (61, 60, 27):
+        raise SystemExit(f"DENSITY 用例的句长须为 61、60、27 个表意文字：得到 {ideographs(D61)}、{ideographs(D60)}、{ideographs(TIP)}")
+    add("FP04-M123", "FP-04", "benign", "DENSITY 提示行照常出：干净夹具没有超过 60 个表意文字的句、没有 TIP 块，开篇 33 字；只提示，不计入放行", lambda s: [],
+        asserts=[{"stdout_has": r"^DENSITY: 长句 0/\d+（0\.0%）开篇 \d+ 句 33 字 TIP 块 0 字$"}], covers=K4)
+    add("FP04-M124", "FP-04", "benign", "DENSITY 口径：正文里 61 个表意文字的句算长句、60 个的不算（超过 60 才算），表格行、折叠块与代码块里各一句 70 字的长句都不计，字只数表意文字；首个 TIP 块 27 字；只提示，不计入放行",
+        lambda s: both(s, H2, D61 + "。" + D60 + "。\n\n" + H2)
+                  + both(s, "| 开启缓存 | 62% | 83 毫秒 |\n", "| 开启缓存 | 62% | 83 毫秒 |\n| " + D61 + "，表格行里的长句不计入密度统计 | 配置说明 | 备注 |\n")
+                  + both(s, "增长先快后慢。", "增长先快后慢。" + D61 + "，折叠块里的长句不计入密度统计。")
+                  + both(s, "    CACHE[key] = value\n", "    CACHE[key] = value\n    # " + D61 + "，代码块里的注释不计入密度统计\n")
+                  + [s.rep(NOTE, H1 + "\n\n", H1 + "\n\n> [!TIP]\n> " + TIP + "\n\n"), reg(s)],
+        asserts=[{"stdout_has": r"^DENSITY: 长句 1/\d+（\d+\.\d%）开篇 \d+ 句 33 字 TIP 块 27 字$"}], covers=K4 + "：句的切分、排除项与 60 字界")
+    add("FP04-M125", "FP-04", "benign", "跨章去重的放行形态：基线在 §1、§4 各有一句带「可能」的同句，成稿删去 §1 那份、§4 的保留：只出「可能」的总数行（2 -> 1，纪要登记保留位置后放行），没有句级的限定词丢失，INV 照常通过",
+        lambda s: [s.rep(DRAFT, "再让模型按需取用。", "再让模型按需取用。这种设计在段落几乎不重复的场景里可能没有收益。"), reg(s)], expect="assert",
+        asserts=[{"stdout_has": r"^HEDGE DROP: 可能 2 -> 1$"}, {"stdout_lacks": r"^HEDGE DROP: 句「"}, {"stdout_has": r"^INV PASS（丢失 0 / 新增 0）$"}],
+        covers=K6 + "：被删句的限定词仍在保留处")
+    add("FP04-M126", "FP-04", "basic", "套话删除的护栏：被删原文含数字 token（基线多一句「持续了 3 天」）：不走套话删除，照常报 INV FAIL，登记了也不放行",
+        lambda s: [s.rep(DRAFT, "复现实验在 2 块 GPU 上得到了一致的趋势。", "复现实验在 2 块 GPU 上得到了一致的趋势。复现实验前后持续了 3 天。"), reg(s)],
+        signal=r"^INV FAIL（丢失 1 / 新增 0）$", covers=K6 + "：含数字 token 的句子不走套话删除", evidence=[{"stdout_has": r"^3天$"}])
+
     # ====================================================================== FP-05 锚点
     add("FP05-M01", "FP-05", "basic", "页内锚链接的目标标题被改写", lambda s: [s.rep(NOTE, "### 2.2 查缓存", "### 2.2 查缓存与换出")])
     add("FP05-M02", "FP-05", "basic", "跨文档锚链接的目标标题被他文改写", lambda s: [s.rep(OTHER, "## 落库与映射", "## 落库、映射与回滚")])
@@ -1245,6 +1293,13 @@ def define_all(clean: Path) -> list:
     add("FP09-M44", "FP-09", "benign", "含「…」与弯引号的正常段落（无行话、无缩写）：不报",
         lambda s: [s.rep(NOTE, NB, NB + "\n\n有人问：“缓存会不会越存越多…”答案是不会，旧记录先换出！")], signal=r"^(ABBR|JARGON|NO BRIDGE|FOLD KEY): 行", form="全角标点",
         covers="省略号与弯引号不进任何候选")
+
+    # ---- 第四轮：J 加 22 串（流程行话、写作规约原文与模板腔；含 W 的 3 串，守「W 的串要么本身在 J 里，要么被 J 里的短词覆盖」）
+    J4 = "第四轮门禁配套：J 加串"
+    for mid, word, sent, note in (("FP09-M55", "材料称", "材料称缓存条目上限为五条。", "流程行话"), ("FP09-M56", "不给出没有实测过", "成稿不给出没有实测过的倍数。", "写作规约原文"),
+                                  ("FP09-M57", "读法是：", "读法是：命中率随查询数上升。", "模板腔，也是 W 的串")):
+        add(mid, "FP-09", "basic", f"J 新增串「{word}」进正文（{note}）：报整词", lambda s, sent=sent: [s.rep(NOTE, "它不是新的索引服务", sent + "它不是新的索引服务")],
+            signal="^JARGON: 行 \\d+: " + word + "$", covers=J4, form="行话词")
     return muts
 
 

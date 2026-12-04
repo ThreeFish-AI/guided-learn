@@ -7,7 +7,7 @@
 | 层 | 回答什么问题 | 脚本或评测集 | 指标 | 样本量 | 判据 | 成本量级 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | L0 触发 | 该用本 Skill 的请求会不会触发，不该用的会不会误触 | [run_trigger_eval.py](scripts/run_trigger_eval.py)；[trigger-evals.json](trigger-evals.json)、[heldout-trigger-evals.json](heldout-trigger-evals.json)、[trigger-evals-v2-heldout.json](trigger-evals-v2-heldout.json) | 应触发召回率、不应触发误触率，分开报 | 现有三集 24、20、34 条，每条 3 次；协议设计值为正负例各至少 100 | 新版误触率上界不高于旧版加 5 个点，召回率下界不低于旧版减 5 个点 | 每条每次一次无头调用，启动到首个工具调用约 110 到 215 秒；单臂三集全跑约 240 次调用（含 3 条正向对照） |
-| L1 门禁回归 | references 内嵌的门禁脚本拦不拦得住已知错误形态、会不会误报干净稿 | [gate_regression.py](scripts/gate_regression.py)；夹具与 mutation 在 [outcome/gates/](outcome/gates/) | mutation 检出率、干净变体误报率、入参误用 ABORT 率 | 411 个 mutation、14 次干净运行 | 静默通过 0、误报 0、干净夹具全绿 | 不调模型，全量约 10 分钟 |
+| L1 门禁回归 | references 内嵌的门禁脚本拦不拦得住已知错误形态、会不会误报干净稿 | [gate_regression.py](scripts/gate_regression.py)；夹具与 mutation 在 [outcome/gates/](outcome/gates/) | mutation 检出率、干净变体误报率、入参误用 ABORT 率 | 424 个 mutation、14 次干净运行 | 静默通过 0、误报 0、干净夹具全绿 | 不调模型，全量约 10 分钟 |
 | L2 Checker 错误注入 | 源稿对账的 Checker 能否判出注入的事实错误，又不冤枉干净论断 | [checker_injection.py](scripts/checker_injection.py)；冻结的 claim 集与注入集在 [outcome/injection/](outcome/injection/README.md) | 注入检出率（TPR，分「限定格判丢失」与「别处检出」两列）、干净判完整支持率（TNR），按十一类注入分列、限定词丢失再分四个子型，附限定格四值的取值分布 | 每份材料干净 50 条加注入 50 条；协议设计值为两类各 100 以上 | TPR 下界不低于 0.80，TNR 下界不低于 0.90；改后对现行的两臂对比另按预注册：限定词家族 TPR 配对差方向为升，TNR 按同一批干净行配对、下界不低于现行臂减 5 个点，其余四类（`--per-type` 示例里的 number_unit、range_narrow、range_extend、term_swap）TPR 不低于现行臂 | 每份材料出题与 Checker 合计 5 到 10 次调用，Checker 带只读工具、单次至多 900 秒 |
 | L3 读者学习增益 | 只凭成稿，拿不到其他输入的读者代理能不能答对预注册题 | [reader_probe.py](scripts/reader_probe.py)；题库在 [outcome/test-banks/](outcome/test-banks/README.md)，现有六份：三份旧材料（Hybrid Clock、arXiv:2611.34662v1、SQLite 架构文档）加三份新的 held-out 材料（arXiv:2611.34615v1、colibri README、Cloudflare QuePaxa） | pass¹、pass³、闭卷先验可答率、normalized gain，按测项与迁移距离分层 | 每份材料 8 到 12 题，开卷每题 3 次，闭卷每个题库 1 遍 | 新版对旧版非劣：配对差的 95% CI 下界不低于事先定的非劣幅度 | 每份文档约「题数 × 次数 × 2」次调用（读者与判分各一），闭卷另计一遍 |
 | L4 可读性盲评 | 同一信源的两份成稿哪份更好读 | [judge_pairwise.py](scripts/judge_pairwise.py) | 去平局的决定性胜率与含平局胜率、12 项检查表逐项通过率、机械字数比 | 每对 3 位判官、奇偶换序；pilot 30 对，确认性 200 个决定性比较 | pilot 胜率不低于 0.70，确认性胜率 CI 下界高于 0.50 | 每对「判官数」次调用 |
@@ -66,6 +66,7 @@ L5 的数字直接取自每次运行写下的运行回执 `run-receipt.json`（�
 | [measure_tokens.py](scripts/measure_tokens.py) | SKILL.md 正文的 Token 实测，配对基线差值法，禁用工具与钩子 | `python3 -I evals/scripts/measure_tokens.py .temp/tokens.json <不含 CLAUDE.md 的空目录> SKILL.md` |
 | [reader_probe.py](scripts/reader_probe.py) | L3：读者代理闭卷与开卷作答，grading 代理逐要点判分 | `python3 -I evals/scripts/reader_probe.py --doc <成稿> --label new --bank evals/outcome/test-banks/<材料>.json --reader-model haiku --skill-dir <冻结快照> --runs 3` |
 | [judge_pairwise.py](scripts/judge_pairwise.py) | L4：同信源两份成稿的换序多判官盲评；`--pack` 另做真人校准的匿名出包，不调模型 | `python3 -I evals/scripts/judge_pairwise.py --a <旧成稿> --b <新成稿> --judges 3 --skill-dir <冻结快照>` |
+| [reader_noninf.py](scripts/reader_noninf.py) | L3 的配对差与非劣判定：新成稿对各基线逐题配对，题级簇 bootstrap 区间，按预注册的判定词下结论 | `python3 -I evals/scripts/reader_noninf.py --new r4 --baseline r3,noskill,noskill2 --seed 20261204 --B 10000` |
 | [stats.py](scripts/stats.py) | 各层共用的区间、配对检验、效应量、多重校正与样本量 | `python3 -I evals/scripts/stats.py mcnemar --data '{"b":2,"c":8}'` |
 | [checker_injection.py](scripts/checker_injection.py) | L2：对干净 claim 做十一类确定性注入（限定词丢失分四个子型），派全新 Checker 判定；协议取「Checker 口径」小节、到「覆盖对账」小节前截断 | `python3 -I evals/scripts/checker_injection.py --source <S1 快照> --arm old --skill-dir <旧版目录> --items <新臂产物目录>/items.json` |
 
@@ -86,25 +87,26 @@ judge_pairwise.py 的出包模式写成 `python3 -I evals/scripts/judge_pairwise
 [gate_regression.py](scripts/gate_regression.py) 按「文件、所在小节标题、小节内代码围栏序号」定位 references 里的 11 段 bash 围栏，其中 SR-01、SR-03、SR-04（source-reading）与 FP-04 到 FP-09（final-polish）9 段在合成夹具上实跑，SR-05（起 Chrome 的启动脚本）与 SR-06（含 kill、pkill、rm 的浏览器终扫）只抽取不执行。判定只看 stdout 的标签与计数，不看退出码。
 
 - **运行顺序**：`all` 依次执行 extract、build-fixtures、gen-mutations、run、sr06-unit。单独跑 `run` 时，同一 `--out` 下必须先有 extract 与 build-fixtures 的产物，新的 `--out` 目录缺 `index.json` 时 run 直接 ABORT。
-- **现行数字**（全量回归，夹具指纹 97e5c68921e7）：干净运行 14 次全绿；mutation 411 个，应报 255 个全部拦住（Wilson 95% CI 下界 0.985），静默通过 0；不应报 139 个，误报 0（误报率上界 0.027）；入参误用 22 个全部 ABORT；变换断言（FP-07 生成器产物、SR01-M10 转换结果与 5 条内置断言）22 个全部成立；SR-06 选进程单测 15/15 通过；SR-04 在 GNU sed 4.10 下重跑 116 次，判定与 BSD sed 全部一致。
+- **现行数字**（全量回归，夹具指纹 97e5c68921e7）：干净运行 14 次全绿；mutation 424 个，应报 262 个全部拦住（Wilson 95% CI 下界 0.986），静默通过 0；不应报 144 个，误报 0（误报率上界 0.025）；入参误用 22 个全部 ABORT；变换断言（FP-07 生成器产物、SR01-M10 转换结果、FP04-M125 登记例外与 5 条内置断言）23 个全部成立；SR-06 选进程单测 15/15 通过；SR-04 在 GNU sed 4.10 下重跑 116 次，判定与 BSD sed 全部一致。
 
 | 脚本 | mutation | 应报 | 拦住 | 不应报 | 误报 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | SR-01 | 22 | 19 | 19 | 2 | 0 |
 | SR-03 | 23 | 20 | 20 | 3 | 0 |
 | SR-04 | 116 | 73 | 73 | 42 | 0 |
-| FP-04 | 115 | 77 | 77 | 38 | 0 |
+| FP-04 | 125 | 81 | 81 | 43 | 0 |
 | FP-05 | 20 | 10 | 10 | 10 | 0 |
 | FP-06 | 17 | 12 | 12 | 5 | 0 |
 | FP-07 | 21 | 4 | 4 | 2 | 0 |
 | FP-08 | 23 | 14 | 14 | 9 | 0 |
-| FP-09 | 54 | 27 | 27 | 27 | 0 |
+| FP-09 | 57 | 30 | 30 | 27 | 0 |
 
-入参误用计入应报，以 ABORT 为拦住；应报、不应报之外的 17 条是 expect 为 assert 的变换断言（FP-07 的 15 条、SR01-M10 与 SR04-M70），连同 5 条内置断言单独计数。
+入参误用计入应报，以 ABORT 为拦住；应报、不应报之外的 18 条是 expect 为 assert 的变换断言（FP-07 的 15 条、SR01-M10、SR04-M70 与 FP04-M125），连同 5 条内置断言单独计数。
 
 - **夹具要点**：SR-01 的 html 干净用例运行前做首次运行预处理（删 `lab/sources/S0.txt` 与 `lab/units.txt`，清空 sources.md 里 S0 行的 sha256），否则它与 SR01-M09 的输入完全相同，干净用例与 mutation 无法同时成立。干净夹具含 `lab/pending.md`（K1 到 K8）与 `lab/progress.md`（登记基线草稿 sha256）：SR-04 第 3 段以 pending.md 为严格分母，缺表或 K 行与回执不逐一对应即 ABORT；FP-04 在基线 sha256 未登记时 ABORT。FP-08 的输入是作答原文，摘引与复述句由脚本抽取后覆盖写入 quotes.txt、retell.txt，夹具不预置这两个文件。对账回执的限定格按「Checker 口径」四选一写：K2、K3 写 `保留：出处段限定词→句中对应写法`，其余各行的逐字摘录不含一档词、写 `无`；裸 `保留` 报 `QUAL BAD NONE`，摘录含一档词而写裸 `无` 报 `QUAL BARE NONE`。U1 到 U7 各一条已覆盖的 V 行（落点摘引逐字落在草稿与成稿的同一行、不少于 6 个表意文字，各行各摘各的），U8 去向为不讲、不进对账；覆盖表上方没有 `类型：论文` 行，论文类靠单元名以节号起头兜底判定，成稿的「查缓存」小节带一道自测题（答案放在 summary 为「答案与解析」的折叠块里，SR-04 靠它认机制小节），`COVERAGE` 进对账 8。夹具生成后先在夹具上跑一次 SR-01，写出覆盖表冻结件 `lab/cov-frozen.txt` 并把 `COV FROZEN` 行登记进 `progress.md`；`lab/draft/first.md` 是首稿快照，SR-04 出 `WORDS FIRST` 与 `MECH WORDS`（首稿等于出口稿，不出 `MECH SHRUNK`）。`lab/polish-log.md` 照 final-polish §6 模板一行一条登记一条外行补阙（`- 外行补阙：` 后接位置、缺陷类型、新增文字、出处四格），新增文字在成稿的「查缓存」小节、不在草稿：FP-04 报 `PATCH WORDS: 登记 1 行 / 受查 1 段 / 合计 12 字 / 未命中 0 段`，不出 `PATCH THIN` 提示行（登记格过短只提示、不计入放行条件，干净夹具也不该出）。对账回执末尾的 `WORDS`、`COUNTS`、`COVERAGE` 回执行照 source-reading §3 模板手抄，没有脚本读它，不参与判定。
 - **SR-06 输出标签**：终扫的标签为 REAP、LEFT、ROW STALE、ROW OPEN、ROW BAD、PID REUSED、PS BLIND、REGISTERED ROWS、BROWSER LEFT COUNT、UNCLOSED ROWS、BROWSERS NONE；有问题退 1，干净退 0。整段不在回归里执行，选进程的 awk 逻辑由 `sr06-unit` 子命令单测：从抽出的 SR-06.sh 取 scan() 的 awk 程序，只喂合成进程表与登记表，不调用 ps、kill、pkill、rm。
 - **工具链**：数字按 macOS 自带的 BSD awk 20200816 与 BSD sed 统计；brew 构建的 mawk 1.3.4 与 gawk 5.4.2 各用 `--awk` 整轮重跑一遍，`--compare` 与 BSD awk 那次的结果逐条对比、差异清单为空（另逐字段比 stdout 与 stderr：mawk 全同，gawk 只有 `FP04-M18` 两行 `NUM MOVED` 先后次序相反，是 awk 里 `for (k in b)` 的遍历顺序随实现而异的行序噪声）；Debian 构建的 mawk、GNU grep 与 bash 5 仍未验证。
+- **词表、图注前缀、密度提示与登记例外的用例**：FP-04 这边，`W` 收的三个读法句引导语（读法是：、这张图要说明的是、图的结论：）各有一条应报（FP04-M117 到 M119），一条只撞形不撞串的领域句不应报（M120）；`figs()` 剥固定引导语的两处各有一条不应报（M121 是带星号的整行图注，M122 是图后结论句，都是基线带引导语、成稿删掉）；`DENSITY` 行一条核对它照常出（M123），一条核对口径（M124：61 个表意文字的句算长句、60 个的不算，表格行、折叠块与代码块里的长句不计，首个 TIP 块只报字数），两条都只提示；两类登记例外一条是跨章去重的放行形态（M125：只出限定词的总数行、没有句级丢失行，按 asserts 判），一条是含数字 token 的句子不走套话删除（M126：照常报 `INV FAIL`）。FP-09 这边，`J` 里取三条串各报一条应报（FP09-M55 到 M57，其中 M57 用的是 `W` 里的串）。这些用例盯的是 final-polish §4.1 与 §5.2 两段脚本里的对应逻辑，逻辑回退时它们报放过或误报。
 
 ## 8. 改版前基线
 
@@ -118,4 +120,4 @@ judge_pairwise.py 的出包模式写成 `python3 -I evals/scripts/judge_pairwise
 | 触发评测 | 旧版 description 在三个评测集（in-sample 24 条与 20 条、held-out 34 条）上各跑 3 次，结果见评测报告 |
 | Checker 错误注入（旧协议，两份成稿各 50 条干净加 50 条注入） | 注入检出合计 77/100（Wilson 95% CI 0.68 到 0.84），干净判完整支持 88/100（0.80 到 0.93），限定词丢失 0/14（上界 0.22） |
 
-旧布局的 179 个 mutation、上一轮的 379 个与现行 411 个不可逐条对比：听知改为单次派发、摘引由脚本从作答原文抽取、派发前预检纳入回归之后，成稿结构改为按内容组织（标题写成陈述句、机制小节改按自测折叠块识别）、补阙 800 字改为额度封顶、覆盖表冻结、字数按材料类型分档，mutation 集随流程重出，现行数字见第 7 节。
+旧布局的 179 个 mutation、上一轮的 379 个、第三轮的 411 个与现行 424 个不可逐条对比：听知改为单次派发、摘引由脚本从作答原文抽取、派发前预检纳入回归之后，成稿结构改为按内容组织（标题写成陈述句、机制小节改按自测折叠块识别）、补阙 800 字改为额度封顶、覆盖表冻结、字数按材料类型分档，第四轮精修门禁新增 `DENSITY` 行、违规词表与候选词表加串、原图比对前剥引导语，mutation 集随流程重出，现行数字见第 7 节。
