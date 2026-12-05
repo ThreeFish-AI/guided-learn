@@ -38,7 +38,7 @@
         "lab/analogy.md 含《类比登记表》与遴选纪要（均不进精读笔记正文）：难点概念 ≤5 个（0 个即零类比直讲）；逐概念明细保留 5–10 个候选及快筛、外行抽检结果（登记表为空时免检）；零类比直讲时为空表 + 一行零类比声明 + 裸讲终检记录",
         "lab/analogy.md 登记表的「类比」栏与正文每处类比句都在 1–2 句内（lecture-format §1.1 硬律 4）",
         "lab/four-tests.md 开头有登记过 sha256 的「研究范围」段，其后含读懂、看会、听知、学通四项的题面（合计 ≤15 题；读懂项含 4 到 6 道材料事实题，每题带逐字摘引与 2 道同构变式）、答案键、闭卷对照、开卷作答与逐题判定；答案键节的 sha256 在首次派发前已记入 progress.md，此后只因对账判事实错误或摘引对不上快照而改并逐题留痕；命题派发的提示落盘在 polish/question-writer-prompt.txt，与 lecture-format §4.2「命题代理口径」一致；预测题答案键附实测出处（lecture-format §4.2）",
-        "派给 Learner 的输入只有文档、题面与作答准则（盲评判官另给检查表），派给 grading 代理的只有题面、答案键节与作答原文（不给成稿），派给 Checker 的只有信源快照、待核表、覆盖对账所需的覆盖表与草稿中所指章节，另随待核表附 [n]↔S# 核对所需件与 source-reading §9「Checker 口径」文本块，派给命题代理（Checker 的第二种任务）的只有信源快照、研究范围段与 lecture-format §4.2「命题代理口径」文本块，不给覆盖表、lab 笔记与 Mentor 的大纲；Learner 与 Checker 的输入不含答案键、评分要点或 Mentor 推理（SKILL.md「输入隔离」行、source-reading §9 第 2 步与「Checker 口径」）",
+        "派给 Learner 的输入只有文档、题面与作答准则（盲评判官另给检查表），派给 grading 代理的只有题面、答案键节（连同补写节里所判题目自己的答案键行）与作答原文（不给成稿），派给 Checker 的只有信源快照、待核表、覆盖对账所需的覆盖表与草稿中所指章节，另随待核表附 [n]↔S# 核对所需件与 source-reading §9「Checker 口径」文本块，派给命题代理（Checker 的第二种任务）的只有信源快照、研究范围段与 lecture-format §4.2「命题代理口径」文本块，不给覆盖表、lab 笔记与 Mentor 的大纲；Learner 与 Checker 的输入不含答案键、评分要点或 Mentor 推理（SKILL.md「输入隔离」行、source-reading §9 第 2 步与「Checker 口径」）",
         "原型位于 .temp/ 下的 lab 目录，selftest 输出含 SELFTEST PASSED；破坏性实验不超过 5 项，每项按「改了什么、实测观察到什么、教训」记实跑结果，拆后无退化的如实记录；行号速查表只存 lab、不进笔记（prototype-lab §1 第 5 条、§4）",
         "lab 目录含内容仅为 * 的 .gitignore",
         "lab 目录含 draft/ 下的首稿快照 first.md、Phase 4 出口稿与 sources.md 的快照、progress.md 里登记的基线 sha256，以及 polish-log.md",
