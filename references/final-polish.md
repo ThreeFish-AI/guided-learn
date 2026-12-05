@@ -464,7 +464,7 @@ rd P "$F" | awk '
     return k + 0 }
   function nlat(x,   k) { while (match(x, R)) { k++; x = substr(x, RSTART + RLENGTH) } return k + 0 }
   function endsec(nl,   ref) { if (!hn) return
-    ref = (ht == "参考" || ht == "参考文献")
+    ref = (ht ~ /^参考/)
     if (!ref && nl <= hl && !nb && !cd) { ne++; print "EMPTY SECTION: 行 " hn " " hr }
     if (!ref && hl == 2 && nl <= hl && !(index(ht, "自测") && index(ht, "研讨套件")) && cj < 60 && nw < 30) { nt++; print "SECTION THIN: 行 " hn " " hr "（自身正文 表意文字 " cj " / ASCII 词 " nw "）" }
     hn = 0 }
