@@ -310,7 +310,7 @@ RE='^[[:space:]]*(- )?[[][0-9]+[]][[:space:]]+'
 if command grep -qE '^#+ *参考' "$F"; then ent=$(awk -v re="$RE" '/^[[:space:]]*(```|~~~)/{f=!f; next} f {next} /^#+ *参考/ {r = 1; next} /^#/ {r = 0} r && $0 ~ re' "$F"); else ent=$(awk -v re="$RE" '/^[[:space:]]*(```|~~~)/{f=!f; next} !f && $0 ~ re' "$F"); fi
 mp=''; while IFS= read -r el; do [ -n "$el" ] || continue; en=$(printf '%s' "$el" | sed -E 's/^[[:space:]]*(- )?\[([0-9]+)\].*$/\2/')
   for u in $(printf '%s' "$el" | command grep -oE 'https?://[^ )>"]+' | sed -E 's/(，|。|；|：|！|？|…|）|」|、).*$//; s/[.,;:!?]+$//'); do
-    for sn in $(awk -F'|' -v w="$u" '/^## 信源表/{f=1; next} /^## /{f=0} f && /^[|] *S[0-9]/ && index($0, w) { c = $2; gsub(/[[:space:]]/, "", c); print c }' "$L/sources.md"); do mp="$mp$sn $en"$'\n'; done; done; done <<< "$ent"
+    for sn in $(awk -F'|' -v w="$u" '/^## 信源表/{f=1; next} /^## /{f=0} f && /^[|] *S[0-9]/ { for (i = 1; i <= NF; i++) { gsub(/[[:space:]]/, "", $i); if ($i == w) { c = $2; print c } } }' "$L/sources.md"); do mp="$mp$sn $en"$'\n'; done; done; done <<< "$ent"
 qhit() { xq=" $(printf '%s' "$ex" | tr '[:upper:]' '[:lower:]' | nrm) "; qw=''; qk=''
   while IFS= read -r w; do [ -n "$w" ] || continue; printf '%s' "$xq" | command grep -qiE -- "$w" || continue; case "$w" in '约 ?[0-9]') w='约+数字' ;; esac; wd=${w#"[^A-Za-z-]"}; wd=${wd%"[^A-Za-z-]"}; qw="$qw $wd"; wd=${wd%+数字}; qk="$qk${wd// /}"$'\n'; done < <(printf '%s' "$QW" | tr '|' '\n'); }
 ir() { S="$1" awk '/^[[:space:]]*(```|~~~)/{f=!f; next} f || /^#/ {next}
