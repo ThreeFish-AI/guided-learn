@@ -25,7 +25,7 @@ compatibility: 适用于 Claude Code、Antigravity 等支持 Agent Skills 的宿
 ## 双代理对抗内省机制 (Dual-Agent Adversarial Protocol)
 
 - **宿主适配**：检验方（Learner、grading 代理、Checker，命题代理是 Checker 的第二种任务）一律全新派发；宿主支持限制子代理工具时，给 Learner 与 grading 代理禁用全部工具、只留作答。单 Agent 运行时以角色隔离近似并标「非隔离」，失败照修，通过不作出闸依据。
-- **输入隔离**：Learner 只给文档、题面与 lecture-format §4.3 作答准则（另允许 lecture-format §1.2 第 5、6 步的类比抽检与失配探针；盲评判官另给 final-polish §5.1 检查表）；grading 代理只给题面、答案键节与作答原文，不给成稿（摘引命中由 Mentor 跑脚本核对）；Checker 只给信源快照、待核表与覆盖对账所需的覆盖表和草稿中所指章节（另随待核表附 source-reading §9 [n]↔S# 核对所需件与「Checker 口径」）；命题代理（隔离口径同 Checker）只给信源快照与研究范围那一段；Learner 与 Checker 不附答案键、评分要点与 Mentor 推理。派发计次记两本账：读者与 Checker 合计上限 12 次，验收前移至多 2 次、命题 1 次与 Phase 4 主对账的 Checker 另记不占，grading 代理另记、不占这 12 次（final-polish §5.2）。
+- **输入隔离**：Learner 只给文档、题面与 lecture-format §4.3 作答准则（另允许 lecture-format §1.2 第 5、6 步的类比抽检与失配探针；盲评判官另给 final-polish §5.1 检查表）；grading 代理只给题面、答案键节（连同补写节里所判题目自己的答案键行）与作答原文，不给成稿（摘引命中由 Mentor 跑脚本核对）；Checker 只给信源快照、待核表与覆盖对账所需的覆盖表和草稿中所指章节（另随待核表附 source-reading §9 [n]↔S# 核对所需件与「Checker 口径」）；命题代理（隔离口径同 Checker）只给信源快照与研究范围那一段；Learner 与 Checker 不附答案键、评分要点与 Mentor 推理。派发计次记两本账：读者与 Checker 合计上限 12 次，验收前移至多 2 次、命题 1 次与 Phase 4 主对账的 Checker 另记不占，grading 代理另记、不占这 12 次（final-polish §5.2）。
 
 ## 易错点（Gotchas）
 
