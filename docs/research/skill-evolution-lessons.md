@@ -22,7 +22,7 @@
 | 每轮的端到端评测 | 单场 9 到 23 小时，三场撞 12 小时上限被掐断，看护再等 3 小时 | 评测的时间上限要按实测单场时长定，续跑要即时 |
 | 分因分析 | 一次把对手稿的缺点算到了本轮成稿头上，出更正 PR #55 | 归因前先把判官理由里的 A、B 对回来源 |
 
-没有白做的部分：否定结论本身，以及评测工具（门禁回归 424 条三种 awk 全绿、读者配对脚本 `reader_noninf.py`、判官计数脚本）可以复用。
+没有白做的部分：否定结论本身，以及 main 上还能接着用的评测工具，包括门禁回归 [gate_regression.py](../../evals/scripts/gate_regression.py)（按 [evals/README.md](../../evals/README.md#7-门禁回归) 第 7 节记载是 411 条 mutation，BSD awk、mawk、gawk 三种全绿，没有重跑）和盲评脚本 [judge_pairwise.py](../../evals/scripts/judge_pairwise.py)（按对汇总判官的胜负票与 12 项检查表）。第四轮把门禁回归扩到 424 条（按该轮报告记载，没有重跑），另写了读者配对脚本 [reader_noninf.py](https://github.com/ThreeFish-AI/guided-learn/blob/28d244aaba1c0c19d6790872362a37338a0bf067/evals/scripts/reader_noninf.py)，这两样只在关闭未合入的 [PR #56](https://github.com/ThreeFish-AI/guided-learn/pull/56) 里，main 上没有。
 
 ## 2. 关于 Skill 本身的三条
 
@@ -30,7 +30,7 @@
 
 ### 2.1 没有成本与时长边界
 
-规约全文只有派发次数的上限（`SKILL.md` 第 28 行、`references/final-polish.md` 第 776 行的 12 次），没有任何一处规定单份成稿的模型花费或墙钟上限，也没有按材料规模分流的轻量路径。实测结果是每份成稿 9 到 23 小时、成本是无 Skill 的 8 到 20 倍，而学习效果持平。以后再改规约，成本是必须登记的一项：任何改动的回执里写清这一份花了多少、跑了多久。
+规约里跟开销有关的上限只有次数和轮次，例如四测派发合计 12 次（[final-polish §5.2](../../references/final-polish.md#52-外行四测施测) 第 7 步，[SKILL.md](../../SKILL.md#双代理对抗内省机制-dual-agent-adversarial-protocol)「双代理对抗内省机制」的「输入隔离」条同口径）、补读每张缺口单不超过 10 次工具调用（[source-reading §6](../../references/source-reading.md#6-何时停)），没有任何一处规定单份成稿的模型花费或墙钟上限。轻量材料只减 Phase 0~1 和 Phase 3（[SKILL.md](../../SKILL.md#输入分流与裁剪矩阵)「输入分流与裁剪矩阵」），Phase 4、5 没有对应的减免。实测结果（按各轮报告记载，没有重跑）：第一轮新版三场各活跃 9 小时出头，成本合计是无 Skill 的 10.3 倍（[第一轮报告](skill-effectiveness-evaluation.md#7-l5-端到端) 第 7 节）；第二轮三份旧材料的成本合计是 6.4 到 9.9 倍，论文二从首跑到交付约 23 小时，其中约 11.5 小时在等续跑（[第二轮报告](skill-round2-evaluation.md#0-结论先行) 第 0 节）；第三轮逐份算是 8.2 到 20.2 倍，这组数只在 PR #56 的[第四轮报告](https://github.com/ThreeFish-AI/guided-learn/blob/28d244aaba1c0c19d6790872362a37338a0bf067/docs/research/skill-round4-evaluation.md) 第 0 节，main 上没有。学习效果与无 Skill 持平（[第三轮报告](skill-round3-evaluation.md#43-读者论文要点级三轮最高合并起来与无-skill-持平) 第 4.3 节）。以后再改规约，成本是必须登记的一项：任何改动的回执里写清这一份花了多少、跑了多久。
 
 ### 2.2 盲评作出了闸条件，与「只看答题表现」相抵
 
