@@ -1,4 +1,6 @@
-# Guided Learn — 精读与通俗拆解
+# Guided Learn — 精读与通俗拆解（已迁入 ThreeFish-AI/maxwell）
+
+> 本仓已归档（只读）。Skill 已搬到 [ThreeFish-AI/maxwell](https://github.com/ThreeFish-AI/maxwell) 的 [`skills/arsenal/guided-learn/`](https://github.com/ThreeFish-AI/maxwell/tree/main/skills/arsenal/guided-learn)，以后在那边维护，提交历史也带过去了；新 Issue/PR 请到 [maxwell](https://github.com/ThreeFish-AI/maxwell/issues)。怎么装看[新地址的 README](https://github.com/ThreeFish-AI/maxwell/blob/main/skills/arsenal/guided-learn/README.md)；下面是归档前的说明，照里面的命令装到的是旧版。
 
 通读论文、长文档、网页、视频、代码库等一手材料的全部内容，必要时自主补读其最新权威信源，再以自己的话写成唯一交付物《<学习目标> 精读与通俗拆解》（下称「精读笔记」），让外行也能一读就懂、一看就会、一听便知、一学就通：通读与补读 → 全貌解剖（先梳理后总结）→ 规律、争议与外行四测命题 → 原型与破坏性实验 → 起草与源稿对账 → 成文精修与交付。
 
